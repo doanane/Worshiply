@@ -1,14 +1,14 @@
-"""Finding out that a newer Nnwom exists."""
+"""Finding out that a newer Worshiply exists."""
 
 import json
 
 from app.updates import UpdateChecker, newer, wanted_file
 
 FILES = [
-    "Nnwom-Setup-1.19.0.exe",
-    "Nnwom-1.19.0-macos-arm64.dmg",
-    "Nnwom-1.19.0-macos-x64.dmg",
-    "Nnwom-1.19.0-linux-x64.tar.gz",
+    "Worshiply-Setup-1.19.0.exe",
+    "Worshiply-1.19.0-macos-arm64.dmg",
+    "Worshiply-1.19.0-macos-x64.dmg",
+    "Worshiply-1.19.0-linux-x64.tar.gz",
 ]
 
 
@@ -28,10 +28,10 @@ def test_versions_compare_by_number_not_text():
 
 
 def test_the_file_for_this_computer():
-    assert wanted_file(FILES, "win32") == "Nnwom-Setup-1.19.0.exe"
-    assert wanted_file(FILES, "darwin", "arm64") == "Nnwom-1.19.0-macos-arm64.dmg"
-    assert wanted_file(FILES, "darwin", "x86_64") == "Nnwom-1.19.0-macos-x64.dmg"
-    assert wanted_file(FILES, "linux") == "Nnwom-1.19.0-linux-x64.tar.gz"
+    assert wanted_file(FILES, "win32") == "Worshiply-Setup-1.19.0.exe"
+    assert wanted_file(FILES, "darwin", "arm64") == "Worshiply-1.19.0-macos-arm64.dmg"
+    assert wanted_file(FILES, "darwin", "x86_64") == "Worshiply-1.19.0-macos-x64.dmg"
+    assert wanted_file(FILES, "linux") == "Worshiply-1.19.0-linux-x64.tar.gz"
     assert wanted_file([], "win32") is None
 
 

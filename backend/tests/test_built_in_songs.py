@@ -1,4 +1,4 @@
-"""The hymns that come with Nnwom."""
+"""The hymns that come with Worshiply."""
 
 import importlib.util
 from pathlib import Path

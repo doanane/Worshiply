@@ -25,8 +25,8 @@ def test_closing_the_app_closes_only_the_windows_of_its_own_profile():
 
     from app.desktop.window import close_windows_command
 
-    script = close_windows_command(Path(r"C:\Users\a b\Nnwom's\window"))[-1]
-    assert "--user-data-dir=C:\\Users\\a b\\Nnwom''s\\window" in script
+    script = close_windows_command(Path(r"C:\Users\a b\Worshiply's\window"))[-1]
+    assert "--user-data-dir=C:\\Users\\a b\\Worshiply''s\\window" in script
     assert "Stop-Process" in script
 
 
@@ -97,11 +97,11 @@ def test_the_app_starts_opens_a_window_and_ends(tmp_path, monkeypatch):
         return ClosedWindow()
 
     def visit(url):
-        # Only the app window knows the name "nnwom"; Python uses the plain address.
-        version = url.replace("//nnwom", "//localhost").replace("/operator", "/api/version")
+        # Only the app window knows the name "worshiply"; Python uses the plain address.
+        version = url.replace("//worshiply", "//localhost").replace("/operator", "/api/version")
         with urllib.request.urlopen(version, timeout=5) as response:
             versions.append(json.load(response))
-        # Starting Nnwom again only opens another window onto this copy.
+        # Starting Worshiply again only opens another window onto this copy.
         second.append(launcher.run(home=tmp_path, window=window, claim=lambda: False))
 
     started = time.monotonic()
@@ -132,7 +132,7 @@ def test_a_copy_is_kept_before_the_database_is_updated(tmp_path, monkeypatch):
 
 
 def test_a_double_clicked_schedule_file_is_handed_to_the_screen():
-    url = launcher._address(8000, r"C:\Church\Sunday & Co.nnwom")
+    url = launcher._address(8000, r"C:\Church\Sunday & Co.worshiply")
     assert url.startswith("http://localhost:8000/operator?open=")
     assert "%26" in url and "&" not in url.split("open=")[1]
     assert launcher._address(8000, None) == "http://localhost:8000/operator"
@@ -177,10 +177,10 @@ def test_a_main_window_that_says_it_is_closing_counts_as_gone_until_one_connects
 def test_each_system_keeps_the_church_files_in_its_own_place(tmp_path):
     from app.paths import user_home
 
-    assert user_home("win32", {"LOCALAPPDATA": str(tmp_path)}) == tmp_path / "Nnwom"
-    assert user_home("darwin", {}).parts[-3:] == ("Library", "Application Support", "Nnwom")
-    assert user_home("linux", {"XDG_DATA_HOME": str(tmp_path)}) == tmp_path / "Nnwom"
-    assert user_home("linux", {}).parts[-3:] == (".local", "share", "Nnwom")
+    assert user_home("win32", {"LOCALAPPDATA": str(tmp_path)}) == tmp_path / "Worshiply"
+    assert user_home("darwin", {}).parts[-3:] == ("Library", "Application Support", "Worshiply")
+    assert user_home("linux", {"XDG_DATA_HOME": str(tmp_path)}) == tmp_path / "Worshiply"
+    assert user_home("linux", {}).parts[-3:] == (".local", "share", "Worshiply")
 
 
 def test_a_chromium_browser_is_found_on_linux(monkeypatch, tmp_path):

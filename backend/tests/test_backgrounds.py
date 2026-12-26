@@ -1,4 +1,4 @@
-"""The pictures and videos that come with Nnwom."""
+"""The pictures and videos that come with Worshiply."""
 
 from pathlib import Path
 
