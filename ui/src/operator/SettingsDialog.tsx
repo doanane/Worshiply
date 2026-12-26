@@ -489,11 +489,11 @@ export function SettingsDialog() {
                       <p className="row-hint">
                         {gospel.message}
                         {gospel.message && gospel.missed > 0 ? " " : ""}
-                        {gospel.missed > 0 ? `${gospel.missed} songs have no lyrics online yet.` : ""}
+                        {gospel.missed > 0 ? `${gospel.missed} not found online.` : ""}
                       </p>
                     )}
                     <p className="row-hint">
-                      Saves lyrics here, so search by a line and Listen work without internet. Needs internet and a few minutes. Use it only if your church is licensed to show these songs.
+                      Saves lyrics for use offline. Use only if your church is licensed to show them.
                     </p>
                   </div>
                   <div className="row-control">
