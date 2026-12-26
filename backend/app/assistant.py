@@ -248,6 +248,14 @@ class Assistant:
         system, turns = self.messages(mode, prompt, history or [])
         yield from self._run(self.provider, key, self._get("ai_model"), system, turns, MAX_ANSWER)
 
+    def write(self, system: str, prompt: str, limit: int = 1500) -> str:
+        """A whole answer in the writer's own format, not slides: used for sermon notes."""
+        key = self._get("ai_key")
+        if not key:
+            raise AssistantError("Add your AI key first.")
+        turns = [{"role": "user", "content": prompt}]
+        return "".join(self._run(self.provider, key, self._get("ai_model"), system, turns, limit)).strip()
+
     def check(self, provider: str, key: str, model: str) -> None:
         """Ask for one word. Raises AssistantError when the key does not work."""
         if provider not in PROVIDERS:
