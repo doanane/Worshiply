@@ -225,7 +225,7 @@ def main(arguments: list[str] | None = None) -> int:
         "--no-window", action="store_true", help="start without opening a window"
     )
     parser.add_argument(
-        "schedule", nargs="?", help="a .worshiply schedule or .worshiplysongs song file to open (double-clicked)"
+        "schedule", nargs="?", help="a .wsy schedule or .wss song file to open (double-clicked)"
     )
     args = parser.parse_args(arguments)
     _log_to(paths.HOME / "worshiply.log")

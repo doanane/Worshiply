@@ -34,7 +34,7 @@ function askSave() {
 }
 
 const handles = new Map(); // schedule id -> the file chosen with Save As
-const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply"] } }];
+const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".wsy"] } }];
 
 /**
  * Save the schedule. The first time (or with `saveAs`) Windows asks where, as in
@@ -51,7 +51,7 @@ export async function saveSchedule({ saveAs = false } = {}) {
     try {
       const name = (await api("GET", `/setlists/${id}`)).name;
       handle = await window.showSaveFilePicker({
-        suggestedName: `${name}.worshiply`,
+        suggestedName: `${name}.wsy`,
         types: TYPES,
       });
       handles.set(id, handle);
@@ -157,7 +157,7 @@ async function browse() {
   let chosen;
   try {
     [chosen] = await window.showOpenFilePicker({
-      types: [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply", ".json"] } }],
+      types: [{ description: "Worshiply schedule", accept: { "application/json": [".wsy", ".json"] } }],
     });
   } catch {
     return; // Cancel
@@ -181,12 +181,12 @@ async function finishOpen(opened) {
   );
 }
 
-/** Worshiply was started by double-clicking a .worshiply file. */
+/** Worshiply was started by double-clicking a .wsy file. */
 async function openFromAddress() {
   const path = new URLSearchParams(location.search).get("open");
   if (!path) return;
   history.replaceState(null, "", location.pathname);
-  if (/\.worshiplysongs$/i.test(path)) {
+  if (/\.wss$/i.test(path)) {
     const result = await attempt(() => api("POST", "/songs/pack/open-path", { path }));
     if (result) {
       toast(`Added ${result.added.length} ${result.added.length === 1 ? "song" : "songs"}.`);

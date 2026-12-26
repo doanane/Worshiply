@@ -52,16 +52,16 @@ Name: "{autoprograms}\Worshiply songs and backups"; Filename: "{code:DataFolder}
 Name: "{autodesktop}\Worshiply"; Filename: "{app}\Worshiply.exe"; Tasks: desktopicon
 
 [Registry]
-; A double-clicked .worshiply schedule opens in Worshiply.
-Root: HKCU; Subkey: "Software\Classes\.worshiply"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Schedule"; Flags: uninsdeletevalue
+; A double-clicked .wsy schedule opens in Worshiply.
+Root: HKCU; Subkey: "Software\Classes\.wsy"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Schedule"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Schedule"; ValueType: string; ValueName: ""; ValueData: "Worshiply schedule"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Schedule\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Worshiply.exe,0"
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Schedule\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Worshiply.exe"" ""%1"""
 ; Files saved when the app was called Nnwom still open here.
 Root: HKCU; Subkey: "Software\Classes\.nnwom"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Schedule"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Classes\.nnwomsongs"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Songs"; Flags: uninsdeletevalue
-; A double-clicked .worshiplysongs file adds its songs.
-Root: HKCU; Subkey: "Software\Classes\.worshiplysongs"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Songs"; Flags: uninsdeletevalue
+; A double-clicked .wss file adds its songs.
+Root: HKCU; Subkey: "Software\Classes\.wss"; ValueType: string; ValueName: ""; ValueData: "Worshiply.Songs"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs"; ValueType: string; ValueName: ""; ValueData: "Worshiply songs"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Worshiply.exe,0"
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Worshiply.exe"" ""%1"""

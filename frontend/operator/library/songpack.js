@@ -1,9 +1,9 @@
-// Sharing songs: several saved songs go into one .worshiplysongs file.
+// Sharing songs: several saved songs go into one .wss file.
 
 import { api, attempt, toast } from "../core/common.js";
 
 const TYPES = [
-  { description: "Worshiply songs", accept: { "application/json": [".worshiplysongs"] } },
+  { description: "Worshiply songs", accept: { "application/json": [".wss"] } },
 ];
 
 /** Save the songs as one file to keep or send. Opening it adds them all. */
@@ -16,7 +16,7 @@ export async function shareSongs(ids) {
     if (window.showSaveFilePicker) {
       try {
         const handle = await window.showSaveFilePicker({
-          suggestedName: `${name.replace(/[\/:*?"<>|]+/g, " ")}.worshiplysongs`,
+          suggestedName: `${name.replace(/[\/:*?"<>|]+/g, " ")}.wss`,
           types: TYPES,
         });
         const file = await handle.createWritable();
@@ -29,7 +29,7 @@ export async function shareSongs(ids) {
     } else {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-      link.download = `${name}.worshiplysongs`;
+      link.download = `${name}.wss`;
       link.click();
       URL.revokeObjectURL(link.href);
     }

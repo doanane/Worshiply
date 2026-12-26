@@ -119,10 +119,10 @@ familiar from the first minute.
   Medium, Small or Ledger view for each list.
 - **EasyWorship-style song editor**: type the words and see the slide beside them; change font, size, **text colour**, bold, alignment and position, or open the **Inspector** for title, author, copyright, theme and outline. **Drag the words** on the slide and pull the handles to size and place them. Each song keeps its own look.
 - **Double-click a song** to add it to the schedule.
-- **Share songs with another church**: pick several songs (Ctrl or Shift + click), right-click, **Share songs as a file**. Whoever opens that `.worshiplysongs` file gets them all.
+- **Share songs with another church**: pick several songs (Ctrl or Shift + click), right-click, **Share songs as a file**. Whoever opens that `.wss` file gets them all.
 - **21 backgrounds included**: looping videos and pictures ready to use as slide backgrounds.
 - **Welcome tour** on first start (and **Help > Quick tour**), a 3D card carousel.
-- **Save the schedule as a `.worshiply` file** (double-click it to open), and get asked
+- **Save the schedule as a `.wsy` file** (double-click it to open), and get asked
   *"The current Schedule is not saved. Would you like to save it now?"* before you
   lose changes.
 - **Themes**: fonts, sizes, colours, outline, position, backgrounds, slide fades.

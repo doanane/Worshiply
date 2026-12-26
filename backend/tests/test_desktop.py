@@ -132,7 +132,7 @@ def test_a_copy_is_kept_before_the_database_is_updated(tmp_path, monkeypatch):
 
 
 def test_a_double_clicked_schedule_file_is_handed_to_the_screen():
-    url = launcher._address(8000, r"C:\Church\Sunday & Co.worshiply")
+    url = launcher._address(8000, r"C:\Church\Sunday & Co.wsy")
     assert url.startswith("http://localhost:8000/operator?open=")
     assert "%26" in url and "&" not in url.split("open=")[1]
     assert launcher._address(8000, None) == "http://localhost:8000/operator"

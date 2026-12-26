@@ -20,7 +20,7 @@ def make_schedule(client, songs):
 def test_saving_writes_a_file_in_the_data_folder(client, data_dir):
     made = make_schedule(client, [add_song(client)])
     saved = client.post(f"/api/setlists/{made['id']}/save").json()
-    assert saved["file"] == f"Sunday service - {DAY}.worshiply"
+    assert saved["file"] == f"Sunday service - {DAY}.wsy"
     assert saved["items"] == 1
     assert (data_dir / "schedules" / saved["file"]).is_file()
     assert saved["path"].endswith(saved["file"])
@@ -151,13 +151,13 @@ def test_a_schedule_is_a_worshiply_file_that_can_be_exported_and_imported(client
     assert copy["setlist"]["id"] != made["id"] and len(copy["setlist"]["items"]) == 1
     assert client.post("/api/schedule-files/import", json={"data": {"hello": 1}}).status_code == 422
     # a file anywhere on the laptop, as when it is double-clicked
-    file = tmp_path / "Easter.worshiply"
+    file = tmp_path / "Easter.wsy"
     file.write_text(__import__("json").dumps(data), "utf-8")
     opened = client.post("/api/schedule-files/open-path", json={"path": str(file)})
     assert opened.status_code == 200 and len(opened.json()["setlist"]["items"]) == 1
     (tmp_path / "notes.txt").write_text("x", "utf-8")
     assert client.post("/api/schedule-files/open-path", json={"path": str(tmp_path / "notes.txt")}).status_code == 422
-    assert client.post("/api/schedule-files/open-path", json={"path": str(tmp_path / "missing.worshiply")}).status_code == 422
+    assert client.post("/api/schedule-files/open-path", json={"path": str(tmp_path / "missing.wsy")}).status_code == 422
 
 
 def test_automatic_saving_follows_the_setting(client, data_dir):
@@ -167,17 +167,17 @@ def test_automatic_saving_follows_the_setting(client, data_dir):
 
     assert client.get("/api/settings").json()["auto_save_schedule"] is True
     assert client.post(url).json()["saved"] is True
-    assert len(list(folder.glob("*.worshiply"))) == 1
+    assert len(list(folder.glob("*.wsy"))) == 1
 
-    for file in folder.glob("*.worshiply"):
+    for file in folder.glob("*.wsy"):
         file.unlink()
     assert client.patch("/api/settings", json={"auto_save_schedule": False}).status_code == 200
     assert client.post(url).json() == {"saved": False}
-    assert not list(folder.glob("*.worshiply"))  # off means nothing is written by itself
+    assert not list(folder.glob("*.wsy"))  # off means nothing is written by itself
 
     # Pressing Save is the operator's own choice, so it still works.
     assert client.post(f"/api/setlists/{made['id']}/save").json()["saved"] is True
-    assert len(list(folder.glob("*.worshiply"))) == 1
+    assert len(list(folder.glob("*.wsy"))) == 1
 
 
 def test_a_schedule_can_be_used_again_today(client):

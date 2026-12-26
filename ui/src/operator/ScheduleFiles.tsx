@@ -25,7 +25,7 @@ type Picker = {
   showSaveFilePicker?: (options: unknown) => Promise<FileHandle>;
   showOpenFilePicker?: (options: unknown) => Promise<{ getFile: () => Promise<File> }[]>;
 };
-const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply"] } }];
+const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".wsy"] } }];
 
 /**
  * Saving the schedule to a file, opening one again, and the question asked when the
@@ -68,7 +68,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
       if (!handle && picker.showSaveFilePicker) {
         try {
           const name = (await api<{ name: string }>("GET", `/setlists/${id}`)).name;
-          handle = await picker.showSaveFilePicker({ suggestedName: `${name}.worshiply`, types: TYPES });
+          handle = await picker.showSaveFilePicker({ suggestedName: `${name}.wsy`, types: TYPES });
           handles.current.set(id, handle);
         } catch (error) {
           if ((error as Error).name === "AbortError") return false; // Cancel
@@ -155,7 +155,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     if (!picker.showOpenFilePicker) return;
     let chosen;
     try {
-      [chosen] = await picker.showOpenFilePicker({ types: [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply", ".nnwom", ".json"] } }] });
+      [chosen] = await picker.showOpenFilePicker({ types: [{ description: "Worshiply schedule", accept: { "application/json": [".wsy", ".nnwom", ".json"] } }] });
     } catch {
       return; // Cancel
     }
@@ -166,13 +166,13 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     if (opened) await finishOpen(opened);
   };
 
-  // Worshiply was started by double-clicking a .worshiply or .worshiplysongs file.
+  // Worshiply was started by double-clicking a .wsy or .wss file.
   useEffect(() => {
     const path = new URLSearchParams(location.search).get("open");
     if (!path) return;
     history.replaceState(null, "", location.pathname);
     void (async () => {
-      if (/\.(worshiply|nnwom)songs$/i.test(path)) {
+      if (/\.(wss|nnwomsongs)$/i.test(path)) {
         const result = await attempt(() => api<{ added: unknown[] }>("POST", "/songs/pack/open-path", { path }));
         if (result) {
           toast(`Added ${result.added.length} ${result.added.length === 1 ? "song" : "songs"}.`);

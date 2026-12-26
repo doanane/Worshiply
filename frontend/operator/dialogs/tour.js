@@ -28,7 +28,7 @@ const STEPS = [
     lines: [
       "Drag songs, pictures and videos in.",
       "Right-click an item to rename it or add a note.",
-      "Ctrl+S saves it as a .worshiply file.",
+      "Ctrl+S saves it as a .wsy file.",
     ],
   },
   {

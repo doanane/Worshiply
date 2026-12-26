@@ -101,10 +101,10 @@ church.
 
 **Saving a schedule.** A schedule is kept as you change it. **File > Save schedule as...**
 (or **Save**, or `Ctrl+S`) opens the Windows *Save* box: choose a folder (a USB drive
-works), and the file is saved as **`Name.worshiply`**. After that `Ctrl+S` saves to the same
+works), and the file is saved as **`Name.wsy`**. After that `Ctrl+S` saves to the same
 file. A copy is also kept in Worshiply's data folder (`...\Worshiply\data\schedules`).
 
-**Opening.** Double-click any `.worshiply` file (Worshiply was set up to open them), or use
+**Opening.** Double-click any `.wsy` file (Worshiply was set up to open them), or use
 **File > Open schedule > Browse...**.
 
 If the schedule has changes that were not saved, Worshiply asks **"The current Schedule is
@@ -187,7 +187,7 @@ author, copyright, theme, lines per slide, outline and size. The Preview panel a
 bold, italic and alignment row for the song being previewed.
 
 **Sharing songs.** In the Songs tab, click one song, then **Ctrl+click** more (or **Shift+click**
-for a range). Right-click, choose **Share songs as a file…**, and save the `.worshiplysongs` file. Send it
+for a range). Right-click, choose **Share songs as a file…**, and save the `.wss` file. Send it
 by WhatsApp, e-mail or a USB drive. On the other laptop, double-click the file (or press **Import** and
 choose it) and every song is added; songs already there are skipped.
 
@@ -494,7 +494,7 @@ the recording just heard. Empty the box to remove the button.
 At the right of the song list: **Added** shows only the songs added today, in the last
 7 or 30 days or 3 months, or since a date you pick (newest first). **Select all** chooses
 every song shown (up to 400) and **Send…** saves the chosen songs, or all shown when none
-are chosen, as one `.worshiplysongs` file. Give the file to the sister church: opening it
+are chosen, as one `.wss` file. Give the file to the sister church: opening it
 there adds the songs.
 
 ### AI Assistant

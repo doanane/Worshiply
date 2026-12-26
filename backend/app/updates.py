@@ -14,7 +14,7 @@ from collections.abc import Callable
 
 from app import __version__
 
-LATEST = "https://api.github.com/repos/doanane/nnwom/releases/latest"
+LATEST = "https://api.github.com/repos/doanane/Worshiply/releases/latest"
 KEEP_FOR = 6 * 3600
 TIMEOUT = 8
 

@@ -170,7 +170,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
     const name = message.title.replace(/[\\/:*?"<>|]+/g, " ").trim() || "presentation";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
-    link.download = `${name}.worshiply-message`;
+    link.download = `${name}.wsm`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };

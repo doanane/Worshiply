@@ -1,7 +1,7 @@
 """Schedules saved as files in the app's data folder, and opened again.
 
 A schedule is always kept in the database as it is changed. Saving also writes
-it to a file (.worshiply, which is plain JSON), so it can be kept, copied to another
+it to a file (.wsy, which is plain JSON), so it can be kept, copied to another
 laptop, or brought back (File > Open Schedule) after being deleted.
 """
 
@@ -16,8 +16,8 @@ from app.presentation.media import MediaStore
 from app.presentation.setlists import SetlistStore
 
 FORMAT = 1
-EXTENSION = ".worshiply"
-EXTENSIONS = (".worshiply", ".nnwom", ".json")  # .nnwom and .json: files saved by older versions
+EXTENSION = ".wsy"
+EXTENSIONS = (".wsy", ".nnwom", ".json")  # .nnwom and .json: files saved by older versions
 
 
 def _file_name(name: str, day: str) -> str:

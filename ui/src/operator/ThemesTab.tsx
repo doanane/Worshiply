@@ -97,7 +97,7 @@ export function ThemesTab({ onEdit }: { onEdit: (theme: ThemeRow | null, kind?: 
     const { id: _id, name, media: _media, is_default: _d, is_scripture: _s, is_presentation: _p, updated_at: _u, ...data } = theme as ThemeRow & Record<string, unknown>;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify({ file: "nnwom-theme", name, data }, null, 2)], { type: "application/json" }));
-    link.download = `${name.replace(/[^\w -]+/g, "").trim() || "theme"}.worshiplytheme`;
+    link.download = `${name.replace(/[^\w -]+/g, "").trim() || "theme"}.wst`;
     link.click();
     URL.revokeObjectURL(link.href);
   };
@@ -187,7 +187,7 @@ export function ThemesTab({ onEdit }: { onEdit: (theme: ThemeRow | null, kind?: 
         <input
           ref={picker}
           type="file"
-          accept=".worshiplytheme,.nnwomtheme,.json"
+          accept=".wst,.nnwomtheme,.json"
           hidden
           onChange={(event) => {
             const file = event.target.files?.[0];
