@@ -1,4 +1,10 @@
-## What's new in 1.21.1
+## What's new in 1.22.0
+
+- **New name: Worshiply.** The app, the installer and the website carry the new name. Installing over a copy of Nnwom keeps your songs, schedules and settings where they are, and removes the old Nnwom program file and shortcuts.
+- **Short file types.** Schedules are saved as `.wsy`, song packs as `.wss`, themes as `.wst` and messages as `.wsm`. Double-click a `.wsy` or `.wss` file to open it. Files saved by the old version (`.nnwom`, `.nnwomsongs`, `.nnwomtheme`, `.nnwom-message`) still open.
+- **Lyrics as slides.** On the Online tab, two buttons beside Show switch the lyrics between the plain list and a strip of slide pictures, each numbered and labelled Verse or Chorus. Worshiply remembers your choice.
+- **Commas and other punctuation are ignored** when you search online by a title or a line, so "Hello, world!" finds the same song as "hello world".
+- **Shorter wording** on the Song library page in Settings.
 
 - **Sermon Notes write themselves.** While Worshiply listens to the pastor, it keeps what is said, lists the Bible places he names ("Scriptures mentioned") and the verses he reads without naming ("Read or quoted, please check"), and, with an AI key, writes the notes as the sermon goes on. Nothing needs pressing. Copy for AI, Save as Word, Save as text, Earlier sermons and New sermon are in the new **Sermon Notes** tab. The words are kept only on this computer; they go to the AI service only when notes are being written, and "Write notes with AI" turns that off.
 - **Change just the words you select.** In the presentation editor (which also holds Bible passages), select some words in the Words box and give only them a colour, size, font, bold, italic or underline, as in EasyWorship. Reset Styles takes the look off the selection, or off the whole slide when nothing is selected.
@@ -10,6 +16,9 @@
 - **Pictures and videos fill the whole screen.** The black bars around a picture are gone. In **Screens > Configure Screens** you can choose Fill (the default), Fit or Stretch.
 - **Screens > Configure Screens** (Ctrl+Alt+1), set out like ProPresenter: your monitors and their sizes, which one is the live screen, the shape (fill the monitor, 16:9, 16:10 or 4:3), the screen colour, Identify Screens and Test Patterns (colour bars, a grid with the screen size, white).
 - **Search the Media tab, and sort it.** A search box finds pictures and videos by name, with an item count below, and the Title and File Name headings sort A to Z or Z to A.
+
+## Also in 1.21.1
+
 - **The Live button** has a light blue background and its word flashes while the live screen is open.
 - **Scripture looks like a printed Bible.** Each verse leads with its number set high (¹² And it came to pass…), and "the LORD , that" no longer has a stray space before the comma.
 - **Resize a text box from any side.** The song, presentation and theme editors have handles on all eight edges and corners, and yellow guide lines show when the box meets the middle or an edge of the slide. Hold Alt to move freely.
