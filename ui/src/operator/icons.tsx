@@ -120,6 +120,9 @@ const DRAWINGS: Record<string, string> = {
     `<rect x="2" y="8" width="28" height="17" rx="2" fill="#ececec" stroke="#333"/>` +
     `<path d="M6 12.500h3M11 12.500h3M16 12.500h3M21 12.500h5M6 16.500h3M11 16.500h3M16 16.500h3M21 16.500h5M9 21h14" ` +
     `stroke="#3d3d3d" stroke-width="2.200"/>`,
+  alerts:
+    `<path d="M4 6h24a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H15l-6 5v-5H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#f7f7f7" stroke="#333" stroke-width="1.500"/>` +
+    `<path d="M16 9.500v6" stroke="#c23b3b" stroke-width="2.600" stroke-linecap="round"/><circle cx="16" cy="19" r="1.600" fill="#c23b3b"/>`,
   timer:
     `<circle cx="16" cy="17" r="11.500" fill="#f7f7f7" stroke="#333" stroke-width="1.500"/>` +
     `<path d="M13 3h6M16 3v3" stroke="#f7f7f7" stroke-width="2.500"/>` +
