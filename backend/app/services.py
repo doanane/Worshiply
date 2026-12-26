@@ -56,6 +56,7 @@ class Services:
         self.settings = Settings(self.db)
         self.settings.set("screen_test", "")  # a test pattern is never left on from last time
         self.projector = Projector(paths.HOME / "projector")
+        self.projector2 = Projector(paths.HOME / "projector2")  # the second screen's own window
         self.search = SearchEngine(self.db)
         self.songs = SongStore(self.db, self.search)
         self.setlists = SetlistStore(self.db)
@@ -83,6 +84,16 @@ class Services:
             self.hub,
             self.themes_for_song,
             self.media.public,
+        )
+        # A second sanctuary screen that shows its own content, apart from the main one.
+        self.live2 = LiveController(
+            self.db,
+            self.songs,
+            self.settings,
+            self.hub,
+            self.themes_for_song,
+            self.media.public,
+            screen=2,
         )
         self.pin_guard = PinGuard()
         self.timing = TimingStore(self.db)
@@ -200,9 +211,22 @@ class Services:
             self.refresh_if_live(song_id)
             self.hub.publish({"type": "songs"})
 
+    @property
+    def screens(self) -> tuple[LiveController, ...]:
+        return (self.live, self.live2)
+
+    def live_for(self, screen: int) -> LiveController:
+        return self.live2 if screen == 2 else self.live
+
     def refresh_if_live(self, song_id: str) -> None:
-        if self.live.state.song_id == song_id:
-            self.live.refresh()
+        for live in self.screens:
+            if live.state.song_id == song_id:
+                live.refresh()
+
+    def refresh_screens(self) -> None:
+        """Every screen redraws: the look, the logo or the lines per slide changed."""
+        for live in self.screens:
+            live.refresh()
 
 
 def services(request: Request) -> Services:
