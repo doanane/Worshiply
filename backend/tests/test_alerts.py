@@ -71,5 +71,5 @@ def test_a_screen_that_connects_is_told_what_is_showing(client):
     client.post("/api/alerts/nursery", json={"text": "3"})
     with client.websocket_connect("/ws") as socket:
         socket.send_json({"type": "get_state"})
-        kinds = [socket.receive_json()["type"] for _ in range(3)]
+        kinds = [socket.receive_json()["type"] for _ in range(4)]
     assert "alerts" in kinds
