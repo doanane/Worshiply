@@ -1,9 +1,9 @@
-# Developing Nnwom
+# Developing Worshiply
 
 ## Folders
 
 ```
-nnwom/
+worshiply/
   backend/                 Python (FastAPI)
     app/
       main.py              puts the web app together
@@ -63,7 +63,7 @@ run `install-listening.bat` once.
 3. Run `install-listening.bat` once, so the speech model is on this computer.
 4. Double-click **`build-app.bat`**.
 
-The result is `release\Nnwom-Setup-<version>.exe`. The version number is in
+The result is `release\Worshiply-Setup-<version>.exe`. The version number is in
 `backend/app/__init__.py`. The build puts in only the program, the public-domain
 hymns listed in `packaging/build.py` and the speech model, never this computer's data.
 

@@ -1,11 +1,11 @@
 ## What's new in 1.21.1
 
-- **Sermon Notes write themselves.** While Nnwom listens to the pastor, it keeps what is said, lists the Bible places he names ("Scriptures mentioned") and the verses he reads without naming ("Read or quoted, please check"), and, with an AI key, writes the notes as the sermon goes on. Nothing needs pressing. Copy for AI, Save as Word, Save as text, Earlier sermons and New sermon are in the new **Sermon Notes** tab. The words are kept only on this computer; they go to the AI service only when notes are being written, and "Write notes with AI" turns that off.
+- **Sermon Notes write themselves.** While Worshiply listens to the pastor, it keeps what is said, lists the Bible places he names ("Scriptures mentioned") and the verses he reads without naming ("Read or quoted, please check"), and, with an AI key, writes the notes as the sermon goes on. Nothing needs pressing. Copy for AI, Save as Word, Save as text, Earlier sermons and New sermon are in the new **Sermon Notes** tab. The words are kept only on this computer; they go to the AI service only when notes are being written, and "Write notes with AI" turns that off.
 - **Change just the words you select.** In the presentation editor (which also holds Bible passages), select some words in the Words box and give only them a colour, size, font, bold, italic or underline, as in EasyWorship. Reset Styles takes the look off the selection, or off the whole slide when nothing is selected.
 - **Screen 2 shows its own content.** Open it from **Screens > Screen 2**: it takes another monitor than the live screen. The **Main / Screen 2** switch in the Live panel chooses which screen the slides, Black, Logo and Clear buttons control, so the two screens can show different songs, verses or pictures at the same time. Choose its monitor in **Edit > Options**.
 - **Alerts replace the Timer button.** The Alerts button lists ready-made church alerts (car park, nursery call, lost child, medical help, service starts soon, break, silence phones, welcome, offering, prayer, announcements, thank you, counting down). Click one and it shows on the screen. The same menu has Add simple message alert, Create/Edit alert template and the full-screen timer.
 - **Live Alert Editor and Edit Alert**, as in EasyWorship: a nursery call in the corner of the screen, and message alerts you can add, change or delete. Each has a font, colour, bold, italic, underline, shadow and outline, a Tokens menu, Display Method (Static, Scrolling, Scrolling when needed), Text Alignment, Display Count (1 to 9, Until I Remove, Until Token Expiration) and a Token Name that starts as cdtimer.
-- **Edit > Options** is laid out like EasyWorship's: Main Output with General, Song, Scripture and Alerts tabs, an Advanced page, a small preview with Preview Output, and OK and Cancel. It sets the screen margins, the monitor, how pictures fill the screen, lines on a slide, verse numbers, where the reference goes, one verse a slide, the alert looks, and opening the live screen when Nnwom starts.
+- **Edit > Options** is laid out like EasyWorship's: Main Output with General, Song, Scripture and Alerts tabs, an Advanced page, a small preview with Preview Output, and OK and Cancel. It sets the screen margins, the monitor, how pictures fill the screen, lines on a slide, verse numbers, where the reference goes, one verse a slide, the alert looks, and opening the live screen when Worshiply starts.
 - **Live opens the screen full size with one click.** No more double-clicking. It opens on the projector monitor when there is one, otherwise on the main screen. Press Esc on it, or Live again, to close it.
 - **Pictures and videos fill the whole screen.** The black bars around a picture are gone. In **Screens > Configure Screens** you can choose Fill (the default), Fit or Stretch.
 - **Screens > Configure Screens** (Ctrl+Alt+1), set out like ProPresenter: your monitors and their sizes, which one is the live screen, the shape (fill the monitor, 16:9, 16:10 or 4:3), the screen colour, Identify Screens and Test Patterns (colour bars, a grid with the screen size, white).
@@ -21,12 +21,12 @@
 - **OK, Apply and Cancel** in the song, presentation and theme editors. Apply saves and stays; OK saves and closes.
 - **Right-click menus** in the Bible table, the Themes list (with Import and Export Theme File) and the schedule (Add Item, Duplicate, Auto-Expand Items When Dragging, View).
 - A Bible passage keeps its scripture theme when you edit it, and its schedule thumbnail shows the words.
-- Listen is always off when Nnwom starts, and the button is blue.
+- Listen is always off when Worshiply starts, and the button is blue.
 
 ## Also in 1.21.0
 
 - **Say a Bible place and it is offered.** Turn on Listen in the Bible tab (or Settings > Listening), then say "Exodus chapter 5 verse 2", "John 316" or just "Psalm 23". A small box offers Show or Preview; a book said badly is still understood, and a quoted line of scripture lists the matching verses. Settings can show a named place at once instead.
-- **Your Bibles are found for you.** The first time Nnwom starts it looks in EasyWorship's folders, Downloads, Documents and Desktop and adds every EasyWorship `.ewb` Bible it can read. "Find on this computer" in the Bibles window does it again. Adding many Bibles is now fast, and no longer leaves the Bible tab empty until you change tabs.
+- **Your Bibles are found for you.** The first time Worshiply starts it looks in EasyWorship's folders, Downloads, Documents and Desktop and adds every EasyWorship `.ewb` Bible it can read. "Find on this computer" in the Bibles window does it again. Adding many Bibles is now fast, and no longer leaves the Bible tab empty until you change tabs.
 - **A Bible table like EasyWorship's.** Pull the column edges to make them wider, click Reference or Scripture to sort either way.
 - **Themes in three lists:** Song, Scripture and Presentation, each with its own default theme, a search box, and sorting by title or date.
 - **Right-click a picture or video in Media:** Copy to Theme > Song Theme, Scripture Theme or Presentation Theme.
@@ -45,7 +45,7 @@
 
 - **The Bible.** A new Bible tab with the King James Version and the Bible in Basic English. Type a reference like john 3:16 or psalm 23, or search by words. Press Show, or add it to the schedule.
 - **Use this schedule again today.** In the File menu. Copies last week's schedule to a fresh one.
-- **Gospel Ghana.** Its website now refuses programs, so Nnwom skips it quietly and the lyrics download says so.
+- **Gospel Ghana.** Its website now refuses programs, so Worshiply skips it quietly and the lyrics download says so.
 - Shorter wording in Settings and the update box.
 
 ## Also in 1.18.4
@@ -59,22 +59,22 @@
 - **Pick files from your own folders.** The logo box in Settings opens the file explorer, and Media has an Import button. No need to add pictures to Media first.
 - **Search the settings.** Type in the box at the top of Settings and every matching setting is listed, from all pages.
 - **Fixed:** the Themes and Presentations pictures overlapped each other.
-- The new-version box now appears reliably when Nnwom opens.
+- The new-version box now appears reliably when Worshiply opens.
 
 ## Also in 1.18.2
 
 
 - **Save the schedule automatically.** A new switch in Settings, under General. On: the schedule is saved a moment after each change and when the window closes. Off: nothing is saved until you press Save.
 - **Settings like ProPresenter's.** Coloured icons, a search box, and pages for General, Updates, Slides, Listening, Automatic slides, Network, Media, Song library and Integrations. The phone remote PIN can be changed in Network.
-- **Help menu.** Getting Started, Check for Updates and About Nnwom. Options is now in the Edit menu, and the Live menu names match EasyWorship.
+- **Help menu.** Getting Started, Check for Updates and About Worshiply. Options is now in the Edit menu, and the Live menu names match EasyWorship.
 
 ## Also in 1.18.1
 
 
-- **968 gospel songs come with Nnwom.** A new laptop starts with a full library, no download needed. Songs your church already has are left alone.
-- **Twi songs in search.** When you type a title, Nnwom also looks in Gospel Ghana (ghospel.org), so Akan songs are found with their Twi words. The English lines printed under them are left out.
+- **968 gospel songs come with Worshiply.** A new laptop starts with a full library, no download needed. Songs your church already has are left alone.
+- **Twi songs in search.** When you type a title, Worshiply also looks in Gospel Ghana (ghospel.org), so Akan songs are found with their Twi words. The English lines printed under them are left out.
 - **A new Settings window.** Sections on the left, one page on the right, and Save and Cancel always in view. Drag any box by its title to move it.
-- **Update notices.** When a newer Nnwom is out, a box offers Install Update, Remind Me Later or Skip This Version. It can be turned off in Settings, under Updates.
+- **Update notices.** When a newer Worshiply is out, a box offers Install Update, Remind Me Later or Skip This Version. It can be turned off in Settings, under Updates.
 
 ## Fixed
 

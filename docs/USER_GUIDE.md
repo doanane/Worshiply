@@ -1,4 +1,4 @@
-# Nnwom user guide
+# Worshiply user guide
 
 Song lyrics, pictures and videos on the projector, for churches. It runs on one
 Windows 10 or 11 laptop or desktop, and comes back to the same slide after a
@@ -6,12 +6,12 @@ power cut. Saved songs work without internet.
 
 ## 1. Install
 
-1. Copy **`Nnwom-Setup-1.21.1.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.21.1.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More
    info**, then **Run anyway**. (Windows says this because the file is not signed
    with a paid certificate. Only run a copy you got from someone you trust.)
 3. Press **Next** and **Install**. No administrator password is needed.
-4. Open **Nnwom** from the desktop icon.
+4. Open **Worshiply** from the desktop icon.
 5. If Windows Firewall asks, choose **Private networks** and **Allow**. Without
    this, phones cannot use the remote.
 
@@ -26,12 +26,12 @@ through once, because your church may sing a different version.
 
 1. Connect the projector (HDMI).
 2. Press **Windows key + P** and choose **Extend**. (Not "Duplicate".)
-3. Open **Nnwom**.
+3. Open **Worshiply**.
 4. Click **Live** (the colour bars, top right). If asked to manage windows on all your displays, choose
    **Allow**.
 5. If the new window is not on the projector, drag it there, then
    **double-click it** (or press **F11**) for full screen.
-6. To stop at the end, close the Nnwom windows. It ends by itself a few seconds
+6. To stop at the end, close the Worshiply windows. It ends by itself a few seconds
    later.
 
 Also: plug in the charger, and set Windows **Settings > System > Power** so the
@@ -101,26 +101,26 @@ church.
 
 **Saving a schedule.** A schedule is kept as you change it. **File > Save schedule as...**
 (or **Save**, or `Ctrl+S`) opens the Windows *Save* box: choose a folder (a USB drive
-works), and the file is saved as **`Name.nnwom`**. After that `Ctrl+S` saves to the same
-file. A copy is also kept in Nnwom's data folder (`...\Nnwom\data\schedules`).
+works), and the file is saved as **`Name.worshiply`**. After that `Ctrl+S` saves to the same
+file. A copy is also kept in Worshiply's data folder (`...\Worshiply\data\schedules`).
 
-**Opening.** Double-click any `.nnwom` file (Nnwom was set up to open them), or use
+**Opening.** Double-click any `.worshiply` file (Worshiply was set up to open them), or use
 **File > Open schedule > Browse...**.
 
-If the schedule has changes that were not saved, Nnwom asks **"The current Schedule is
+If the schedule has changes that were not saved, Worshiply asks **"The current Schedule is
 not saved. Would you like to save it now?"** with **Yes**, **No** and **Cancel**:
 
 - when you choose **File > Exit**;
 - before another schedule is started or chosen.
 
 **Yes** opens the Save box; **No** leaves it unsaved (the schedule is still kept inside
-Nnwom); **Cancel** goes back.
+Worshiply); **Cancel** goes back.
 
 The window's own close button (the X) is different: Windows' browser engine shows its own
-"Leave app?" box there and Nnwom cannot change it. **Leave** is safe: Nnwom saves a copy
+"Leave app?" box there and Worshiply cannot change it. **Leave** is safe: Worshiply saves a copy
 of the schedule in its data folder first. Use **File > Exit** to get the Yes/No/Cancel box.
 
-**Quick tour.** The first time Nnwom starts, a short welcome tour shows where
+**Quick tour.** The first time Worshiply starts, a short welcome tour shows where
 everything is. Open it again any time from **Help > Quick tour**.
 
 **Right-click an item** in the Schedule for the usual EasyWorship menu: **Edit Item…**
@@ -187,11 +187,11 @@ author, copyright, theme, lines per slide, outline and size. The Preview panel a
 bold, italic and alignment row for the song being previewed.
 
 **Sharing songs.** In the Songs tab, click one song, then **Ctrl+click** more (or **Shift+click**
-for a range). Right-click, choose **Share songs as a file…**, and save the `.nnwomsongs` file. Send it
+for a range). Right-click, choose **Share songs as a file…**, and save the `.worshiplysongs` file. Send it
 by WhatsApp, e-mail or a USB drive. On the other laptop, double-click the file (or press **Import** and
 choose it) and every song is added; songs already there are skipped.
 
-**Built-in backgrounds.** Nnwom comes with 14 looping videos and 7 pictures (**Media** tab, named
+**Built-in backgrounds.** Worshiply comes with 14 looping videos and 7 pictures (**Media** tab, named
 *Worship Motion 01…* and *Worship Still 01…*). Use them in **Settings > Themes**. Delete the ones you
 do not want; they do not come back.
 
@@ -266,7 +266,7 @@ at once, turn off *Ask before showing it* in Settings > Listening. It uses the m
 and speech engine chosen for Listen, and the Bible chosen in the Bible tab. Press Listen
 again to stop.
 
-**Your own Bibles.** Nnwom looks for EasyWorship `.ewb` files by itself the first time it
+**Your own Bibles.** Worshiply looks for EasyWorship `.ewb` files by itself the first time it
 starts, and again when you press **Find on this computer** in the Bibles window. The table
 can be sorted (click Reference or Scripture) and its columns pulled wider.
 
@@ -280,21 +280,21 @@ passages use it. To change one passage, drag a picture or video from Media onto 
 schedule, just as with a song. The Themes tab can be sorted by name or by newest.
 
 **More Bibles.** The **King James Version** and the **Bible in Basic English** come with
-Nnwom (both public domain) and need no internet. Choose **More available...** at the end
+Worshiply (both public domain) and need no internet. Choose **More available...** at the end
 of the Bible list to:
 
 - read about a Bible and download it: click one in the list to see its full name, short
   name (such as ASNA), language, copyright and size, then press **Install**. Twi (Asante,
   Akuapem and others), Ewe, Dagbani and Hausa come from the Beblia project on GitHub
   (needs internet once). Click an installed Bible and press **Remove** to delete it, or
-- **Import Bible files** from this laptop. Pick several at once. Nnwom reads Beblia and
+- **Import Bible files** from this laptop. Pick several at once. Worshiply reads Beblia and
   Zefania XML, JSON, text with a verse on each line (`John 3:16 For God so loved...`), and
   the newer EasyWorship `.ewb` files. Very old `.ewb` files (the first NIV, for example)
   are refused with a message.
 
 A Bible you add stays on this laptop, can be removed again, and keeps letters such as
 ɛ and ɔ. Modern translations (NIV, ESV and so on) belong to their publishers and are not
-included with Nnwom. Import only the ones your church is licensed to use, and do not
+included with Worshiply. Import only the ones your church is licensed to use, and do not
 pass the files on.
 
 **Phone.** The **Bible** tab on the phone remote takes a place such as `john 3:16` and
@@ -351,11 +351,11 @@ slide ends it.
 
 ### The gospel library
 
-About 970 gospel songs **come with Nnwom**: a new laptop has them the first time it
+About 970 gospel songs **come with Worshiply**: a new laptop has them the first time it
 starts (it takes a minute or two in the background). Songs you already have are
 left alone, and a song you delete does not come back.
 
-Nnwom also comes with a list of 1,284 gospel songs and their singers (no lyrics).
+Worshiply also comes with a list of 1,284 gospel songs and their singers (no lyrics).
 It is used so that:
 
 - **a spelling mistake** in a title or a singer's name still finds the song;
@@ -366,15 +366,15 @@ It is used so that:
 **Settings > Song library > Download lyrics** saves the lyrics of those songs on
 the laptop, and the Twi and English songs of **Gospel Ghana** (ghospel.org). It
 takes a while, needs internet, and shows how far it has got; you can stop and carry
-on later. Some songs have no lyrics online, and Nnwom says how many. After that, **a line of any of them finds the song**,
+on later. Some songs have no lyrics online, and Worshiply says how many. After that, **a line of any of them finds the song**,
 and Listen compares the singing with all of them, with no internet. Do this once,
 before the service. Use it only if your church is licensed to show these songs.
 
-When you search by a title, Nnwom also looks in Gospel Ghana, so **Akan (Twi)
+When you search by a title, Worshiply also looks in Gospel Ghana, so **Akan (Twi)
 songs** are found with their Twi words. The English lines printed under them on that
 site are left out.
 
-Gospel Ghana's website can refuse programs. When it does, Nnwom skips it without an
+Gospel Ghana's website can refuse programs. When it does, Worshiply skips it without an
 error, the lyrics download says so, and the other sites and the catalog still work. If
 that happens, Twi songs can still be added with **Import** or typed with **New song**.
 
@@ -382,12 +382,12 @@ that happens, Twi songs can still be added with **Import** or typed with **New s
 
 1. Press `F`, type the title, the singer, or **any line you remember from the
    song**, and press **Enter**. A line is searched in your saved songs, then
-   online: Nnwom finds the song and **checks that its lyrics really contain your
+   online: Worshiply finds the song and **checks that its lyrics really contain your
    line** before showing it. Only gospel songs are shown.
    If a gospel song is not on the list, press **Show other songs**.
-   Nnwom also reads eleven gospel lyrics websites (listed in the README) for the same words,
+   Worshiply also reads eleven gospel lyrics websites (listed in the README) for the same words,
    and the result says which site it came from. **Lyricsify, Genius, Musixmatch and
-   Letras refuse programs**, so Nnwom cannot read them. For a song from one of those,
+   Letras refuse programs**, so Worshiply cannot read them. For a song from one of those,
    download the **.lrc** or copy the words into a **.txt** file and press **Import**
    (an .lrc file becomes a song with its title and singer, a new verse after each long pause).
 2. **Your saved songs** are listed at once, with or without internet. Songs from
@@ -400,12 +400,12 @@ that happens, Twi songs can still be added with **Import** or typed with **New s
 
 1. Press `M` and allow the microphone.
 2. Check the **microphone name** beside the level bar. The bar must move when there
-   is singing. If it does not, choose another microphone in that list; Nnwom
+   is singing. If it does not, choose another microphone in that list; Worshiply
    remembers it. For the laptop's own microphone, choose **Microphone Array**.
 3. Let it hear 15 to 40 seconds. The words heard are shown with matching songs.
 4. Choose, check, show, and save. Nothing is shown until you choose it.
 
-Nnwom hears only what the microphone hears. To try it with a song played on the
+Worshiply hears only what the microphone hears. To try it with a song played on the
 same laptop, unplug headphones and play it through the speakers.
 
 Two free engines (choose in **Settings**):
@@ -435,11 +435,11 @@ then follows the song, and the Live panel shows `Next in 6s`.
 
 **Where the times come from.**
 - **Synced timing** (best): for most songs the free lyrics service holds the time of
-  every line of the recording. Nnwom finds it by itself the first time Auto is
+  every line of the recording. Worshiply finds it by itself the first time Auto is
   used on a song (internet needed), keeps it on the laptop, and matches it to your
   slides, whatever the lines per slide. Songs saved with **Settings > Song library
   > Download lyrics** already have it. The Live panel says *synced timing*.
-- **Estimated timing**: with no internet or no timing found, Nnwom works it out from
+- **Estimated timing**: with no internet or no timing found, Worshiply works it out from
   the words (about 1.2 seconds a line plus 0.6 of a second a word, with pauses at commas,
   full stops and verse ends, and a line is never under 3 seconds). It says *estimated timing*.
 
@@ -455,7 +455,7 @@ If a slide still moves too soon, set the seconds yourself:
     takes (for example 6.0s). **Auto** works it out from the words again.
   - **Teach it**: the surest way for any song, including Twi songs. Put the first
     slide on screen, press **Teach it** as the music starts, sing the song and press
-    **Next** as each new slide begins, then **Save it**. Nnwom keeps those moments, and
+    **Next** as each new slide begins, then **Save it**. Worshiply keeps those moments, and
     Auto uses *your timing* from then on, even if you change the lines per slide.
   - **Reset** forgets everything for that song (the recording's timing is looked up
     again next time).
@@ -465,7 +465,7 @@ If a slide still moves too soon, set the seconds yourself:
 
 **You are always right.**
 - Change a slide by hand (Next, Previous, a click) and the clock moves to that
-  slide's start. Nnwom also learns the song's pace from your presses, but only within
+  slide's start. Worshiply also learns the song's pace from your presses, but only within
   a small range, so one early press cannot make it hurry.
 - If the screen is behind the clock it **jumps to the right slide**, never back.
 - **Sync** means "this slide's first line is being sung right now". Use it when the
@@ -494,7 +494,7 @@ the recording just heard. Empty the box to remove the button.
 At the right of the song list: **Added** shows only the songs added today, in the last
 7 or 30 days or 3 months, or since a date you pick (newest first). **Select all** chooses
 every song shown (up to 400) and **Send…** saves the chosen songs, or all shown when none
-are chosen, as one `.nnwomsongs` file. Give the file to the sister church: opening it
+are chosen, as one `.worshiplysongs` file. Give the file to the sister church: opening it
 there adds the songs.
 
 ### AI Assistant
@@ -574,33 +574,33 @@ file.
 
 | Problem | What to do |
 |---|---|
-| Nnwom does not open | Wait ten seconds and open it again. If it still fails, restart the computer |
-| "Reconnecting…" stays on screen | Close all Nnwom windows and open Nnwom again |
-| Power cut or crash | Open Nnwom, press **Live**. The same screen comes back |
+| Worshiply does not open | Wait ten seconds and open it again. If it still fails, restart the computer |
+| "Reconnecting…" stays on screen | Close all Worshiply windows and open Worshiply again |
+| Power cut or crash | Open Worshiply, press **Live**. The same screen comes back |
 | "Could not reach the internet" | Saved songs, themes, media and live type still work |
 | Listen: "No sound from..." | Choose another microphone in the list beside the level bar |
 | A video stutters | Use a smaller video (720p) |
 | A video has no sound | Check the **Sound** button on the Live side and the computer's volume |
-| Phone cannot open the remote | Same Wi-Fi? Try the other addresses; allow Nnwom on private networks in the firewall; or use a phone hotspot |
+| Phone cannot open the remote | Same Wi-Fi? Try the other addresses; allow Worshiply on private networks in the firewall; or use a phone hotspot |
 | The projector shows the operator screen | Windows key + P > **Extend** |
 
 ## 10. Backing up, moving and updating
 
 Your songs, schedules, themes, pictures and videos are in one folder. Open it
-from the Start menu: **Nnwom songs and backups**, then the `data` folder.
+from the Start menu: **Worshiply songs and backups**, then the `data` folder.
 
-- **Back up:** close Nnwom, then copy the `data` folder to a USB drive.
-- **Move to another computer:** install Nnwom there, open and close it once,
+- **Back up:** close Worshiply, then copy the `data` folder to a USB drive.
+- **Move to another computer:** install Worshiply there, open and close it once,
   then replace its `data` folder with yours.
-- **Update:** when a newer Nnwom is out, a box offers **Install Update**, **Remind Me
-  Later** or **Skip This Version**. Install Update downloads the Setup file; close Nnwom and
+- **Update:** when a newer Worshiply is out, a box offers **Install Update**, **Remind Me
+  Later** or **Skip This Version**. Install Update downloads the Setup file; close Worshiply and
   run it. Your songs are kept, and a copy of the
   database is saved in `data\backups` before it changes.
-- **Remove:** Windows **Settings > Apps > Nnwom > Uninstall**. The songs folder
+- **Remove:** Windows **Settings > Apps > Worshiply > Uninstall**. The songs folder
   stays.
 
-**If you used Nnwom from this folder before** (with `start.bat`): install the app,
-close Nnwom, then double-click **`copy-my-songs-to-app.bat`** once.
+**If you used Worshiply from this folder before** (with `start.bat`): install the app,
+close Worshiply, then double-click **`copy-my-songs-to-app.bat`** once.
 
 ## 11. Privacy, permission and who can do what
 
@@ -616,7 +616,7 @@ Goes to the internet only when you use these:
   from), then the song's name to lrclib.net. No account.
 - **Download lyrics:** the titles and singers in the gospel list, one at a time,
   to lrclib.net, and the Gospel Ghana song pages from ghospel.org.
-- **Updates:** Nnwom asks GitHub which version is the newest (nothing about the church
+- **Updates:** Worshiply asks GitHub which version is the newest (nothing about the church
   is sent). Turn it off in **Settings > Updates**.
 - **AI Assistant:** what is typed in that tab, and the last few answers, to the AI
   service chosen in Settings (OpenAI, Google, Anthropic, Groq or OpenRouter).
@@ -628,7 +628,7 @@ Most songs are protected by copyright. Finding lyrics online does not give
 permission to project or livestream them. Ask your leaders about a licence (for
 example from CCLI). Use only pictures and videos you are allowed to use.
 
-## Building and changing Nnwom
+## Building and changing Worshiply
 
 See [DEVELOPERS.md](DEVELOPERS.md). The project brief and its decisions
 log are in [PROJECT_BRIEF.md](PROJECT_BRIEF.md).

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Nnwom
+# Worshiply
 
 ### The church presentation platform that keeps a service simple, organized and distraction-free.
 
@@ -9,7 +9,7 @@ slides and announcements, all from one central place, and most of it **without i
 
 **Windows, Mac and Linux · Free · One installer · Works offline**
 
-[Install](#install-in-five-minutes) · [Features](#what-nnwom-does) · [Full user guide](docs/USER_GUIDE.md)
+[Install](#install-in-five-minutes) · [Features](#what-worshiply-does) · [Full user guide](docs/USER_GUIDE.md)
 
 </div>
 
@@ -18,7 +18,7 @@ slides and announcements, all from one central place, and most of it **without i
 ## What makes it different
 
 - **Built for worship.** Designed around the natural flow of a church service: a schedule for the day, songs, Scripture, media and announcements in order.
-- **Instant Scripture lookup.** Type "John 3:16", or let Nnwom hear the pastor say it, and the passage is ready to show.
+- **Instant Scripture lookup.** Type "John 3:16", or let Worshiply hear the pastor say it, and the passage is ready to show.
 - **Integrated songbook.** Hundreds of songs come with it. Show a planned song, or find one on the spot from a line you remember.
 - **Independent screen control.** Show different content on two sanctuary screens at the same time, with a switch to choose which one you are controlling. Singers also get their own stage screen.
 - **Mobile control.** Run the slides from a phone, like a PowerPoint clicker, and jump to any slide.
@@ -27,14 +27,14 @@ slides and announcements, all from one central place, and most of it **without i
 
 ---
 
-## What Nnwom does
+## What Worshiply does
 
 ### Find the right song
 
 | | |
 |---|---|
 | **Search by title or singer** | A built-in list of **1,284 gospel songs** and their singers fixes spelling mistakes: `mercy chiwo` finds Mercy Chinwo. |
-| **Search by a line** | Do not know the title? Type a line you remember, for example *"Emmanuel has done it again"*. Nnwom searches your songs, then the internet, and **checks that the song's lyrics really contain your line** before showing it. |
+| **Search by a line** | Do not know the title? Type a line you remember, for example *"Emmanuel has done it again"*. Worshiply searches your songs, then the internet, and **checks that the song's lyrics really contain your line** before showing it. |
 | **Gospel lyrics websites** | Searches also read eleven gospel lyrics sites at once (GospelVie, African Gospel Lyrics, Gospel Lyrics NG, Gospel Songs NG, NotJustOk, TooXclusive, Ghana Gospel Songs, Ghana Motion, Ghana Songs, PraiseZion, Gospel Minds) and show which site a song came from. When no site has every typed word, the longest word is tried alone and the results are checked against everything typed. Sites that block programs (Lyricsify, Genius, Musixmatch, Letras) cannot be read, but their `.lrc` or `.txt` files can be **imported**. |
 | **Search by field** | In the Songs tab, search only Title, Author, Copyright or Words. |
 | **Gospel only** | Online results are gospel songs. A gospel song that is not on the list is still reachable with **Show other songs**. |
@@ -72,7 +72,7 @@ Press **Auto** when the song starts, and the slides come by themselves.
   you put on a slide (up to 5).
 - **Every line is sung before the slide moves.** Slides never come early on
   purpose. You can add a delay, set the seconds per line yourself, or use **Teach
-  it**: sing the song once, press Next as each slide begins, and Nnwom remembers
+  it**: sing the song once, press Next as each slide begins, and Worshiply remembers
   *your* timing for that song. This works for **Twi songs too**.
 - **Sync with a recording**, the way Spotify's lyrics are timed: right-click a song, choose *Sync with a recording…*, pick the song's audio file (mp3, m4a, wav), play it and press **Space** as each slide's first words are sung. Mistakes can be undone, and the arrow keys skip 3 seconds. It is kept as that song's own timing, so it works for Twi songs that no website has timed.
 - **−5s / +5s** and **Sync** pull the slides back in line when the singers drift.
@@ -119,10 +119,10 @@ familiar from the first minute.
   Medium, Small or Ledger view for each list.
 - **EasyWorship-style song editor**: type the words and see the slide beside them; change font, size, **text colour**, bold, alignment and position, or open the **Inspector** for title, author, copyright, theme and outline. **Drag the words** on the slide and pull the handles to size and place them. Each song keeps its own look.
 - **Double-click a song** to add it to the schedule.
-- **Share songs with another church**: pick several songs (Ctrl or Shift + click), right-click, **Share songs as a file**. Whoever opens that `.nnwomsongs` file gets them all.
+- **Share songs with another church**: pick several songs (Ctrl or Shift + click), right-click, **Share songs as a file**. Whoever opens that `.worshiplysongs` file gets them all.
 - **21 backgrounds included**: looping videos and pictures ready to use as slide backgrounds.
 - **Welcome tour** on first start (and **Help > Quick tour**), a 3D card carousel.
-- **Save the schedule as a `.nnwom` file** (double-click it to open), and get asked
+- **Save the schedule as a `.worshiply` file** (double-click it to open), and get asked
   *"The current Schedule is not saved. Would you like to save it now?"* before you
   lose changes.
 - **Themes**: fonts, sizes, colours, outline, position, backgrounds, slide fades.
@@ -143,7 +143,7 @@ familiar from the first minute.
 
 - **Works offline.** Saved songs, themes, pictures, videos and live typing need no
   internet.
-- **Survives a power cut.** Open Nnwom, press Live, and the same slide is back.
+- **Survives a power cut.** Open Worshiply, press Live, and the same slide is back.
 - **No account, no subscription, no cloud.** Songs live in one folder on your laptop
   that you can copy to a USB drive.
 - **Updates keep your songs**, with a database backup taken first.
@@ -152,12 +152,12 @@ familiar from the first minute.
 
 ## Install in five minutes
 
-1. Copy **`Nnwom-Setup-1.21.1.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.21.1.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More info**,
    then **Run anyway**. (Windows says this because the file is not signed with a paid
    certificate. Only run a copy you got from someone you trust.)
 3. Press **Next** and **Install**. No administrator password is needed.
-4. Open **Nnwom** from the desktop icon.
+4. Open **Worshiply** from the desktop icon.
 5. If Windows Firewall asks, choose **Private networks** and **Allow**, so phones can
    use the remote.
 
@@ -165,7 +165,7 @@ Python and the free offline listening are inside the installer. Nothing else to
 download.
 
 **Every service:** connect the projector, press **Windows key + P**, choose
-**Extend**, open Nnwom and click **Live**.
+**Extend**, open Worshiply and click **Live**.
 
 Fifteen public-domain hymns and spirituals are built in so you can try it straight
 away.
@@ -198,7 +198,7 @@ We would rather you know before your next service:
   singing is usually not understood**. For those songs, save them in your library
   and search by a line, then use **Teach it** for the timing.
 - **Automatic slides are only as good as their timing.** Where no recording timing
-  exists, Nnwom estimates it from the words; adjust it once and it is remembered for
+  exists, Worshiply estimates it from the words; adjust it once and it is remembered for
   that song.
 - **Windows, macOS and Linux.** Pushing a tag such as `v1.18.0` builds all of them
   (`.github/workflows/release.yml`). The Mac and Linux builds are new and have had
@@ -223,7 +223,7 @@ settings; phones need the PIN.
 - [**User guide**](docs/USER_GUIDE.md): every feature, every key, and what to do when
   something goes wrong.
 - [Developer guide](docs/DEVELOPERS.md) and [project brief](docs/PROJECT_BRIEF.md):
-  how Nnwom is built and why.
+  how Worshiply is built and why.
 
 ## Built with
 
@@ -234,7 +234,7 @@ Python, FastAPI, SQLite, plain JavaScript, faster-whisper, and the free
 
 <div align="center">
 
-**Nnwom** means *songs* in Twi.
+**Worshiply** means *songs* in Twi.
 
 Made so that no one at a service has to hunt for the words.
 
@@ -251,9 +251,9 @@ The other screens (operator, projector, stage) are still plain JavaScript in
 ```
 cd ui
 npm install
-npm run dev      # a live copy that talks to Nnwom running on port 8000
+npm run dev      # a live copy that talks to Worshiply running on port 8000
 npm run build    # writes the screens to frontend/app, which Python serves
 ```
 
-The built files in `frontend/app` are kept in the repository, so running Nnwom
+The built files in `frontend/app` are kept in the repository, so running Worshiply
 from the source folder needs no Node.js.
