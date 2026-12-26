@@ -130,6 +130,7 @@ export type Content = {
   logo?: boolean;
   countdownEnd?: string | null;
   countdownLabel?: string;
+  alerts?: import("./AlertLayer").AlertsState | null;
   media?: MediaState | null;
   settings?: Settings;
 };

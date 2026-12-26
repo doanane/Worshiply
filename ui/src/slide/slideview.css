@@ -174,3 +174,13 @@ html.transparent .sv-background {
 .sv-text .w.sung {
   color: var(--highlight, #ffd400);
 }
+
+/* ---- alerts */
+@keyframes alert-scroll {
+  from {
+    transform: translateX(var(--from, 100%));
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

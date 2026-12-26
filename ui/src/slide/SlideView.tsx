@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { fitText } from "../lib/fit";
+import { AlertLayer } from "./AlertLayer";
 import { withDecor } from "./content";
 import { MediaLayer } from "./MediaLayer";
 import { ShapeNode } from "./shapes";
@@ -45,6 +46,8 @@ export type SlideViewProps = {
   onBlocked?: () => void;
   /** The word being sung: line and word, or null. */
   highlight?: { line: number; word: number } | null;
+  /** An alert has run its course; tell the server so it can clear it. */
+  onAlertDone?: (id: string) => void;
   className?: string;
 };
 
@@ -60,6 +63,7 @@ export function SlideView({
   sound = false,
   onBlocked,
   highlight = null,
+  onAlertDone,
   className = "",
 }: SlideViewProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -252,6 +256,7 @@ export function SlideView({
         {screen === "countdown" && countdownEnd && <Countdown end={countdownEnd} label={content.countdownLabel} />}
       </div>
       <div className="sv-black" />
+      <AlertLayer alerts={content.alerts} onDone={onAlertDone} />
     </div>
   );
 }
