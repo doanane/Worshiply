@@ -1,4 +1,4 @@
-export const REPO = "https://github.com/doanane/nnwom";
+export const REPO = "https://github.com/doanane/Worshiply";
 export const VERSION = "1.21.1";
 export const SHA256 = "5b623899f62c31bb94fc0d4341b13c091940816e0203d51d3a7e3bfefd01ad04";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
