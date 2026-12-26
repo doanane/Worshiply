@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
 from app import paths
-from app.api import assistant, bible, alerts, listening, live, look, messages, output, remote, schedule, screens, songs, system
+from app.api import assistant, bible, alerts, listening, live, look, messages, output, remote, schedule, screens, sermons, songs, system
 from app.api.errors import add_error_messages
 from app.services import Services
 
@@ -31,6 +31,7 @@ ROUTERS = (
     system.router,
     output.router,
     alerts.router,
+    sermons.router,
     remote.router,
     screens.router,
 )
