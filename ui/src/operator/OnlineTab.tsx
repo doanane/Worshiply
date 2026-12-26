@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { useAudio, useFinder } from "./audio";
+import { useOp } from "./store";
+import { Thumb } from "./Thumb";
 import { dragProps } from "./dnd";
 import { Icon } from "./icons";
 import { keyOf, type Result } from "./finder";
@@ -19,12 +22,44 @@ function Marked({ text, ranges }: { text: string; ranges: [number, number][] }) 
   return <>{parts}</>;
 }
 
+/** The slides the words make: a blank line or a [Verse] heading starts a part, long parts split by `per`. */
+function slidesOf(text: string, per: number) {
+  const parts: { label: string; lines: string[] }[] = [];
+  let current: { label: string; lines: string[] } | null = null;
+  let verses = 0;
+  for (const raw of text.split(/\r?\n/)) {
+    const head = raw.match(/^\s*\[([^\]]*)\]\s*$/);
+    if (head) {
+      current = { label: head[1].trim(), lines: [] };
+      parts.push(current);
+    } else if (!raw.trim()) {
+      current = null;
+    } else {
+      if (!current) {
+        current = { label: `Verse ${++verses}`, lines: [] };
+        parts.push(current);
+      }
+      current.lines.push(raw.trim());
+    }
+  }
+  const slides: { label: string; lines: string[] }[] = [];
+  for (const part of parts) for (let i = 0; i < part.lines.length; i += per) slides.push({ label: part.label, lines: part.lines.slice(i, i + per) });
+  return slides;
+}
+
 /** Online & Listen: search by typing or by listening, check the words, then show the song. */
 export function OnlineTab() {
   const { finder, finderInput, closeFinder } = useAudio();
   const view = useFinder();
   const picked = view.chosen;
   const saved = Boolean(picked?.song_id) && picked?.source === "Your songs";
+  const op = useOp();
+  const theme = op.themes.find((t) => t.is_default) ?? op.themes[0];
+  const [asSlides, setAsSlides] = useState(() => localStorage.getItem("nnwom.lyricsView") === "slides");
+  const pick = (slides: boolean) => {
+    setAsSlides(slides);
+    localStorage.setItem("nnwom.lyricsView", slides ? "slides" : "list");
+  };
 
   return (
     <div id="tab-online" className="tab" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); closeFinder(); } }}>
@@ -105,9 +140,24 @@ export function OnlineTab() {
                 <button type="button" className="primary" onClick={() => void finder.use(picked, { show: true })}><Icon name="send" />Show</button>
                 {!picked.song_id && <button type="button" onClick={() => void finder.use(picked, { save: true })}><Icon name="save" />Save</button>}
                 {(saved || picked.song_id) && <span className="badge ok">Saved</span>}
+                <span className="seg-pair">
+                  <button type="button" className={asSlides ? "" : "on"} title="List view" aria-label="List view" onClick={() => pick(false)}><Icon name="menu" /></button>
+                  <button type="button" className={asSlides ? "on" : ""} title="Slide view" aria-label="Slide view" onClick={() => pick(true)}><Icon name="slides" /></button>
+                </span>
               </div>
               <h3>{picked.title}</h3>
-              <div className="lyrics">{picked.lyrics}</div>
+              {asSlides && theme ? (
+                <div className="lyrics lyric-slides">
+                  {slidesOf(picked.lyrics ?? "", op.settings?.lines_per_slide ?? 2).map((slide, i) => (
+                    <div key={i} className="lyric-slide">
+                      <div className="shot"><Thumb theme={theme} lines={slide.lines} settings={op.settings} /></div>
+                      <span className="lyric-label"><b>{i + 1}</b> {slide.label}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="lyrics">{picked.lyrics}</div>
+              )}
             </>
           )}
         </div>
