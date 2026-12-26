@@ -8,10 +8,10 @@ import { useToast } from "./Toast";
 import { useUpdates } from "./Updates";
 import { useLayout } from "./Workspace";
 
-type Title = "file" | "edit" | "live" | "view" | "help";
+type Title = "file" | "edit" | "live" | "screens" | "view" | "help";
 const LINE: MenuItem = { separator: true };
 
-export function MenuBar({ onTab, onProjector, onEdit, onNewSong, online }: { onTab: (tab: string) => void; onProjector: () => void; onEdit: (songId: string) => void; onNewSong: () => void; online: boolean }) {
+export function MenuBar({ onTab, onProjector, projectorOpen, onEdit, onNewSong, online }: { onTab: (tab: string) => void; onProjector: () => void; projectorOpen: boolean; onEdit: (songId: string) => void; onNewSong: () => void; online: boolean }) {
   const op = useOp();
   const layout = useLayout();
   const dialogs = useDialogs();
@@ -64,6 +64,14 @@ export function MenuBar({ onTab, onProjector, onEdit, onNewSong, online }: { onT
           { label: "Show a verse…", hint: "V", action: () => dialogs.open("verse") },
           LINE, { label: "Show Live Output", action: onProjector },
         ];
+      case "screens":
+        return [
+          { label: "Live screen", checked: projectorOpen, action: onProjector },
+          { label: "Stage screen", action: () => document.getElementById("open-stage")?.click() },
+          LINE,
+          { label: "Configure Screens…", hint: "Ctrl+Alt+1", action: () => dialogs.open("screens") },
+          { label: "Test Patterns…", action: () => dialogs.open("screens", "test") },
+        ];
       case "view":
         return [
           { label: "Songs", action: () => onTab("songs") },
@@ -103,7 +111,7 @@ export function MenuBar({ onTab, onProjector, onEdit, onNewSong, online }: { onT
     openMenu(box.left, box.bottom, items(title), element);
   };
 
-  const titles: [Title, string][] = [["file", "File"], ["edit", "Edit"], ["live", "Live"], ["view", "View"], ["help", "Help"]];
+  const titles: [Title, string][] = [["file", "File"], ["edit", "Edit"], ["live", "Live"], ["screens", "Screens"], ["view", "View"], ["help", "Help"]];
   return (
     <nav id="menubar" aria-label="Menu">
       {titles.map(([id, label]) => (
