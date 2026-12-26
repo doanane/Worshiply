@@ -11,7 +11,7 @@ import { useLayout } from "./Workspace";
 type Title = "file" | "edit" | "live" | "screens" | "view" | "help";
 const LINE: MenuItem = { separator: true };
 
-export function MenuBar({ onTab, onProjector, projectorOpen, onEdit, onNewSong, online }: { onTab: (tab: string) => void; onProjector: () => void; projectorOpen: boolean; onEdit: (songId: string) => void; onNewSong: () => void; online: boolean }) {
+export function MenuBar({ onTab, onProjector, projectorOpen, onScreen2, screen2Open, onEdit, onNewSong, online }: { onTab: (tab: string) => void; onProjector: () => void; projectorOpen: boolean; onScreen2: () => void; screen2Open: boolean; onEdit: (songId: string) => void; onNewSong: () => void; online: boolean }) {
   const op = useOp();
   const layout = useLayout();
   const dialogs = useDialogs();
@@ -67,6 +67,7 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onEdit, onNewSong, 
       case "screens":
         return [
           { label: "Live screen", checked: projectorOpen, action: onProjector },
+          { label: "Screen 2", checked: screen2Open, action: onScreen2 },
           { label: "Stage screen", action: () => document.getElementById("open-stage")?.click() },
           LINE,
           { label: "Configure Screens…", hint: "Ctrl+Alt+1", action: () => dialogs.open("screens") },
