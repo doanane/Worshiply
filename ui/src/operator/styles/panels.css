@@ -950,3 +950,8 @@ dialog.ask p {
   background: var(--accent, #2f66c8);
   color: #fff;
 }
+
+/* Which screen the Live buttons control */
+.target-switch { display: inline-flex; margin: 0 8px; border: 1px solid var(--seam); border-radius: 3px; overflow: hidden; }
+.target-switch button { padding: 1px 9px; border: 0; border-radius: 0; background: transparent; font-size: 12px; }
+.target-switch button.on { background: #31456b; color: #fff; }
