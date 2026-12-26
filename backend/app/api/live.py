@@ -2,7 +2,9 @@
 
 from datetime import UTC, date, datetime, time, timedelta
 
-from fastapi import HTTPException
+from typing import Annotated
+
+from fastapi import HTTPException, Query
 
 from app.api import operator_router
 from app.core.models import Highlight, LiveCommand, TypedLine
@@ -11,10 +13,13 @@ from app.services import ServicesDep
 
 router = operator_router()
 
+# 1 is the main screen; 2 is the second screen, which shows its own content.
+Screen = Annotated[int, Query(ge=1, le=2)]
+
 
 @router.get("/live")
-def get_live(s: ServicesDep):
-    return s.live.snapshot()
+def get_live(s: ServicesDep, screen: Screen = 1):
+    return s.live_for(screen).snapshot()
 
 
 @router.post("/live/highlight", status_code=204)
@@ -25,8 +30,8 @@ def highlight_word(body: Highlight, s: ServicesDep):
 
 
 @router.post("/live")
-def change_live(body: LiveCommand, s: ServicesDep):
-    live, source = s.live, "operator"
+def change_live(body: LiveCommand, s: ServicesDep, screen: Screen = 1):
+    live, source = s.live_for(screen), "operator"
     match body.action:
         case "goto":
             if body.song_id is None:
@@ -64,8 +69,8 @@ def change_live(body: LiveCommand, s: ServicesDep):
 
 
 @router.post("/live/type")
-def type_line(body: TypedLine, s: ServicesDep):
-    song_id, state = s.live.type_line(
+def type_line(body: TypedLine, s: ServicesDep, screen: Screen = 1):
+    song_id, state = s.live_for(screen).type_line(
         body.line, body.draft_id, body.new_section, "operator"
     )
     s.hub.publish({"type": "songs"})
