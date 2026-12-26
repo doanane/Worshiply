@@ -199,6 +199,17 @@ class SettingsPatch(BaseModel):
     highlight_color: str | None = Field(default=None, pattern=HEX_COLOR)
     font_min: int | None = Field(default=None, ge=12, le=200)
     logo_media: str | None = Field(default=None, max_length=64)
+    alert_nursery_enabled: bool | None = None
+    alert_nursery_color: str | None = Field(default=None, pattern=HEX_COLOR)
+    alert_nursery_opacity: int | None = Field(default=None, ge=0, le=100)
+    alert_nursery_location: Literal["top-left", "top-right", "bottom-left", "bottom-right"] | None = None
+    alert_nursery_remove_after: int | None = Field(default=None, ge=0, le=3600)
+    alert_message_enabled: bool | None = None
+    alert_message_color: str | None = Field(default=None, pattern=r"^(#[0-9a-fA-F]{6})?$")
+    alert_message_opacity: int | None = Field(default=None, ge=0, le=100)
+    alert_message_location: Literal["top", "middle", "bottom"] | None = None
+    alert_message_speed: int | None = Field(default=None, ge=1, le=100)
+    alert_message_size: int | None = Field(default=None, ge=3, le=14)
     screen_output: str | None = Field(default=None, max_length=100)
     screen_fullscreen: bool | None = None
     screen_ratio: Literal["auto", "16:9", "16:10", "4:3"] | None = None

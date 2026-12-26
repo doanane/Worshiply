@@ -19,6 +19,18 @@ DEFAULTS: dict[str, Any] = {
     "scripture_theme": "",  # the theme new Bible passages use; "" is the default theme
     "presentation_theme": "",  # the theme new presentations use; "" is the default theme
     "logo_media": "",
+    "alert_templates": None,  # the church's alert templates; None until they are first changed
+    "alert_nursery_enabled": True,
+    "alert_nursery_color": "#ff0000",
+    "alert_nursery_opacity": 100,
+    "alert_nursery_location": "top-right",
+    "alert_nursery_remove_after": 60,  # seconds; 0 keeps it until it is removed
+    "alert_message_enabled": True,
+    "alert_message_color": "",  # "" is no background
+    "alert_message_opacity": 100,
+    "alert_message_location": "bottom",
+    "alert_message_speed": 50,
+    "alert_message_size": 5,  # percent of the screen's height
     "screen_output": "",  # the monitor the live screen opens on; "" is the first that is not the main one
     "screen_fullscreen": True,  # Live opens the screen full size by itself
     "screen_ratio": "auto",  # auto matches the monitor; or 16:9, 16:10, 4:3
@@ -54,7 +66,7 @@ DEFAULTS: dict[str, Any] = {
 }
 
 _HIDDEN = frozenset(
-    {"ai_model_found", "library_version", "update_skipped", "update_remind", "seeded_files", "seeded_media", "bibles_looked", "font_max", "background_color", "text_color", "background_image"}
+    {"alert_templates", "ai_model_found", "library_version", "update_skipped", "update_remind", "seeded_files", "seeded_media", "bibles_looked", "font_max", "background_color", "text_color", "background_image"}
 )
 
 # Settings every screen may see. Anything else (the PIN) stays on the laptop.
