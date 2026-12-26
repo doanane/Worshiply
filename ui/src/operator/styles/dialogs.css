@@ -1197,3 +1197,35 @@ dialog.sync {
   justify-content: flex-end;
   margin-top: 10px;
 }
+
+/* Alerts */
+#alerts { width: min(640px, 94vw); }
+.al-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+.al-box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--seam); border-radius: 3px; }
+.al-box h3 { margin: 0; }
+.al-row { display: flex; align-items: center; gap: 6px; }
+.al-row input[type="text"] { flex: 1; min-width: 0; }
+.al-note { margin: 0; font-size: 12px; opacity: 0.7; }
+.al-list { display: flex; flex-direction: column; height: 220px; overflow-y: auto; border: 1px solid var(--seam); background: #1c1c1c; }
+.al-list button { padding: 4px 8px; border: 0; border-radius: 0; background: transparent; text-align: left; }
+.al-list button.on { background: #31456b; color: #fff; }
+.al-minutes { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; }
+.al-minutes input { width: 56px; }
+#alerts .bar, #alert-edit .bar, #alert-simple .bar { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.grow { flex: 1; }
+.al-compose { display: flex; flex-direction: column; gap: 4px; }
+.al-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.al-tools input[type="color"] { width: 28px; height: 24px; padding: 0; }
+.al-style { min-width: 26px; }
+.al-style.on { background: #31456b; color: #fff; }
+.al-menu { position: relative; }
+.al-pop { position: absolute; z-index: 5; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 190px; border: 1px solid #6a6a6a; background: var(--header); }
+.al-pop button { padding: 5px 10px; border: 0; text-align: left; }
+#alert-edit .grid, #alert-simple .grid { grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
+.al-anchor { position: relative; display: inline-flex; }
+.al-dropdown { position: absolute; z-index: 30; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 240px; max-height: 70vh; overflow-y: auto; border: 1px solid #6a6a6a; background: var(--header); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
+.al-dropdown button { padding: 6px 12px; border: 0; border-radius: 0; background: transparent; text-align: left; font-size: 13px; }
+.al-dropdown button:hover:not(:disabled) { background: #31456b; }
+.al-dropdown hr { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--seam); }
+#toolbar .al-dropdown button { display: block; width: 100%; min-width: 0; height: auto; padding: 6px 12px; flex-direction: row; justify-content: flex-start; text-align: left; white-space: nowrap; }
+#alerts .al-list button { display: block; width: 100%; justify-content: flex-start; text-align: left; }
