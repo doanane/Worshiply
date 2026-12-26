@@ -11,6 +11,7 @@ type Monitor = { id: string; name: string; width: number; height: number; primar
 /** Every setting this window shows. The window works on a copy: OK keeps it, Cancel drops it. */
 type Values = {
   screen_output: string;
+  screen2_output: string;
   screen_margin_x: number;
   screen_margin_y: number;
   screen_ratio: string;
@@ -140,6 +141,12 @@ export function OptionsDialog() {
             <select value={draft?.screen_output ?? ""} onChange={(e) => set("screen_output", e.target.value)}>
               <option value="">The first monitor that is not the main one</option>
               {monitors.map((m) => <option key={m.id} value={m.id}>{`Monitor ${m.number}: ${m.name} (${m.width} x ${m.height})${m.primary ? " main" : ""}`}</option>)}
+            </select>
+          ))}
+          {row("Show screen 2 on", (
+            <select value={draft?.screen2_output ?? ""} onChange={(e) => set("screen2_output", e.target.value)}>
+              <option value="">Another monitor than the live screen</option>
+              {monitors.map((m) => <option key={m.id} value={m.id}>{`Monitor ${m.number}: ${m.name} (${m.width} x ${m.height})`}</option>)}
             </select>
           ))}
           {check("screen_fullscreen", "Open the live screen full size")}
