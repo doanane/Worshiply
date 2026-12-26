@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogState";
@@ -18,6 +18,39 @@ type Tab = "hardware" | "colour" | "test";
 
 const TABS: [Tab, string][] = [["hardware", "Hardware"], ["colour", "Colour"], ["test", "Test Patterns"]];
 const PATTERNS: [string, string][] = [["", "Off"], ["bars", "Colour bars"], ["grid", "Grid"], ["white", "White"]];
+
+/** The monitors as a list with a picture of each, grouped under System, as in ProPresenter. */
+function MonitorPicker({ monitors, chosen, onPick }: { monitors: Monitor[]; chosen: Monitor | null; onPick: (m: Monitor) => void }) {
+  const [open, setOpen] = useState(false);
+  const holder = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!holder.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc, true);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc, true); };
+  }, [open]);
+  return (
+    <div className="sc-picker" ref={holder}>
+      <button type="button" className="sc-picker-button" aria-haspopup="listbox" aria-expanded={open} disabled={!monitors.length} onClick={() => setOpen((o) => !o)}>
+        <span>{chosen ? `${chosen.number}. ${chosen.name} (${chosen.width} x ${chosen.height})` : "Main screen"}</span>
+      </button>
+      {open && (
+        <div className="sc-picker-list" role="listbox">
+          <h5>System</h5>
+          {monitors.map((m) => (
+            <button key={m.id} type="button" role="option" aria-selected={m.id === chosen?.id} className={m.id === chosen?.id ? "on" : ""} onClick={() => { onPick(m); setOpen(false); }}>
+              <i className="sc-check-mark">{m.id === chosen?.id ? "\u2713" : ""}</i>
+              <span className="sc-thumb" style={{ aspectRatio: `${m.width} / ${m.height}` }} />
+              <span className="sc-picker-name">{m.number}. {m.name}<small>{m.width} x {m.height}{m.primary ? " \u00b7 main" : ""}</small></span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: () => void }) {
   return (
@@ -188,17 +221,14 @@ export function ScreensDialog() {
               {tab === "hardware" && (
                 <>
                   <div className="sc-grid">
-                    <label>
+                    <div className="sc-field">
                       <span>Output</span>
-                      <select value={chosen?.id ?? ""} disabled={!monitors.length} onChange={(e) => { const m = monitors.find((x) => x.id === e.target.value); if (m) void pick(m); }}>
-                        {monitors.length === 0 && <option value="">Main screen</option>}
-                        {monitors.map((m) => <option key={m.id} value={m.id}>{m.number}. {m.name} ({m.width} x {m.height})</option>)}
-                      </select>
-                    </label>
+                      <MonitorPicker monitors={monitors} chosen={chosen} onPick={(m) => void pick(m)} />
+                    </div>
                     <label>
-                      <span>Shape</span>
+                      <span>Output Target</span>
                       <select value={look.screen_ratio} onChange={(e) => void change({ screen_ratio: e.target.value })}>
-                        <option value="auto">Fill the monitor</option>
+                        <option value="auto">Full</option>
                         <option value="16:9">16:9 widescreen</option>
                         <option value="16:10">16:10</option>
                         <option value="4:3">4:3</option>
