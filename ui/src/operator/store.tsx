@@ -246,6 +246,7 @@ function useOperatorState() {
   const [libraryVersion, setLibraryVersion] = useState(0);
   const [biblesVersion, setBiblesVersion] = useState(0);
   const biblesTimer = useRef(0);
+  const [sermonVersion, setSermonVersion] = useState(0);
   const [alerts, setAlerts] = useState<AlertsState | null>(null);
   const [autoRemote, setAutoRemote] = useState<{ action: string; n: number } | null>(null);
 
@@ -286,6 +287,8 @@ function useOperatorState() {
       // Bibles are added one after another when they are found on this computer.
       window.clearTimeout(biblesTimer.current);
       biblesTimer.current = window.setTimeout(() => setBiblesVersion((n) => n + 1), 600);
+    } else if (m.type === "sermon") {
+      setSermonVersion((n) => n + 1);
     } else if (m.type === "alerts") {
       setAlerts(m as unknown as AlertsState);
     } else if (m.type === "remote_auto") {
@@ -339,7 +342,7 @@ function useOperatorState() {
     liveCommand, previewSong, previewMedia, showSong, reloadPreview, goLive, saveSong, styleSong,
     setlist, setlists, loadSetlists, createSetlist, schedule, changeSetlist, clearSetlist, dirty,
     songsVersion, bumpSongs: () => setSongsVersion((n) => n + 1),
-    mediaVersion, libraryVersion, biblesVersion, autoRemote,
+    mediaVersion, libraryVersion, biblesVersion, sermonVersion, autoRemote,
     bumpLibrary: () => setLibraryVersion((n) => n + 1),
     loadThemes, mediaItems, loadMedia, lastSong, focusSearch,
   };
