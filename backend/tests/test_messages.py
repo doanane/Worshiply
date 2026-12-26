@@ -109,3 +109,19 @@ def test_text_boxes_and_the_place_of_the_words_are_kept(client):
     assert design["texts"][0]["color"] == "#ff0000" and design["texts"][0]["align"] == "left"
     decor = client.get(f"/api/songs/{message['id']}").json()["slides"][0]["decor"]
     assert decor["texts"][0]["size"] == 80
+
+
+def test_some_words_can_have_a_look_of_their_own(client):
+    message = make(client, "blank")
+    slides = message["slides"]
+    slides[0]["lines"] = ["And the earth was without form", "Genesis 1:2 (KJV)"]
+    slides[0]["design"]["spans"] = [
+        {"text": "Genesis 1:2", "nth": 0, "color": "#ff9900", "size": 120, "bold": True},
+        {"text": "bad", "nth": 0},  # no look at all: dropped
+        {"text": "x" * 400, "nth": 500, "color": "red", "size": 9000, "font": "Impact"},  # clamped, bad colour dropped
+        {"nonsense": 1},
+    ]
+    client.put(f"/api/messages/{message['id']}", json={"title": "Look", "slides": slides})
+    first = client.get(f"/api/songs/{message['id']}").json()["slides"][0]["decor"]["spans"]
+    assert first[0] == {"text": "Genesis 1:2", "nth": 0, "color": "#ff9900", "size": 120, "bold": True}
+    assert len(first) == 2 and first[1]["size"] == 300 and first[1]["nth"] == 99 and "color" not in first[1]
