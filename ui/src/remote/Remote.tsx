@@ -33,7 +33,7 @@ export function Remote({ api, onLoggedOut }: { api: RemoteApi; onLoggedOut: (mes
   useKeepAwake();
 
   const online = useLiveSocket((message) => {
-    if (message.type === "state") setLive(message as LiveState);
+    if (message.type === "state" && ((message as { screen?: number }).screen ?? 1) === 1) setLive(message as LiveState);
     else if (message.type === "follow") setFollow(message as Follow);
     else if (message.type === "songs") setScheduleStamp((n) => n + 1);
   });
