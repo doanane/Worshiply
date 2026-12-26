@@ -4,6 +4,7 @@ from pathlib import Path
 
 from app.desktop import output
 from app.desktop.output import choose_monitor, projector_command
+from tests.conftest import add_song
 
 MAIN = {"id": "A", "name": "Laptop", "x": 0, "y": 0, "width": 1920, "height": 1080, "primary": True, "number": 1}
 SIDE = {"id": "B", "name": "Projector", "x": 1920, "y": 0, "width": 1280, "height": 720, "primary": False, "number": 2}
@@ -68,3 +69,22 @@ def test_a_test_pattern_is_not_kept_for_next_time(app, client):
     assert client.get("/api/settings").json()["screen_test"] == "bars"
     client.post("/api/output/close")
     assert client.get("/api/settings").json()["screen_test"] == ""
+
+
+def test_the_second_screen_has_its_own_content_and_window(client, monkeypatch):
+    # Screen 2 keeps its own song, apart from the main screen.
+    song = add_song(client)["id"]
+    main = client.post("/api/live", json={"action": "goto", "song_id": song, "slide_index": 0}).json()
+    assert main["screen"] == 1
+    assert client.get("/api/live?screen=2").json()["song_id"] is None
+    second = client.post("/api/live?screen=2", json={"action": "goto", "song_id": song, "slide_index": 0}).json()
+    assert second["screen"] == 2 and second["song_id"] == song
+    client.post("/api/live", json={"action": "black", "value": True})
+    assert client.get("/api/live?screen=2").json()["black"] is False
+    assert client.post("/api/live?screen=3", json={"action": "next"}).status_code == 422
+
+    opened = []
+    monkeypatch.setattr("app.api.output.list_monitors", lambda: [MAIN, SIDE])
+    monkeypatch.setattr("app.services.Projector.open", lambda self, url, monitor: opened.append((url, monitor)))
+    assert client.post("/api/output/open?screen=2", json={}).json()["open2"] is True
+    assert opened[0][0].endswith("/display?screen=2")
