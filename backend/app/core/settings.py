@@ -44,6 +44,8 @@ DEFAULTS: dict[str, Any] = {
     "scripture_verse_numbers": True,  # each verse is led by its raised number
     "scripture_reference": "bottom",  # where the reference is written: bottom, top or none
     "scripture_per_verse": False,  # every verse gets its own slide
+    "sermon_record": True,  # while Nnwom listens, what the pastor says is kept as sermon notes
+    "sermon_ai": True,  # with an AI key, notes are written from it as the sermon goes on
     "church_name": "",
     "remote_pin": "",
     "ai_provider": "gemini",  # which AI service the assistant tab uses
