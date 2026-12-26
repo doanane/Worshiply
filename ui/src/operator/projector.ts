@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { api, ApiError } from "./api";
 import { useToast } from "./Toast";
 
 /** Is the projector window open? It answers a call on a channel between windows. */
@@ -16,6 +17,16 @@ function projectorIsOpen(): Promise<boolean> {
   });
 }
 
+/** Is the live screen open, either in its own full-screen window or as a window of this browser? */
+async function anyScreenOpen(): Promise<boolean> {
+  if (await projectorIsOpen()) return true;
+  try {
+    return (await api<{ open: boolean }>("GET", "/output/status")).open;
+  } catch {
+    return false;
+  }
+}
+
 /** As in EasyWorship: Live shows the projector window, and again takes it away. */
 export function useProjector() {
   const { toast } = useToast();
@@ -23,20 +34,34 @@ export function useProjector() {
 
   // The Live button stays pressed while the projector window is open.
   useEffect(() => {
-    const check = () => void projectorIsOpen().then(setOpen);
+    const check = () => void anyScreenOpen().then(setOpen);
     check();
     const timer = window.setInterval(check, 2000);
     return () => window.clearInterval(timer);
   }, []);
 
   const toggle = useCallback(async () => {
-    if (await projectorIsOpen()) {
+    if (await anyScreenOpen()) {
       const channel = new BroadcastChannel("nnwom-projector");
       channel.postMessage("close");
       channel.close();
+      await api("POST", "/output/close").catch(() => {});
       setOpen(false);
       toast("The live screen is closed.");
       return;
+    }
+    // Live opens the screen full size on its monitor, with no second click.
+    try {
+      const mine = await api<{ screen_fullscreen: boolean }>("GET", "/settings");
+      if (mine.screen_fullscreen !== false) {
+        await api("POST", "/output/open", {});
+        setOpen(true);
+        toast("The live screen is open. Press Live again to close it, or Esc on that screen.");
+        return;
+      }
+    } catch (failure) {
+      // No browser to draw it (or it would not start): a window of this browser is the fallback.
+      if (!(failure instanceof ApiError)) console.warn(failure);
     }
     let features = "popup,width=960,height=540";
     try {
