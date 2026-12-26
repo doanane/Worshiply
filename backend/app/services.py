@@ -8,10 +8,12 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
+from app import paths
 from app.core.db import Database
 from app.core.security import PinGuard
 from app.core.settings import Settings
 from app.core.version import code_version
+from app.desktop.output import Projector
 from app.library.catalog import Catalog
 from app.library.messages import BLANK, apply_design
 from app.library.parser import build_slides, export_song, resolve_order
@@ -51,6 +53,8 @@ class Services:
         self.data_dir = data_dir
         self.db = Database(data_dir / "nnwom.db")
         self.settings = Settings(self.db)
+        self.settings.set("screen_test", "")  # a test pattern is never left on from last time
+        self.projector = Projector(paths.HOME / "projector")
         self.search = SearchEngine(self.db)
         self.songs = SongStore(self.db, self.search)
         self.setlists = SetlistStore(self.db)

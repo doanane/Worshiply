@@ -195,6 +195,7 @@ def run(
         process.terminate()  # Exit closes the window too
     if process is not None:
         close_windows(profile)  # and the projector window with it
+    app.state.services.projector.close()  # the full-screen live screen has its own window
     server.should_exit = True
     thread.join(timeout=10)
     port_file.unlink(missing_ok=True)
