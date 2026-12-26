@@ -1263,3 +1263,40 @@ button.more {
 .sm-earlier { display: flex; flex-direction: column; max-width: 520px; border: 1px solid var(--seam); background: #1c1c1c; }
 .sm-earlier button { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border: 0; border-radius: 0; background: transparent; text-align: left; }
 .sm-earlier button:hover { background: #31456b; }
+
+.seg-pair {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.seg-pair button {
+  padding: 3px 7px;
+}
+
+.lyric-slides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 8px;
+}
+
+.lyric-slide .shot {
+  flex: none;
+  width: 100%;
+}
+
+.lyric-label {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--dim, #9a9a9a);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyric-label b {
+  margin-right: 3px;
+  color: inherit;
+}
