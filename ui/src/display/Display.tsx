@@ -12,6 +12,8 @@ const options = new URLSearchParams(location.search);
 const OVERLAY = options.get("mode") === "overlay";
 const TRANSPARENT = options.get("transparent") === "1";
 const CLOSE_AFTER = 12000;
+// /display is the main screen; /display?screen=2 is the second one, with its own content.
+const SCREEN = options.get("screen") === "2" ? 2 : 1;
 
 /** The projector: the slide on the whole screen, and nothing else. */
 export function Display() {
@@ -37,7 +39,7 @@ export function Display() {
     if (OVERLAY) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || document.fullscreenElement) return;
-      void fetch("/api/output/close", { method: "POST" }).catch(() => {}).finally(() => window.close());
+      void fetch(`/api/output/close?screen=${SCREEN}`, { method: "POST" }).catch(() => {}).finally(() => window.close());
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -53,7 +55,7 @@ export function Display() {
       }
     } else if (message.type === "alerts") setAlerts(message as unknown as AlertsState);
     else if (message.type === "settings") setSettings(message as Settings);
-    else if (message.type === "state") {
+    else if (message.type === "state" && ((message as { screen?: number }).screen ?? 1) === SCREEN) {
       live.current = message as Live;
       setHighlight(null);
       setState(message as Live);
@@ -71,7 +73,7 @@ export function Display() {
   // The Live button of the main window asks whether this screen is open, and can close it.
   useEffect(() => {
     if (OVERLAY || !("BroadcastChannel" in window)) return;
-    const channel = new BroadcastChannel("nnwom-projector");
+    const channel = new BroadcastChannel(SCREEN === 2 ? "nnwom-projector-2" : "nnwom-projector");
     channel.onmessage = (event) => {
       if (event.data === "ping") channel.postMessage("here");
       else if (event.data === "close") window.close();
