@@ -1,4 +1,4 @@
-"""Network sockets and the web server, shared by both ways of starting Nnwom."""
+"""Network sockets and the web server, shared by both ways of starting Worshiply."""
 
 import json
 import os

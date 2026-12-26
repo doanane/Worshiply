@@ -80,7 +80,7 @@ def import_schedule(body: ScheduleData, s: ServicesDep):
     try:
         return s.schedule_files.restore(body.data)
     except (ValueError, KeyError, TypeError) as error:
-        raise HTTPException(422, "That is not a Nnwom schedule file.") from error
+        raise HTTPException(422, "That is not a Worshiply schedule file.") from error
 
 
 @router.get("/schedule-files")

@@ -123,7 +123,7 @@ class GospelDownload:
             self._state["message"] = (
                 "Finished. "
                 + (f"{added} songs added." if added else "Nothing new to add.")
-                + (" Gospel Ghana does not allow Nnwom to read its songs right now, so those were skipped." if refused else "")
+                + (" Gospel Ghana does not allow Worshiply to read its songs right now, so those were skipped." if refused else "")
             )
         self._remember(missed)
         self._hub.publish({"type": "songs"})

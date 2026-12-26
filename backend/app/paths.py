@@ -1,4 +1,4 @@
-"""Where Nnwom's files are, both in the source folder and in the installed app.
+"""Where Worshiply's files are, both in the source folder and in the installed app.
 
 In the installed app the program is read-only, and the church's songs are kept
 in the user's own AppData folder, so updating or removing the app keeps them.
@@ -15,10 +15,15 @@ def user_home(platform: str = sys.platform, environ=os.environ) -> Path:
     """The folder where this laptop keeps one user's app files."""
     home = Path.home()
     if platform == "win32":
-        return Path(environ.get("LOCALAPPDATA") or home / "AppData" / "Local") / "Nnwom"
-    if platform == "darwin":
-        return home / "Library" / "Application Support" / "Nnwom"
-    return Path(environ.get("XDG_DATA_HOME") or home / ".local" / "share") / "Nnwom"
+        base = Path(environ.get("LOCALAPPDATA") or home / "AppData" / "Local")
+    elif platform == "darwin":
+        base = home / "Library" / "Application Support"
+    else:
+        base = Path(environ.get("XDG_DATA_HOME") or home / ".local" / "share")
+    # The app used to be called Nnwom. A laptop that already has that folder keeps using it,
+    # so its songs, schedules and settings stay where they are.
+    old = base / "Nnwom"
+    return old if old.is_dir() else base / "Worshiply"
 
 if INSTALLED:
     _PROGRAM = Path(sys._MEIPASS)  # set by PyInstaller

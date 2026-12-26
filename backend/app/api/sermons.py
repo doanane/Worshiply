@@ -1,4 +1,4 @@
-"""Sermon notes: kept while Nnwom listens, written up by the AI, saved as a document."""
+"""Sermon notes: kept while Worshiply listens, written up by the AI, saved as a document."""
 
 import threading
 

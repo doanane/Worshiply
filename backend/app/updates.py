@@ -1,4 +1,4 @@
-"""Is there a newer Nnwom? Asks GitHub for the latest release.
+"""Is there a newer Worshiply? Asks GitHub for the latest release.
 
 Only the release list is read; nothing about the church or the laptop is sent.
 The answer is kept for a few hours, so the page can ask as often as it likes.
@@ -44,7 +44,7 @@ def wanted_file(names: list[str], system: str = sys.platform, machine: str = "")
 def _get(url: str) -> bytes:
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "Nnwom update check", "Accept": "application/vnd.github+json"},
+        headers={"User-Agent": "Worshiply update check", "Accept": "application/vnd.github+json"},
     )
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         return response.read()

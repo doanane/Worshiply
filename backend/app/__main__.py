@@ -1,4 +1,4 @@
-"""Start Nnwom from the source folder:  python -m app
+"""Start Worshiply from the source folder:  python -m app
 
 The installed app starts through `app.desktop` instead, without this window.
 """
@@ -24,7 +24,7 @@ def _open_when_ready(port: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m app", description="Start Nnwom")
+    parser = argparse.ArgumentParser(prog="python -m app", description="Start Worshiply")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument(
         "--host",
@@ -39,10 +39,10 @@ def main() -> None:
 
     if is_listening(args.port):
         if running_copy_is_old(args.port):
-            print("An OLDER copy of Nnwom is still running.")
+            print("An OLDER copy of Worshiply is still running.")
             print("Close its black window, then double-click start.bat again.")
             sys.exit(1)
-        print(f"Port {args.port} is already in use. Nnwom may already be running.")
+        print(f"Port {args.port} is already in use. Worshiply may already be running.")
         print(f"Open http://localhost:{args.port}/operator")
         print("If another program is using the port, start with: --port 8010")
         if not args.no_browser:
@@ -61,7 +61,7 @@ def main() -> None:
         print(message)
     base = f"http://localhost:{args.port}"
     print()
-    print("Nnwom is running. Keep this window open during the service.")
+    print("Worshiply is running. Keep this window open during the service.")
     print(f"  Operator screen:  {base}/operator")
     print(f"  Projector screen: {base}/display")
     if args.host == "0.0.0.0":
@@ -79,7 +79,7 @@ def main() -> None:
         make_server(app, args.host, args.port).run(sockets=sockets)
     except KeyboardInterrupt:
         pass
-    print("Nnwom has stopped.")
+    print("Worshiply has stopped.")
 
 
 if __name__ == "__main__":

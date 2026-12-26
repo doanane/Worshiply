@@ -13,7 +13,7 @@ from app.services import ServicesDep
 
 router = operator_router()
 
-FILE_KIND = "nnwom-message"
+FILE_KIND = "worshiply-message"
 
 
 @router.get("/messages")
@@ -72,13 +72,13 @@ def export_message(song_id: str, s: ServicesDep):
 def import_message(body: MessageImport, s: ServicesDep):
     try:
         data = json.loads(body.text)
-        if data.get("kind") != FILE_KIND or not isinstance(data.get("slides"), list):
+        if data.get("kind") not in (FILE_KIND, "nnwom-message") or not isinstance(data.get("slides"), list):
             raise ValueError
         slides = [x for x in data["slides"][:MAX_SLIDES] if isinstance(x, dict)]
         if not slides:
             raise ValueError
     except (ValueError, AttributeError) as error:
-        raise HTTPException(422, "That is not a Nnwom presentation file.") from error
+        raise HTTPException(422, "That is not a Worshiply presentation file.") from error
     song, design = build_message(str(data.get("title") or "Imported presentation"), slides)
     song_id = s.songs.create(song, design=design)
     s.hub.publish({"type": "songs"})

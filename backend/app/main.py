@@ -61,7 +61,7 @@ def create_app(data_dir: Path | None = None, seed_dir: Path | None = None) -> Fa
         yield
         s.db.close()
 
-    app = FastAPI(title="Nnwom", lifespan=lifespan, docs_url=None, redoc_url=None)
+    app = FastAPI(title="Worshiply", lifespan=lifespan, docs_url=None, redoc_url=None)
     app.state.services = s
     for router in ROUTERS:
         app.include_router(router)

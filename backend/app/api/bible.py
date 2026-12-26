@@ -37,7 +37,7 @@ class Install(BaseModel):
 def _bible(s: Services):
     """The Bible, or a plain error when this copy has none."""
     if not s.bible.versions():
-        raise HTTPException(404, "There is no Bible in this copy of Nnwom.")
+        raise HTTPException(404, "There is no Bible in this copy of Worshiply.")
     return s.bible
 
 

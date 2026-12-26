@@ -25,7 +25,7 @@ from app.library.matching import score_match
 from app.library.normalize import normalize
 
 TIMEOUT = 12
-AGENT = "Mozilla/5.0 (compatible; Nnwom church lyrics projection app)"
+AGENT = "Mozilla/5.0 (compatible; Worshiply church lyrics projection app)"
 MAX_PAGES = 3  # pages read from one site for one search
 LINE_FOUND = 60
 _NOISE = frozenset("lyrics lyric song songs by ft feat featuring and the".split())

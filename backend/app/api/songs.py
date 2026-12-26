@@ -299,10 +299,10 @@ def pack_songs(body: SongPackIn, s: ServicesDep):
 
 @router.post("/songs/pack/open-path")
 def open_song_pack(body: SchedulePath, s: ServicesDep):
-    """Add the songs of a .nnwomsongs file that was double-clicked in Windows."""
+    """Add the songs of a .worshiplysongs file that was double-clicked in Windows."""
     file = Path(body.path)
     try:
-        if file.suffix.lower() != ".nnwomsongs" or not file.is_file():
+        if file.suffix.lower() not in (".worshiplysongs", ".nnwomsongs") or not file.is_file():
             raise FileNotFoundError(body.path)
         if file.stat().st_size > PACK_LIMIT:
             raise ValueError("too large")

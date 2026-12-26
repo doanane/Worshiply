@@ -44,8 +44,8 @@ def require_operator(request: Request) -> None:
     if not is_this_computer(request):
         raise HTTPException(
             403,
-            "Only the laptop running Nnwom can do this. "
-            "On that laptop, open the Nnwom app.",
+            "Only the laptop running Worshiply can do this. "
+            "On that laptop, open the Worshiply app.",
         )
     check_same_origin(request)
 

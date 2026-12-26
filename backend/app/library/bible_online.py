@@ -67,7 +67,7 @@ def describe(file: str, size: int = 0) -> dict | None:
 
 
 def _get(url: str, headers: dict | None = None) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Nnwom", **(headers or {})})
+    request = urllib.request.Request(url, headers={"User-Agent": "Worshiply", **(headers or {})})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:
             return answer.read()

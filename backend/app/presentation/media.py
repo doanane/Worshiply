@@ -108,7 +108,7 @@ class MediaStore:
             pass  # Windows: a screen is still playing it; the entry is gone
 
     def import_backgrounds(self, folder: Path, settings) -> int:
-        """Add the pictures and videos that come with Nnwom, once each.
+        """Add the pictures and videos that come with Worshiply, once each.
 
         "worship-motion-01.mp4" is shown as "Worship Motion 01". One that was
         deleted later does not come back.

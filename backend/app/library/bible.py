@@ -1,4 +1,4 @@
-"""The Bibles that come with Nnwom, and how to find a verse in them.
+"""The Bibles that come with Worshiply, and how to find a verse in them.
 
 Two public-domain translations come with the app: the King James Version and the
 Bible in Basic English. More can be downloaded or imported; each is kept as one file
@@ -234,7 +234,7 @@ class Bible:
             known = {v["id"] for v in self._summaries()}
             if ident not in known:
                 if not known:
-                    raise LookupError("There is no Bible in this copy of Nnwom.")
+                    raise LookupError("There is no Bible in this copy of Worshiply.")
                 ident = self._summaries()[0]["id"]
             if ident in self._texts:
                 data = self._texts[ident]
@@ -252,7 +252,7 @@ class Bible:
     def add(self, name: str, books: list[dict], short: str = "", language: str = "", info: dict | None = None) -> dict:
         """Keep a new Bible (from `parse_bible`). Returns its entry in `versions()`."""
         if self._folder is None:
-            raise LookupError("This copy of Nnwom cannot keep more Bibles.")
+            raise LookupError("This copy of Worshiply cannot keep more Bibles.")
         name = name.strip()[:80] or "My Bible"
         close_up(books)
         tidy(books)

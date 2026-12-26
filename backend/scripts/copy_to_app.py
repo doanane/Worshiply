@@ -1,6 +1,6 @@
 """Copy the songs, pictures and settings in this folder into the installed app.
 
-For the laptop where Nnwom was first run from the source folder. Close Nnwom
+For the laptop where Worshiply was first run from the source folder. Close Worshiply
 (both the app and any black window) first, then double-click
 copy-my-songs-to-app.bat. Whatever the app already had is kept in its backups
 folder.
@@ -18,7 +18,7 @@ PORTS = range(8000, 8020)
 
 
 def installed_data() -> Path:
-    return Path(os.environ["LOCALAPPDATA"]) / "Nnwom" / "data"
+    return Path(os.environ["LOCALAPPDATA"]) / "Worshiply" / "data"
 
 
 def copy_database(source: Path, target: Path) -> None:
@@ -57,7 +57,7 @@ def copy_data(source: Path, target: Path) -> int:
     return song_count(database)
 
 
-def nnwom_is_running() -> bool:
+def worshiply_is_running() -> bool:
     import json
     import urllib.request
 
@@ -75,8 +75,8 @@ def nnwom_is_running() -> bool:
 def main() -> None:
     if not (SOURCE / "nnwom.db").is_file():
         sys.exit(f"There are no songs to copy in {SOURCE}")
-    if nnwom_is_running():
-        sys.exit("Nnwom is running. Close it, then run this again.")
+    if worshiply_is_running():
+        sys.exit("Worshiply is running. Close it, then run this again.")
     target = installed_data()
     print(f"Copy {song_count(SOURCE / 'nnwom.db')} songs")
     print(f"  from {SOURCE}")

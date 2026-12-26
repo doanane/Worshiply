@@ -22,7 +22,7 @@ from app.library.matching import STRONG, best_line, clean_title, confidence, sco
 from app.library.normalize import compact, normalize
 from app.library.timing import parse_lrc
 
-USER_AGENT = "Nnwom/0.2 (church lyrics projection app)"
+USER_AGENT = "Worshiply/0.2 (church lyrics projection app)"
 LRCLIB = "https://lrclib.net/api/search"
 AUDD = "https://api.audd.io/"
 TIMEOUT = 12
@@ -32,7 +32,7 @@ MAX_LISTED = 3  # catalog songs looked up for one search
 MIN_HEARD_SCORE = 50
 AUDD_HEARD_WORDS = 14
 WEB = "https://lite.duckduckgo.com/lite/"  # finds songs by a line of their words
-WEB_AGENT = "Mozilla/5.0 (compatible; Nnwom church lyrics projection app)"
+WEB_AGENT = "Mozilla/5.0 (compatible; Worshiply church lyrics projection app)"
 MAX_WEB_QUERIES = 5
 LINE_FOUND = 60  # score_match needed to say a song contains the typed line
 _RESULT = re.compile(r"<a[^>]*class=['\"]result-link['\"][^>]*>(.*?)</a>", re.S)

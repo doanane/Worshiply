@@ -1,7 +1,7 @@
 """Optional offline listening with OpenAI's Whisper (the faster-whisper library).
 
 Turns a few seconds of sound into words, on this laptop, without internet.
-Install once with install-listening.bat. The rest of Nnwom works without it.
+Install once with install-listening.bat. The rest of Worshiply works without it.
 
     python -m app.listening.whisper download     fetch the speech model
 """
@@ -81,7 +81,7 @@ def read_samples(wav: bytes) -> Any:
 
 
 def _open(url: str, method: str = "GET"):
-    request = urllib.request.Request(url, method=method, headers={"User-Agent": "Nnwom"})
+    request = urllib.request.Request(url, method=method, headers={"User-Agent": "Worshiply"})
     return urllib.request.urlopen(request, timeout=30)
 
 

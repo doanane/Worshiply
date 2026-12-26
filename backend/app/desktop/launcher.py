@@ -22,7 +22,7 @@ from app.desktop.window import close_windows, open_window
 from app.main import create_app
 from app.server import is_listening, make_server, open_sockets
 
-MUTEX = "NnwomApp"  # the installer also looks for this name
+MUTEX = "WorshiplyApp"  # the installer also looks for this name
 PORTS = range(8000, 8020)
 _ALREADY_EXISTS = 183
 
@@ -31,7 +31,7 @@ AFTER_WINDOW_CLOSED = 10
 WINDOW_STILL_OPEN = 120  # e.g. another browser window took over
 ONLY_PROJECTOR_LEFT = 3  # the main window is gone but the projector window is open
 
-log = logging.getLogger("nnwom")
+log = logging.getLogger("worshiply")
 
 
 class QuitRule:
@@ -63,21 +63,21 @@ def tell(message: str) -> None:
     """Show a Windows message box: the installed app has no console."""
     log.info("message: %s", message)
     if sys.platform == "win32":
-        ctypes.windll.user32.MessageBoxW(None, message, "Nnwom", 0x40)
+        ctypes.windll.user32.MessageBoxW(None, message, "Worshiply", 0x40)
         return
     print(message)
     try:
         if sys.platform == "darwin":
             text = message.replace("\\", "\\\\").replace('"', '\\"')
             subprocess.run(
-                ["osascript", "-e", f'display dialog "{text}" with title "Nnwom" buttons {{"OK"}}'],
+                ["osascript", "-e", f'display dialog "{text}" with title "Worshiply" buttons {{"OK"}}'],
                 timeout=120,
                 check=False,
             )
         elif shutil.which("zenity"):
-            subprocess.run(["zenity", "--info", "--title=Nnwom", f"--text={message}"], timeout=120, check=False)
+            subprocess.run(["zenity", "--info", "--title=Worshiply", f"--text={message}"], timeout=120, check=False)
         elif shutil.which("kdialog"):
-            subprocess.run(["kdialog", "--title", "Nnwom", "--msgbox", message], timeout=120, check=False)
+            subprocess.run(["kdialog", "--title", "Worshiply", "--msgbox", message], timeout=120, check=False)
     except (OSError, subprocess.SubprocessError):
         pass
 
@@ -86,7 +86,7 @@ _lock_file = None  # kept open for as long as the app runs
 
 
 def _claim_single_instance() -> bool:
-    """False if Nnwom is already running for this user."""
+    """False if Worshiply is already running for this user."""
     global _lock_file
     if sys.platform == "win32":
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -95,7 +95,7 @@ def _claim_single_instance() -> bool:
     import fcntl
 
     paths.HOME.mkdir(parents=True, exist_ok=True)
-    handle = open(paths.HOME / "nnwom.lock", "w")  # noqa: SIM115
+    handle = open(paths.HOME / "worshiply.lock", "w")  # noqa: SIM115
     try:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
@@ -137,7 +137,7 @@ def _join_running_app(
             window(_address(port, open_file), profile)
             return 0
         time.sleep(0.2)
-    tell("Nnwom is already starting. Please wait a moment, then try again.")
+    tell("Worshiply is already starting. Please wait a moment, then try again.")
     return 1
 
 
@@ -157,7 +157,7 @@ def run(
 
     found = _free_port()
     if found is None:
-        tell("Nnwom could not start: no network port is free. Restart the laptop.")
+        tell("Worshiply could not start: no network port is free. Restart the laptop.")
         return 1
     port, sockets = found
 
@@ -169,7 +169,7 @@ def run(
     thread.start()
     while not server.started:
         if not thread.is_alive():
-            tell(f"Nnwom could not start. Details are in {home / 'nnwom.log'}")
+            tell(f"Worshiply could not start. Details are in {home / 'worshiply.log'}")
             return 1
         time.sleep(0.05)
     port_file.write_text(str(port), encoding="utf-8")
@@ -219,21 +219,21 @@ def _log_to(file: Path) -> None:
 
 
 def main(arguments: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="Nnwom")
+    parser = argparse.ArgumentParser(prog="Worshiply")
     parser.add_argument("--data-dir", type=Path, help="where songs are saved")
     parser.add_argument(
         "--no-window", action="store_true", help="start without opening a window"
     )
     parser.add_argument(
-        "schedule", nargs="?", help="a .nnwom schedule or .nnwomsongs song file to open (double-clicked)"
+        "schedule", nargs="?", help="a .worshiply schedule or .worshiplysongs song file to open (double-clicked)"
     )
     args = parser.parse_args(arguments)
-    _log_to(paths.HOME / "nnwom.log")
+    _log_to(paths.HOME / "worshiply.log")
     try:
         if args.no_window:
             return run(args.data_dir, window=lambda url, profile: None)
         return run(args.data_dir, open_file=args.schedule)
     except Exception as error:
         log.exception("could not start")
-        tell(f"Nnwom had a problem and must close:\n{error}")
+        tell(f"Worshiply had a problem and must close:\n{error}")
         return 1

@@ -221,7 +221,7 @@ def listen_model(s: ServicesDep):
 @router.post("/listen/model/download")
 def listen_model_download(s: ServicesDep):
     if not s.whisper.can_download():
-        raise HTTPException(409, "Offline listening is not part of this copy of Nnwom.")
+        raise HTTPException(409, "Offline listening is not part of this copy of Worshiply.")
     s.whisper.download()
     return s.whisper.status()
 

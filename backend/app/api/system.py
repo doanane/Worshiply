@@ -104,7 +104,7 @@ def qr_code(request: Request, address: int = 0):
 
 @router.post("/system/quit")
 def quit_app(s: ServicesDep):
-    """End Nnwom (File > Exit). The window is closed by the launcher."""
+    """End Worshiply (File > Exit). The window is closed by the launcher."""
     s.quit_requested.set()
     return {"ok": True}
 

@@ -1,4 +1,4 @@
-"""The web routes, one file for each part of Nnwom."""
+"""The web routes, one file for each part of Worshiply."""
 
 from fastapi import APIRouter, Depends
 

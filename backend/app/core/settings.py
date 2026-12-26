@@ -40,11 +40,11 @@ DEFAULTS: dict[str, Any] = {
     "screen_test": "",  # a test pattern on the live screen: bars, grid or white (never kept)
     "screen_margin_x": 5,  # percent of the width kept clear at each side, for projectors that cut the edges
     "screen_margin_y": 6,  # percent of the height kept clear at the top and bottom
-    "startup_live": False,  # the live screen opens by itself when Nnwom starts
+    "startup_live": False,  # the live screen opens by itself when Worshiply starts
     "scripture_verse_numbers": True,  # each verse is led by its raised number
     "scripture_reference": "bottom",  # where the reference is written: bottom, top or none
     "scripture_per_verse": False,  # every verse gets its own slide
-    "sermon_record": True,  # while Nnwom listens, what the pastor says is kept as sermon notes
+    "sermon_record": True,  # while Worshiply listens, what the pastor says is kept as sermon notes
     "sermon_ai": True,  # with an AI key, notes are written from it as the sermon goes on
     "church_name": "",
     "remote_pin": "",
@@ -64,7 +64,7 @@ DEFAULTS: dict[str, Any] = {
     "scripture_confirm": True,  # a place that is heard waits to be accepted before it is shown
     "scripture_listen": False,  # a place spoken aloud ("John 3:16") is shown by itself
     "bibles_looked": False,  # the computer has been searched once for Bible files
-    "check_updates": True,  # look for a newer Nnwom when it starts
+    "check_updates": True,  # look for a newer Worshiply when it starts
     "update_skipped": "",  # a version the church chose to skip
     "update_remind": 0,  # not before this time (seconds), after "Remind me later"
     # Used before themes existed; read once to build the "Classic" theme.

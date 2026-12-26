@@ -1,4 +1,4 @@
-"""Read a Bible file into the shape Nnwom keeps: a list of books, each a list of chapters,
+"""Read a Bible file into the shape Worshiply keeps: a list of books, each a list of chapters,
 each a list of verse texts.
 
 Understood: the XML used by Beblia and Zefania (many languages), a JSON list of books
@@ -103,7 +103,7 @@ def _put(store: dict[int, dict[int, dict[int, str]]], book: int, chapter: int, v
 
 def _from_xml(text: str) -> tuple[str, dict, dict]:
     if re.search(r"<!ENTITY", text, re.I):
-        raise BibleFileError("This XML file uses a feature Nnwom does not open.")
+        raise BibleFileError("This XML file uses a feature Worshiply does not open.")
     try:
         root = ET.fromstring(text)
     except ET.ParseError as error:
@@ -186,7 +186,7 @@ def _from_ewb(raw: bytes) -> tuple[str, dict, dict]:
         head = db.execute("SELECT name, abbrev_name, lang_code, copyright, license FROM header").fetchone()
         books = db.execute("SELECT b.name, b.book_info, b.verse_info, s.stream FROM books b JOIN streams s ON s.rowid = b.rowid ORDER BY b.rowid").fetchall()
     except (sqlite3.Error, ValueError) as error:
-        raise BibleFileError("This is not a Bible file Nnwom can read.") from error
+        raise BibleFileError("This is not a Bible file Worshiply can read.") from error
     from app.library.bible import book_index  # here, because the Bible module uses this one
 
     store: dict[int, dict[int, dict[int, str]]] = {}
@@ -226,7 +226,7 @@ def parse_bible(raw: bytes, filename: str = "") -> dict:
     if len(raw) > MAX_BYTES:
         raise BibleFileError("That file is too large for a Bible.")
     if raw.startswith(b"EasyWorship Bible Text"):
-        raise BibleFileError("This Bible file is in an older format that Nnwom cannot read. A newer download of the same Bible usually works.")
+        raise BibleFileError("This Bible file is in an older format that Worshiply cannot read. A newer download of the same Bible usually works.")
     if raw.startswith(b"SQLite format 3\x00"):
         name, store, meta = _from_ewb(raw)
         return _finish(name, store, meta, filename)
@@ -256,6 +256,6 @@ def _finish(name: str, store: dict, meta: dict, filename: str) -> dict:
         )
     verses = sum(len(c) for b in books for c in b["chapters"])
     if not books or verses < 20:
-        raise BibleFileError("No Bible verses were found. Nnwom opens Beblia and Zefania XML, JSON, and text with one verse on each line.")
+        raise BibleFileError("No Bible verses were found. Worshiply opens Beblia and Zefania XML, JSON, and text with one verse on each line.")
     stem = re.sub(r"\.[A-Za-z0-9]+$", "", filename.rsplit("/", 1)[-1].rsplit("\\", 1)[-1]).strip()
     return {"name": name or stem or "My Bible", "books": books, **meta}

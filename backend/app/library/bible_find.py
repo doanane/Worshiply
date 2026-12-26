@@ -1,6 +1,6 @@
 """Find Bible files a church already has on this computer and add them.
 
-EasyWorship keeps Bibles as `.ewb` files. Nnwom looks in the usual places (EasyWorship's own
+EasyWorship keeps Bibles as `.ewb` files. Worshiply looks in the usual places (EasyWorship's own
 folders, then Downloads, Documents and Desktop) so that nobody has to hunt for them."""
 
 import logging
@@ -129,7 +129,7 @@ class Finder:
             short = parsed.get("short") or path.stem
             total = sum(len(c) for book in parsed["books"] for c in book["chapters"])
             if any(v["short"].upper() == short.upper() and (v["verses"] == total or v["builtin"]) for v in self._bible.versions()):
-                return  # the same Bible is already here (KJV comes with Nnwom)
+                return  # the same Bible is already here (KJV comes with Worshiply)
             self._bible.add(parsed["name"], parsed["books"], short=short, language=parsed.get("language", ""), info=info)
             self._set(added=self._state["added"] + 1)
             self._on_added()
