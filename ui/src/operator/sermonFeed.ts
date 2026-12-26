@@ -1,0 +1,30 @@
+import { api } from "./api";
+
+const PAUSE = 3000; // this long after the last word, what was said is kept
+
+/**
+ * Passes what the pastor says to the sermon notes. The listener gives the words said so far;
+ * after a pause the new part goes to Nnwom, so no one has to press anything.
+ */
+export function sermonFeed() {
+  let words: string[] = [];
+  let sent = 0;
+  let timer: number | undefined;
+
+  const flush = () => {
+    window.clearTimeout(timer);
+    const fresh = words.slice(sent).join(" ");
+    sent = words.length;
+    if (fresh) void api("POST", "/sermon/words", { text: fresh }).catch(() => {});
+  };
+
+  return {
+    push(text: string) {
+      words = text.trim().split(/\s+/).filter(Boolean);
+      if (words.length < sent) sent = 0; // the engine began again
+      window.clearTimeout(timer);
+      timer = window.setTimeout(flush, PAUSE);
+    },
+    flush,
+  };
+}
