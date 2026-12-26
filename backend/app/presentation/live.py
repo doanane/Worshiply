@@ -23,6 +23,11 @@ from app.presentation.media import MediaNotFound
 # live_state holds exactly one row.
 LIVE_ROW_ID = "00000000-0000-0000-0000-000000000001"
 
+
+def row_for(screen: int) -> str:
+    """The saved row of a screen: screen 1 is the main one, screen 2 shows its own content."""
+    return LIVE_ROW_ID[:-1] + str(screen)
+
 IDLE, SONG, LIVE_TYPE = "idle", "song", "live_type"
 
 
@@ -85,7 +90,10 @@ class LiveController:
         hub: Hub,
         theme_for: Callable[..., dict] = lambda *_: {},
         media_for: Callable[[str], dict | None] = lambda _: None,
+        screen: int = 1,
     ) -> None:
+        self.screen = screen
+        self._row = row_for(screen)
         self._theme_for = theme_for
         self._media_for = media_for
         self._db = db
@@ -101,9 +109,9 @@ class LiveController:
 
     def _restore(self) -> LiveState:
         """Load the state saved before the last shutdown or power cut."""
-        row = self._db.query_one("SELECT * FROM live_state WHERE id = ?", [LIVE_ROW_ID])
+        row = self._db.query_one("SELECT * FROM live_state WHERE id = ?", [self._row])
         if row is None:
-            self._db.insert("live_state", id=LIVE_ROW_ID)
+            self._db.insert("live_state", id=self._row)
             return LiveState()
         self._updated_at = row["updated_at"]
         self._load_song(row["song_id"], missing_ok=True)
@@ -220,7 +228,7 @@ class LiveController:
         with self._db.transaction():
             self._db.update(
                 "live_state",
-                LIVE_ROW_ID,
+                self._row,
                 song_id=state.song_id,
                 slide_index=state.slide_index,
                 black=int(state.black),
@@ -498,6 +506,7 @@ class LiveController:
 
         return {
             "type": "state",
+            "screen": self.screen,
             **asdict(state),
             "title": record.song.title if record else None,
             "status": record.status if record else None,
