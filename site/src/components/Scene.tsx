@@ -50,7 +50,7 @@ export function Scene() {
   };
 
   return (
-    <div className="relative h-[clamp(360px,46vw,620px)] [perspective:1900px] [perspective-origin:50%_40%]" aria-label="The Nnwom operator screen on a laptop, the projector screen and the phone remote" role="group">
+    <div className="relative h-[clamp(360px,46vw,620px)] [perspective:1900px] [perspective-origin:50%_40%]" aria-label="The Worshiply operator screen on a laptop, the projector screen and the phone remote" role="group">
       <div ref={rig} className="rig absolute inset-0">
         <div aria-hidden="true" className="layer left-[6%] top-[2%] h-[90%] w-[96%] [transform:translateZ(-160px)] !animate-none bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-heat-3)_55%,transparent),transparent)] opacity-[var(--glow)] blur-[30px]" />
 
@@ -68,10 +68,10 @@ export function Scene() {
         </div>
 
         {/* the operator screen, a real screenshot */}
-        <Laptop className="layer left-[-6%] top-[26%] w-[78%] [transform:translateZ(20px)] [animation-delay:-1s]" src={asset("shots/operator.webp")} alt="The Nnwom operator screen with Amazing Grace live on a moving background" />
+        <Laptop className="layer left-[-6%] top-[26%] w-[78%] [transform:translateZ(20px)] [animation-delay:-1s]" src={asset("shots/operator.webp")} alt="The Worshiply operator screen with Amazing Grace live on a moving background" />
 
         {/* the phone remote, a real screenshot */}
-        <Phone kind="ios" className="layer bottom-[-3%] right-[0%] w-[17%] [transform:translateZ(160px)_rotateY(-6deg)] [animation-delay:-2s]" src={asset("shots/remote-ios.webp")} alt="The Nnwom phone remote showing the slides of Amazing Grace" />
+        <Phone kind="ios" className="layer bottom-[-3%] right-[0%] w-[17%] [transform:translateZ(160px)_rotateY(-6deg)] [animation-delay:-2s]" src={asset("shots/remote-ios.webp")} alt="The Worshiply phone remote showing the slides of Amazing Grace" />
       </div>
     </div>
   );

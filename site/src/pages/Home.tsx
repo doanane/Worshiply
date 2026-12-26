@@ -16,7 +16,7 @@ import { VERSION } from "../data/site";
 const features: { title: string; text: string; icon: ReactNode }[] = [
   { title: "Works without internet", text: "Saved songs, themes, pictures and videos need no connection. Only searching the web does.", icon: <><path d="M8 20c8-8 20-8 28 0M13 26c5-5 13-5 18 0" /><circle cx="22" cy="33" r="2" /><path d="M6 6l32 32" /></> },
   { title: "A phone as a remote", text: "Open the remote on a phone on the same Wi-Fi. Every slide shows like PowerPoint, and one tap jumps to it.", icon: <><rect x="13" y="5" width="18" height="34" rx="4" /><path d="M19 10h6M20 33h4" /></> },
-  { title: "Comes back after a power cut", text: "Open Nnwom and press Live. The same slide returns, so the service carries on.", icon: <path d="M24 5L11 24h10l-2 15 14-20H23z" /> },
+  { title: "Comes back after a power cut", text: "Open Worshiply and press Live. The same slide returns, so the service carries on.", icon: <path d="M24 5L11 24h10l-2 15 14-20H23z" /> },
   { title: "Listen to the singing", text: "Hold a microphone to the choir. Free speech recognition on the laptop suggests the song, and you choose it.", icon: <><rect x="17" y="5" width="10" height="20" rx="5" /><path d="M10 20c0 8 5 12 12 12s12-4 12-12M22 32v7" /></> },
   { title: "African-language letters", text: "Type osoro and find the song with ɔsɔro. The letters ɛ and ɔ work, and spelling mistakes are forgiven.", icon: <text x="22" y="31" textAnchor="middle" fontSize="26" fill="currentColor" stroke="none" style={{ fontFamily: "var(--font-display)" }}>ɛɔ</text> },
   { title: "Send songs to a sister church", text: "Filter by date added, select all, and save one file. Opening it there adds the songs.", icon: <path d="M8 28v6h28v-6M22 6v22m0-22l-7 7m7-7l7 7" /> },
@@ -75,7 +75,7 @@ function AiBand() {
           <Button to="/ai-assistant">Set up the assistant</Button>
         </Reveal>
         <Reveal delay={1}>
-          <Laptop src={asset("shots/assistant.webp")} alt="The AI Assistant tab in Nnwom with its modes on the left and the place to paste a key" />
+          <Laptop src={asset("shots/assistant.webp")} alt="The AI Assistant tab in Worshiply with its modes on the left and the place to paste a key" />
         </Reveal>
       </div>
     </section>

@@ -17,7 +17,7 @@ const INTERVAL = 7000;
 function Visual({ id }: { id: (typeof tabs)[number]["id"] }) {
   switch (id) {
     case "operator":
-      return <Laptop className="w-[92%]" src={asset("shots/operator.webp")} alt="The Nnwom operator screen with the schedule, preview and live panels" />;
+      return <Laptop className="w-[92%]" src={asset("shots/operator.webp")} alt="The Worshiply operator screen with the schedule, preview and live panels" />;
     case "projector":
       return (
         <div className="grid w-[92%] gap-4">

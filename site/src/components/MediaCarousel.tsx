@@ -94,7 +94,7 @@ export function MediaCarousel() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal>
             <h2 className="max-w-[18ch] text-section">Backgrounds that move.</h2>
-            <p className="mt-4 max-w-[52ch] text-lead text-ink-2">Fourteen motion loops and seven pictures come with Nnwom. Drop in your own pictures and videos too.</p>
+            <p className="mt-4 max-w-[52ch] text-lead text-ink-2">Fourteen motion loops and seven pictures come with Worshiply. Drop in your own pictures and videos too.</p>
           </Reveal>
           <div className="flex gap-3">
             <button type="button" aria-label="Previous backgrounds" disabled={edge.start} onClick={() => step(-1)} className={arrow}>
@@ -116,7 +116,7 @@ export function MediaCarousel() {
         onBlur={() => { hold.current = false; }}
         tabIndex={0}
         role="region"
-        aria-label="Backgrounds that come with Nnwom"
+        aria-label="Backgrounds that come with Worshiply"
         className="flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ paddingInline: "max(1rem, calc((100vw - 1440px) / 2 + 4rem))", scrollPaddingInline: "max(1rem, calc((100vw - 1440px) / 2 + 4rem))" }}
       >

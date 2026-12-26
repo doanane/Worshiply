@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nnwom. Lyrics and media on the projector for the church</title>
+    <title>Worshiply. Lyrics and media on the projector for the church</title>
     <meta name="description" content="Find any gospel song, put it on the screen and let the slides follow the singing. Free for Windows 10 and 11, mostly without internet." />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="./favicon.png" type="image/png" />
@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono&amp;display=swap" rel="stylesheet" />
       <script>
       (function () {
-        var t = localStorage.getItem("nnwom-theme");
+        var t = localStorage.getItem("worshiply-theme");
         if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         document.documentElement.dataset.theme = t;
         document.documentElement.style.colorScheme = t;
@@ -22,7 +22,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Nnwom needs JavaScript to show this page. Downloads are at github.com/doanane/nnwom/releases.</noscript>
+    <noscript>Worshiply needs JavaScript to show this page. Downloads are at github.com/doanane/nnwom/releases.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

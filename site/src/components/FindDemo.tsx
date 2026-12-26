@@ -72,7 +72,7 @@ export function FindDemo() {
             </div>
             <div>
               <h3 className="mb-2 text-[1.5rem] leading-tight">Search by one line</h3>
-              <p className="max-w-[65ch] text-ink-2">Do not know the title? Type a line. Nnwom checks that the real lyrics contain it before showing the song.</p>
+              <p className="max-w-[65ch] text-ink-2">Do not know the title? Type a line. Worshiply checks that the real lyrics contain it before showing the song.</p>
             </div>
           </div>
         </Reveal>

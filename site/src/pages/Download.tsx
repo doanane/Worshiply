@@ -32,8 +32,8 @@ const steps: { id: string; title: string; items: React.ReactNode[] }[] = [
     id: "macos",
     title: "Mac",
     items: [
-      <>Open the <strong>.dmg</strong> file and drag <strong>Nnwom</strong> into <strong>Applications</strong>.</>,
-      <>The first time, <strong>right-click</strong> Nnwom, choose <strong>Open</strong>, then <strong>Open</strong> again. The Mac asks this because the app is not signed with a paid Apple account.</>,
+      <>Open the <strong>.dmg</strong> file and drag <strong>Worshiply</strong> into <strong>Applications</strong>.</>,
+      <>The first time, <strong>right-click</strong> Worshiply, choose <strong>Open</strong>, then <strong>Open</strong> again. The Mac asks this because the app is not signed with a paid Apple account.</>,
       "The app window uses Chrome, Edge, Chromium or Brave. Without one it opens in your usual browser.",
     ],
   },
@@ -41,8 +41,8 @@ const steps: { id: string; title: string; items: React.ReactNode[] }[] = [
     id: "linux",
     title: "Linux",
     items: [
-      <>Unpack the <strong>.tar.gz</strong> file and run <code>./install.sh</code> inside it. Nnwom is added to your applications menu.</>,
-      "Install Chrome, Chromium, Edge or Brave for the app window. Without one Nnwom opens in your usual browser.",
+      <>Unpack the <strong>.tar.gz</strong> file and run <code>./install.sh</code> inside it. Worshiply is added to your applications menu.</>,
+      "Install Chrome, Chromium, Edge or Brave for the app window. Without one Worshiply opens in your usual browser.",
     ],
   },
 ];
@@ -52,7 +52,7 @@ export default function DownloadPage() {
   const first = platforms.find((p) => p.id === mine && p.ready) ?? platforms[0];
   return (
     <>
-      <PageHead title="Download Nnwom" lead="For Windows, Mac and Linux laptops. Free." crumb="Download" />
+      <PageHead title="Download Worshiply" lead="For Windows, Mac and Linux laptops. Free." crumb="Download" />
       <div className="wrap pb-[120px]">
         <Reveal className="relative isolate grid items-center gap-8 overflow-clip rounded-card border border-rule bg-paper-2 p-16 max-lg:p-6 lg:grid-cols-[7fr_5fr]">
           <div aria-hidden="true" className="absolute -bottom-[60%] -right-[10%] -z-10 h-[140%] w-3/5 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-heat-3)_38%,transparent),transparent)]" />
@@ -93,7 +93,7 @@ export default function DownloadPage() {
                 </div>
               ))}
             </div>
-            <p>To check a file, compare its SHA-256 checksum with the <code>.sha256</code> file beside it on the release page. On Windows: <code>certutil -hashfile Nnwom-Setup-{VERSION}.exe SHA256</code>, which should print <span className="break-all font-mono text-xs">{SHA256}</span>. Updating keeps your songs, and a copy of the database is saved before it changes.</p>
+            <p>To check a file, compare its SHA-256 checksum with the <code>.sha256</code> file beside it on the release page. On Windows: <code>certutil -hashfile Worshiply-Setup-{VERSION}.exe SHA256</code>, which should print <span className="break-all font-mono text-xs">{SHA256}</span>. Updating keeps your songs, and a copy of the database is saved before it changes.</p>
             <Note>Only run an installer you got from the project’s release page or from someone you trust.</Note>
           </Section>
         </div>

@@ -5,7 +5,7 @@ import { Reveal } from "../components/Reveal";
 const toc: TocItem[] = [
   { id: "what", label: "What it does" },
   { id: "key", label: "Get a key" },
-  { id: "paste", label: "Paste it in Nnwom" },
+  { id: "paste", label: "Paste it in Worshiply" },
   { id: "use", label: "Use it" },
   { id: "song", label: "Find a song" },
   { id: "fix", label: "If it fails" },
@@ -17,7 +17,7 @@ const providers: Provider[] = [
   { name: "Google Gemini", badge: "Default", note: "Free allowance. Start here.", url: "https://aistudio.google.com/apikey", steps: ["Sign in with a Google account.", <>Press <strong>Create API key</strong>.</>, "Copy the key it shows."] },
   { name: "OpenAI", note: "Paid credit. ChatGPT is a different product with no key.", url: "https://platform.openai.com/api-keys", steps: ["Sign in and add credit under billing.", <>Press <strong>Create new secret key</strong>.</>, "Copy it now. It is shown once."] },
   { name: "Anthropic", note: "Paid credit.", url: "https://console.anthropic.com/settings/keys", steps: ["Sign in and add credit under billing.", <>Press <strong>Create Key</strong>.</>, "Copy it now."] },
-  { name: "Groq and OpenRouter", note: "Both can be chosen in Nnwom.", url: "https://console.groq.com/keys", steps: ["Groq: sign in and create a key at the address below.", "OpenRouter: create one at openrouter.ai/keys.", "Copy the key."] },
+  { name: "Groq and OpenRouter", note: "Both can be chosen in Worshiply.", url: "https://console.groq.com/keys", steps: ["Groq: sign in and create a key at the address below.", "OpenRouter: create one at openrouter.ai/keys.", "Copy the key."] },
 ];
 
 function ProviderCard({ p, i }: { p: Provider; i: number }) {
@@ -52,7 +52,7 @@ export default function AiAssistant() {
           <Note>Never post a key in a chat, a photo or a screenshot. Anyone who has it can spend the church’s credit. If a key is shown by mistake, delete it at the service and create another.</Note>
         </Section>
 
-        <Section id="paste" title="Paste it in Nnwom">
+        <Section id="paste" title="Paste it in Worshiply">
           <ol>
             <li>Open the <strong>AI Assistant</strong> tab.</li>
             <li>Choose the service in the list. Google Gemini is already chosen.</li>
@@ -85,7 +85,7 @@ export default function AiAssistant() {
           <Table head={["You see", "What to do"]} rows={[
             ["The key was not accepted", "Copy it again with no spaces, and check it is for the service chosen"],
             ["No credits remaining, or too many requests", "Add credit, wait a minute, or switch to Google Gemini"],
-            ["Busy, or high demand", "Press send again. Nnwom already tries the next model"],
+            ["Busy, or high demand", "Press send again. Worshiply already tries the next model"],
             ["Could not reach the service", "Check the internet. Saved songs still work"],
           ]} />
         </Section>

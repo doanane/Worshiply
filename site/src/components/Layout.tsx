@@ -30,8 +30,8 @@ function Nav() {
   return (
     <header className="sticky top-0 z-[300] border-b border-rule bg-paper/80 backdrop-blur-[14px]">
       <div className="wrap flex min-h-[72px] items-center justify-between gap-6">
-        <Link to="/" aria-label="Nnwom home" className="inline-flex items-center gap-3 font-display text-[1.5625rem] tracking-[-0.02em] no-underline">
-          <Mark /> Nnwom
+        <Link to="/" aria-label="Worshiply home" className="inline-flex items-center gap-3 font-display text-[1.5625rem] tracking-[-0.02em] no-underline">
+          <Mark /> Worshiply
         </Link>
         <nav aria-label="Main">
           <ul className="m-0 flex list-none items-center gap-6 p-0 md:gap-8">
@@ -56,7 +56,7 @@ function Footer() {
     <footer className="border-t border-rule pb-10 pt-24">
       <div className="wrap grid grid-cols-2 gap-8 md:grid-cols-[5fr_2fr_2fr_2fr]">
         <div className="col-span-2 md:col-span-1">
-          <Link to="/" className="mb-4 inline-flex items-center gap-3 font-display text-[1.5625rem] no-underline"><Mark /> Nnwom</Link>
+          <Link to="/" className="mb-4 inline-flex items-center gap-3 font-display text-[1.5625rem] no-underline"><Mark /> Worshiply</Link>
           <p className="text-sm text-muted">Lyrics and media on the projector, built for churches everywhere. Free for Windows, Mac and Linux.</p>
         </div>
         <div>

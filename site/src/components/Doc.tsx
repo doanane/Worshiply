@@ -7,7 +7,7 @@ export function PageHead({ title, lead, crumb }: { title: string; lead: string; 
     <section className="relative isolate overflow-clip pb-16 pt-24">
       <div aria-hidden="true" className="absolute -top-[40%] right-[20%] -z-10 h-[160%] w-[70%] [mask-image:linear-gradient(to_bottom,black_55%,transparent_80%)] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-heat-3)_32%,transparent),transparent)]" />
       <div className="wrap">
-        <p className="mb-6 text-sm text-muted"><Link to="/" className="text-ink-2">Nnwom</Link> / {crumb}</p>
+        <p className="mb-6 text-sm text-muted"><Link to="/" className="text-ink-2">Worshiply</Link> / {crumb}</p>
         <h1 className="max-w-[16ch] text-display-s">{title}</h1>
         <p className="mt-4 max-w-[52ch] text-lead text-ink-2">{lead}</p>
       </div>

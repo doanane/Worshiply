@@ -1,7 +1,7 @@
 export const REPO = "https://github.com/doanane/nnwom";
 export const VERSION = "1.21.1";
 export const SHA256 = "5b623899f62c31bb94fc0d4341b13c091940816e0203d51d3a7e3bfefd01ad04";
-export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Nnwom-Setup-${VERSION}.exe`;
+export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
 export type Platform = {
   id: "windows" | "macos-arm" | "macos-intel" | "linux";
@@ -14,10 +14,10 @@ export type Platform = {
 };
 
 export const platforms: Platform[] = [
-  { id: "windows", system: "Windows", label: "Windows 10 and 11", needs: "Windows 10 or 11, 64-bit", file: `Nnwom-Setup-${VERSION}.exe`, ready: true },
-  { id: "macos-arm", system: "macOS", label: "Mac with Apple silicon", needs: "macOS 11 or newer, M1 and later", file: `Nnwom-${VERSION}-macos-arm64.dmg`, ready: false },
-  { id: "macos-intel", system: "macOS", label: "Mac with an Intel chip", needs: "macOS 11 or newer", file: `Nnwom-${VERSION}-macos-x64.dmg`, ready: true },
-  { id: "linux", system: "Linux", label: "Linux", needs: "64-bit Linux with Chrome, Chromium, Edge or Brave", file: `Nnwom-${VERSION}-linux-x64.tar.gz`, ready: true },
+  { id: "windows", system: "Windows", label: "Windows 10 and 11", needs: "Windows 10 or 11, 64-bit", file: `Worshiply-Setup-${VERSION}.exe`, ready: true },
+  { id: "macos-arm", system: "macOS", label: "Mac with Apple silicon", needs: "macOS 11 or newer, M1 and later", file: `Worshiply-${VERSION}-macos-arm64.dmg`, ready: false },
+  { id: "macos-intel", system: "macOS", label: "Mac with an Intel chip", needs: "macOS 11 or newer", file: `Worshiply-${VERSION}-macos-x64.dmg`, ready: true },
+  { id: "linux", system: "Linux", label: "Linux", needs: "64-bit Linux with Chrome, Chromium, Edge or Brave", file: `Worshiply-${VERSION}-linux-x64.tar.gz`, ready: true },
 ];
 
 export const fileUrl = (file: string) => `${REPO}/releases/download/v${VERSION}/${file}`;
@@ -92,7 +92,7 @@ export const releases: Release[] = [
         items: [
           "A Bible tab with the King James Version and the Bible in Basic English. Type john 3:16, or search by words, then show it.",
           "Use this schedule again today, in the File menu.",
-          "Gospel Ghana now refuses programs, so Nnwom skips it and says so in the lyrics download.",
+          "Gospel Ghana now refuses programs, so Worshiply skips it and says so in the lyrics download.",
         ],
       },
     ],
@@ -125,7 +125,7 @@ export const releases: Release[] = [
         title: "Fixed",
         items: [
           "Pictures in Themes and Presentations no longer overlap.",
-          "The new-version box appears reliably when Nnwom opens.",
+          "The new-version box appears reliably when Worshiply opens.",
         ],
       },
     ],
@@ -151,10 +151,10 @@ export const releases: Release[] = [
       {
         title: "New",
         items: [
-          "968 gospel songs come with Nnwom, so a new laptop starts with a full library.",
+          "968 gospel songs come with Worshiply, so a new laptop starts with a full library.",
           "Searching a title also looks in Gospel Ghana, so Twi (Akan) songs are found with their Twi words.",
           "A new Settings window: sections on the left, and Save and Cancel always in view. Boxes can be dragged by their title.",
-          "When a newer Nnwom is out, a box offers Install Update, Remind Me Later or Skip This Version.",
+          "When a newer Worshiply is out, a box offers Install Update, Remind Me Later or Skip This Version.",
         ],
       },
       {
@@ -186,7 +186,7 @@ export const releases: Release[] = [
         title: "Better",
         items: [
           "The phone remote, stage screen and projector are rebuilt, and look and behave as before.",
-          "Nnwom can now be built for macOS and Linux as well as Windows.",
+          "Worshiply can now be built for macOS and Linux as well as Windows.",
         ],
       },
     ],
@@ -242,7 +242,7 @@ export const releases: Release[] = [
       {
         title: "New",
         items: [
-          "**Sync with a recording**, and recognition from the sound of a recording you gave Nnwom, like Shazam.",
+          "**Sync with a recording**, and recognition from the sound of a recording you gave Worshiply, like Shazam.",
           "**Word-by-word highlight** with a colour you choose.",
           "Eleven gospel lyrics sites searched at once.",
           "Drag a picture or video onto a song to make it the song’s background.",
@@ -252,7 +252,7 @@ export const releases: Release[] = [
       },
       {
         title: "Better",
-        items: ["The **Live** button now toggles.", "The projector window closes when Nnwom closes."],
+        items: ["The **Live** button now toggles.", "The projector window closes when Worshiply closes."],
       },
     ],
   },

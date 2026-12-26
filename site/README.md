@@ -1,4 +1,4 @@
-# Nnwom website
+# Worshiply website
 
 React, TypeScript and Tailwind CSS, built with Vite.
 
@@ -25,7 +25,7 @@ Colours, fonts, radii and type sizes are declared once in `src/index.css` (the `
 
 ## Publishing a new version
 
-1. Build the installer and create a GitHub release tagged `vX.Y.Z`, attaching `Nnwom-Setup-X.Y.Z.exe`.
+1. Build the installer and create a GitHub release tagged `vX.Y.Z`, attaching `Worshiply-Setup-X.Y.Z.exe`.
 2. In `src/data/site.ts`, change `VERSION` and `SHA256`, and add an entry at the top of `releases`
    with what is new (New, Better, Fixed). Wrap a word in `**` to make it bold.
 3. Commit and push. The site updates by itself.
