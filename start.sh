@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start Nnwom from the source folder on macOS or Linux:  sh start.sh
+# Start Worshiply from the source folder on macOS or Linux:  sh start.sh
 set -e
 cd "$(dirname "$0")"
 PY=.venv/bin/python

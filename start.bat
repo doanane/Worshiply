@@ -1,5 +1,5 @@
 @echo off
-rem Starts Nnwom from this folder. Churches use the installed app instead.
+rem Starts Worshiply from this folder. Churches use the installed app instead.
 setlocal
 cd /d "%~dp0"
 set "PY=.venv\Scripts\python.exe"
