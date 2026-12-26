@@ -2,12 +2,12 @@
 
 # Nnwom
 
-### Lyrics and media on the projector, built for churches everywhere.
+### The church presentation platform that keeps a service simple, organized and distraction-free.
 
-Find any gospel song. Put it on the screen. Let the slides follow the singing.
-All from one laptop, and most of it **without internet**.
+Prepare and present everything from song lyrics and Scripture readings to sermon
+slides and announcements, all from one central place, and most of it **without internet**.
 
-**Windows, Mac and Linux · Free · One installer · Saved songs work offline**
+**Windows, Mac and Linux · Free · One installer · Works offline**
 
 [Install](#install-in-five-minutes) · [Features](#what-nnwom-does) · [Full user guide](docs/USER_GUIDE.md)
 
@@ -15,21 +15,15 @@ All from one laptop, and most of it **without internet**.
 
 ---
 
-## Why Nnwom
+## What makes it different
 
-At every service the person at the projector has to find the song, type or paste the
-words, and keep up with a choir that does not wait. They often do not know the
-title or the singer, and one spelling mistake finds nothing.
-
-Nnwom is made for that moment:
-
-- **Type what you remember**: the title, the singer, or just one line of the song.
-  Spelling mistakes are forgiven.
-- **Only gospel songs** are offered, not pop songs that share a few words.
-- **Slides that move by themselves**, timed to the real recording, like synced
-  lyrics on Spotify. The operator can take over at any moment.
-- **A phone in the hand** shows every slide like PowerPoint and jumps to any one.
-- **Comes back after a power cut** to the very same slide.
+- **Built for worship.** Designed around the natural flow of a church service: a schedule for the day, songs, Scripture, media and announcements in order.
+- **Instant Scripture lookup.** Type "John 3:16", or let Nnwom hear the pastor say it, and the passage is ready to show.
+- **Integrated songbook.** Hundreds of songs come with it. Show a planned song, or find one on the spot from a line you remember.
+- **Separate screens.** The congregation sees the slide, singers get their own stage screen, and the operator keeps a preview of what comes next.
+- **Mobile control.** Run the slides from a phone, like a PowerPoint clicker, and jump to any slide.
+- **Offline.** Everything saved works without internet, and it comes back after a power cut on the very same slide.
+- **Volunteer-friendly.** Made so someone with little technical experience can run it, with alerts such as "silence phones" and "nursery call" ready to use.
 
 ---
 
