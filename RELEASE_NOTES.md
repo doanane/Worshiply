@@ -1,5 +1,8 @@
 ## What's new in 1.21.1
 
+- **Live opens the screen full size with one click.** No more double-clicking. It opens on the projector monitor when there is one, otherwise on the main screen. Press Esc on it, or Live again, to close it.
+- **Pictures and videos fill the whole screen.** The black bars around a picture are gone. In **Screens > Configure Screens** you can choose Fill (the default), Fit or Stretch.
+- **Screens > Configure Screens** (Ctrl+Alt+1), set out like ProPresenter: your monitors and their sizes, which one is the live screen, the shape (fill the monitor, 16:9, 16:10 or 4:3), the screen colour, Identify Screens and Test Patterns (colour bars, a grid with the screen size, white).
 - **Search the Media tab, and sort it.** A search box finds pictures and videos by name, with an item count below, and the Title and File Name headings sort A to Z or Z to A.
 - **The Live button** has a light blue background and its word flashes while the live screen is open.
 - **Scripture looks like a printed Bible.** Each verse leads with its number set high (¹² And it came to pass…), and "the LORD , that" no longer has a stray space before the comma.
