@@ -230,6 +230,12 @@ class SettingsPatch(BaseModel):
     check_updates: bool | None = None
     scripture_listen: bool | None = None
     scripture_confirm: bool | None = None
+    scripture_verse_numbers: bool | None = None
+    scripture_reference: Literal["bottom", "top", "none"] | None = None
+    scripture_per_verse: bool | None = None
+    screen_margin_x: int | None = Field(default=None, ge=0, le=25)
+    screen_margin_y: int | None = Field(default=None, ge=0, le=25)
+    startup_live: bool | None = None
 
 
 class TextBox(BaseModel):
