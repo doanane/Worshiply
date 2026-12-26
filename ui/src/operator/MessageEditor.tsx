@@ -9,6 +9,7 @@ import { useToast } from "./Toast";
 import { ShapeNode } from "../slide/shapes";
 import { SlideView } from "../slide/SlideView";
 import type { Decor, Shape, ShapeKind, TextBox, Theme } from "../slide/types";
+import { clearLooks, lookOf, piecesOf, restyle, type Span } from "../slide/spans";
 import type { MediaItem } from "./types";
 
 const SHAPES: [ShapeKind, string, number, number][] = [
@@ -37,6 +38,7 @@ type Design = {
   text_box?: { x: number; y: number; w: number; h: number };
   shapes: (Shape & { id: string })[];
   texts: (TextBox & { id: string })[];
+  spans?: Span[];
 };
 type MSlide = { label: string; lines: string[]; design: Design };
 type Message = { id: string; title: string; theme?: Theme; slides: MSlide[] };
@@ -78,6 +80,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
   const [status, setStatus] = useState("");
   const [typing, setTyping] = useState<Typing | null>(null);
   const [saving, setSaving] = useState(false);
+  const [sel, setSel] = useState({ from: 0, to: 0 }); // what is selected in the Words box
   const [guides, setGuides] = useState<Guides | null>(null);
   const canvas = useRef<HTMLDivElement>(null);
   // The presentation's own theme (a Bible passage keeps the scripture theme it was made with), else the default one.
@@ -422,8 +425,36 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
             <h3>Slide</h3>
             <label className="stack">Name <input id="me-label" type="text" maxLength={60} value={slide.label} onChange={(e) => here((_, s) => void (s.label = e.target.value))} /></label>
             <label className="stack">Words
-              <textarea id="me-lines" rows={5} spellCheck value={slide.lines.join("\n")} onChange={(e) => here((_, s) => void (s.lines = e.target.value.split("\n").map((l) => l.trim()).filter(Boolean)))} />
+              <textarea id="me-lines" rows={5} spellCheck onSelect={(e) => setSel({ from: e.currentTarget.selectionStart, to: e.currentTarget.selectionEnd })} onKeyUp={(e) => setSel({ from: e.currentTarget.selectionStart, to: e.currentTarget.selectionEnd })} onMouseUp={(e) => setSel({ from: e.currentTarget.selectionStart, to: e.currentTarget.selectionEnd })} value={slide.lines.join("\n")} onChange={(e) => here((_, s) => void (s.lines = e.target.value.split("\n").map((l) => l.trim()).filter(Boolean)))} />
             </label>
+            <p className="help" id="me-selected-hint">{piecesOf(slide.lines, sel.from, sel.to).length ? "Changes only the selected words." : "Select words above to change just them."}</p>
+            <div className="me-row" id="me-selected">
+              {(() => {
+                const lines = slide.lines;
+                const pieces = piecesOf(lines, sel.from, sel.to);
+                const spans = design.spans ?? [];
+                const look = lookOf(spans, lines, pieces);
+                const set = (change: Partial<Omit<Span, "text" | "nth">>) => here((d) => void (d.spans = restyle(d.spans ?? [], lines, pieces, change)));
+                const keep = (e: { preventDefault: () => void }) => e.preventDefault(); // pressing a button keeps the selection
+                const none = pieces.length === 0;
+                return (
+                  <>
+                    <input type="color" aria-label="Colour of the selected words" disabled={none} value={look.color ?? design.text_color ?? "#ffffff"} onChange={(e) => set({ color: e.target.value })} />
+                    <select aria-label="Size of the selected words" disabled={none} value={look.size ?? 100} onChange={(e) => set({ size: Number(e.target.value) === 100 ? undefined : Number(e.target.value) })}>
+                      {[60, 70, 80, 90, 100, 120, 140, 160, 200, 250].map((n) => <option key={n} value={n}>{n}%</option>)}
+                    </select>
+                    <select aria-label="Font of the selected words" disabled={none} value={look.font ?? ""} onChange={(e) => set({ font: e.target.value || undefined })}>
+                      <option value="">Slide font</option>
+                      {["Noto Sans", "Arial", "Calibri", "Georgia", "Times New Roman", "Trebuchet MS", "Verdana", "Impact", "Tahoma"].map((f) => <option key={f}>{f}</option>)}
+                    </select>
+                    <button type="button" className={on(look.bold !== false)} disabled={none} aria-pressed={look.bold !== false} title="Bold" onMouseDown={keep} onClick={() => set({ bold: look.bold === false ? undefined : false })}><b>B</b></button>
+                    <button type="button" className={on(look.italic === true)} disabled={none} aria-pressed={look.italic === true} title="Italic" onMouseDown={keep} onClick={() => set({ italic: look.italic === true ? undefined : true })}><i>I</i></button>
+                    <button type="button" className={on(look.underline === true)} disabled={none} aria-pressed={look.underline === true} title="Underline" onMouseDown={keep} onClick={() => set({ underline: look.underline === true ? undefined : true })}><u>U</u></button>
+                    <button type="button" className="compact" disabled={!spans.length} title={none ? "Take every special look off this slide" : "Take the look off the selected words"} onMouseDown={keep} onClick={() => here((d) => void (d.spans = clearLooks(d.spans ?? [], lines, none ? null : pieces)))}>Reset Styles</button>
+                  </>
+                );
+              })()}
+            </div>
             <div className="me-row">
               <label>Colour <input id="me-text-color" type="color" value={design.text_color ?? "#ffffff"} onChange={(e) => fieldChange("text_color")(e.target.value)} /></label>
               <label>Size <input id="me-text-size" type="range" min={40} max={220} step={5} value={design.text_size ?? 100} onChange={(e) => fieldChange("text_size")(Number(e.target.value))} /></label>
