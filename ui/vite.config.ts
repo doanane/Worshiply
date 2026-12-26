@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 // The Python server serves the built files from /static/app, so every screen
-// is built into frontend/app. `npm run dev` proxies to a running Nnwom.
+// is built into frontend/app. `npm run dev` proxies to a running Worshiply.
 const server = "http://127.0.0.1:8000";
 
 export default defineConfig({

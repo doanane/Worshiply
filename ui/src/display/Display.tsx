@@ -21,7 +21,7 @@ export function Display() {
   const [settings, setSettings] = useState<Settings>({});
   const [alerts, setAlerts] = useState<AlertsState | null>(null);
   const [highlight, setHighlight] = useState<{ line: number; word: number } | null>(null);
-  // Opened full screen by Nnwom, there is nothing to explain: only how to close it.
+  // Opened full screen by Worshiply, there is nothing to explain: only how to close it.
   const filled = window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2;
   const [hint, setHint] = useState(filled ? "Press Esc to close this screen" : "Drag this window to the projector, then double-click or press F11");
   const [hintGone, setHintGone] = useState(false);
@@ -62,7 +62,7 @@ export function Display() {
     }
   });
 
-  // Nnwom was closed: close this window too, after a pause in case it is only
+  // Worshiply was closed: close this window too, after a pause in case it is only
   // restarting. The last slide stays up until then.
   useEffect(() => {
     if (online) return;

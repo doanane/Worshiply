@@ -5,7 +5,7 @@ export type Provider = { id: string; label: string };
 
 let cached: Provider[] = [];
 
-/** The AI services Nnwom can talk to. */
+/** The AI services Worshiply can talk to. */
 export function useProviders() {
   const [providers, setProviders] = useState<Provider[]>(cached);
   useEffect(() => {

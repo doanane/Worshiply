@@ -180,9 +180,9 @@ export function SettingsDialog() {
     const found = await updates.check(true);
     if (!found) setChecked("Could not reach the internet to check.");
     else if (found.error) setChecked(found.error);
-    else if (!found.newer) setChecked(`Nnwom ${found.current} is the newest version.`);
+    else if (!found.newer) setChecked(`Worshiply ${found.current} is the newest version.`);
     else {
-      setChecked(`Nnwom ${found.latest} is available.`);
+      setChecked(`Worshiply ${found.latest} is available.`);
       dialogs.close();
     }
   };
@@ -195,7 +195,7 @@ export function SettingsDialog() {
   const importInput = useRef<HTMLInputElement>(null);
   const logo = op.mediaItems.find((m) => m.id === values?.logo_media);
 
-  /** Pick a picture from the laptop's own folders. It is kept in Nnwom's library so it is there next time. */
+  /** Pick a picture from the laptop's own folders. It is kept in Worshiply's library so it is there next time. */
   const chooseLogo = async (files: FileList | null) => {
     const [item] = await importing.uploadMedia([...(files ?? [])].filter((f) => f.type.startsWith("image/")));
     if (item) set("logo_media", item.id);
@@ -309,7 +309,7 @@ export function SettingsDialog() {
               <div className="sec">
                 <h3 className="sec-title">Media</h3>
               <Group title="Pictures and videos">
-                <Row label="Library" hint={`${op.mediaItems.length} in Nnwom.`}>
+                <Row label="Library" hint={`${op.mediaItems.length} in Worshiply.`}>
                   <button type="button" id="set-import-media" onClick={() => importInput.current?.click()}>Import from this laptop…</button>
                   <input ref={importInput} id="set-import-file" type="file" accept="image/*,video/mp4,video/webm" multiple hidden onChange={(e) => { void importing.uploadMedia([...(e.target.files ?? [])]); e.target.value = ""; }} />
                 </Row>
@@ -365,7 +365,7 @@ export function SettingsDialog() {
                       )}
                       {speech?.error && !speech.running && <p className="row-hint bad-text">{speech.error}</p>}
                       <p className="row-hint">
-                        Listen and Automatic slides then work with no internet. Until then Nnwom uses Edge speech, which needs internet.
+                        Listen and Automatic slides then work with no internet. Until then Worshiply uses Edge speech, which needs internet.
                       </p>
                     </div>
                     <div className="row-control">
@@ -509,7 +509,7 @@ export function SettingsDialog() {
               <div className="sec">
                 <h3 className="sec-title">Updates</h3>
               <>
-                <Group title="Nnwom">
+                <Group title="Worshiply">
                   <Row label="Installed version" hint={checked || undefined}>
                     <span id="app-version">{updates.offer?.current ?? "…"}</span>
                   </Row>

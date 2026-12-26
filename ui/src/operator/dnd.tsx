@@ -3,12 +3,12 @@ import { useCallback, useRef, useState, type DragEvent } from "react";
 // Drag and drop: songs, pictures, videos, themes and files from the laptop can
 // be dragged to where they are wanted.
 export const TYPES = {
-  item: "application/x-nnwom-item", // a schedule row being moved
-  song: "application/x-nnwom-song",
-  media: "application/x-nnwom-media",
-  theme: "application/x-nnwom-theme",
-  online: "application/x-nnwom-online", // a search result not saved yet
-  verse: "application/x-nnwom-verse", // a Bible passage: JSON of {q, version, first, last}
+  item: "application/x-worshiply-item", // a schedule row being moved
+  song: "application/x-worshiply-song",
+  media: "application/x-worshiply-media",
+  theme: "application/x-worshiply-theme",
+  online: "application/x-worshiply-online", // a search result not saved yet
+  verse: "application/x-worshiply-verse", // a Bible passage: JSON of {q, version, first, last}
   files: "Files",
 } as const;
 

@@ -19,7 +19,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
       body: isFile ? body : body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError("Cannot reach Nnwom. Is its black window still open?");
+    throw new ApiError("Cannot reach Worshiply. Is its black window still open?");
   }
   if (response.status === 204) return null as T;
   const data = (await response.json().catch(() => null)) as { detail?: unknown } | null;

@@ -6,7 +6,7 @@ import type { MediaItem } from "./types";
 
 // Adding files from the laptop: songs from .txt and .lrc files, pictures and videos.
 const LARGEST = 100_000; // characters
-const isText = (file: File) => /\.(txt|lrc|nnwomsongs)$/i.test(file.name);
+const isText = (file: File) => /\.(txt|lrc|worshiplysongs|nnwomsongs)$/i.test(file.name);
 
 /** Read a text file saved as UTF-8, UTF-16 or the old Windows encoding. */
 async function readText(file: File): Promise<string> {
@@ -23,14 +23,14 @@ async function readText(file: File): Promise<string> {
 
 type Skipped = { name: string; reason: string; id?: string };
 
-/** The songs inside a .nnwomsongs file, as if they were separate text files. */
+/** The songs inside a .worshiplysongs file, as if they were separate text files. */
 function unpack(text: string, skipped: Skipped[], name: string) {
   try {
     const data = JSON.parse(text) as { kind: string; songs: { name: string; text: string }[] };
     if (data.kind !== "nnwom-songs") throw new Error("not songs");
     return data.songs.map((song) => ({ name: String(song.name), text: String(song.text).slice(0, LARGEST) }));
   } catch {
-    skipped.push({ name, reason: "This is not a Nnwom song file." });
+    skipped.push({ name, reason: "This is not a Worshiply song file." });
     return [];
   }
 }
@@ -71,7 +71,7 @@ export function useImporting() {
           if (file.size > LARGEST * 2) skipped.push({ name: file.name, reason: "The file is too large." });
           else {
             const text = await readText(file);
-            if (/\.nnwomsongs$/i.test(file.name)) files.push(...unpack(text, skipped, file.name));
+            if (/\.(worshiply|nnwom)songs$/i.test(file.name)) files.push(...unpack(text, skipped, file.name));
             else files.push({ name: file.name, text: text.slice(0, LARGEST) });
           }
         }

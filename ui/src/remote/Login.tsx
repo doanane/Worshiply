@@ -8,7 +8,7 @@ export function Login({ message, onSubmit }: { message: string; onSubmit: (pin: 
   };
   return (
     <form onSubmit={submit} className="m-auto flex w-[min(100%,360px)] flex-col gap-4 p-6 text-center">
-      <h1 className="m-0 text-2xl font-bold">Nnwom remote</h1>
+      <h1 className="m-0 text-2xl font-bold">Worshiply remote</h1>
       <label htmlFor="pin">Enter the 4-digit PIN shown on the laptop</label>
       <input
         id="pin"

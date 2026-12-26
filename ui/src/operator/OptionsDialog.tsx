@@ -258,8 +258,8 @@ export function OptionsDialog() {
             <div className="op-tabpage">
               <fieldset>
                 <legend>Startup</legend>
-                {check("startup_live", "Show the live screen when Nnwom starts")}
-                {check("check_updates", "Look for a newer Nnwom when it starts")}
+                {check("startup_live", "Show the live screen when Worshiply starts")}
+                {check("check_updates", "Look for a newer Worshiply when it starts")}
               </fieldset>
               <fieldset>
                 <legend>Saving</legend>

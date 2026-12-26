@@ -171,7 +171,7 @@ export function BiblesDialog() {
         <div className="bar">
           {v ? (
             v.builtin ? (
-              <span className="note">Comes with Nnwom.</span>
+              <span className="note">Comes with Worshiply.</span>
             ) : (
               <button type="button" disabled={busy !== null}
                 onClick={() => confirm(`Remove ${v.name}?`) && void run(v.id, async () => { await api("DELETE", `/bible/versions/${v.id}`); setChosen(null); setNote(online?.some((o) => o.file === v.file) ? `${v.name} was removed. It is on the list to download again.` : `${v.name} was removed. To add it again, press Find on this computer.`); })}>

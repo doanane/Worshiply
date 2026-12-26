@@ -25,7 +25,7 @@ type Picker = {
   showSaveFilePicker?: (options: unknown) => Promise<FileHandle>;
   showOpenFilePicker?: (options: unknown) => Promise<{ getFile: () => Promise<File> }[]>;
 };
-const TYPES = [{ description: "Nnwom schedule", accept: { "application/json": [".nnwom"] } }];
+const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply"] } }];
 
 /**
  * Saving the schedule to a file, opening one again, and the question asked when the
@@ -39,7 +39,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<SavedFile[] | null>(null);
   const [closed, setClosed] = useState(false);
   const handles = useRef(new Map<string, FileHandle>()); // schedule id -> the file chosen with Save As
-  const leaving = useRef(false); // Nnwom is closing, so the browser need not ask again
+  const leaving = useRef(false); // Worshiply is closing, so the browser need not ask again
   const stayAsked = useRef(false);
 
   const setlistId = () => op.setlist?.id ?? null;
@@ -68,11 +68,11 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
       if (!handle && picker.showSaveFilePicker) {
         try {
           const name = (await api<{ name: string }>("GET", `/setlists/${id}`)).name;
-          handle = await picker.showSaveFilePicker({ suggestedName: `${name}.nnwom`, types: TYPES });
+          handle = await picker.showSaveFilePicker({ suggestedName: `${name}.worshiply`, types: TYPES });
           handles.current.set(id, handle);
         } catch (error) {
           if ((error as Error).name === "AbortError") return false; // Cancel
-          handle = null; // no picker here: the copy in Nnwom's folder is the save
+          handle = null; // no picker here: the copy in Worshiply's folder is the save
         }
       }
       const saved = await attempt(() => api<{ path: string }>("POST", `/setlists/${id}/save`));
@@ -95,7 +95,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     [op.setlist?.id, op.dirty, toast, attempt],
   );
 
-  /** Copy the schedule to Nnwom's folder by itself. The server writes nothing when the switch is off. */
+  /** Copy the schedule to Worshiply's folder by itself. The server writes nothing when the switch is off. */
   const autoSave = useCallback(async (id: string) => {
     const result = await api<{ saved: boolean }>("POST", `/setlists/${id}/save?auto=true`).catch(() => null);
     return result?.saved === true;
@@ -155,7 +155,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     if (!picker.showOpenFilePicker) return;
     let chosen;
     try {
-      [chosen] = await picker.showOpenFilePicker({ types: [{ description: "Nnwom schedule", accept: { "application/json": [".nnwom", ".json"] } }] });
+      [chosen] = await picker.showOpenFilePicker({ types: [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply", ".nnwom", ".json"] } }] });
     } catch {
       return; // Cancel
     }
@@ -166,13 +166,13 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     if (opened) await finishOpen(opened);
   };
 
-  // Nnwom was started by double-clicking a .nnwom or .nnwomsongs file.
+  // Worshiply was started by double-clicking a .worshiply or .worshiplysongs file.
   useEffect(() => {
     const path = new URLSearchParams(location.search).get("open");
     if (!path) return;
     history.replaceState(null, "", location.pathname);
     void (async () => {
-      if (/\.nnwomsongs$/i.test(path)) {
+      if (/\.(worshiply|nnwom)songs$/i.test(path)) {
         const result = await attempt(() => api<{ added: unknown[] }>("POST", "/songs/pack/open-path", { path }));
         if (result) {
           toast(`Added ${result.added.length} ${result.added.length === 1 ? "song" : "songs"}.`);
@@ -197,7 +197,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [op.setlist, op.settings?.auto_save_schedule]);
 
-  // The window was closed with the close button: keep a copy in Nnwom's folder so nothing is lost.
+  // The window was closed with the close button: keep a copy in Worshiply's folder so nothing is lost.
   useEffect(() => {
     const keepCopy = () => {
       const id = setlistId();
@@ -246,7 +246,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
       <Dialog id="save-schedule" className="narrow ask" open={asking !== null} onClose={() => answer("cancel")}>
         <h2>Confirm</h2>
         <p>The current Schedule is not saved. Would you like to save it now?</p>
-        <p className="help">It is saved as a file in Nnwom&apos;s data folder, and can be opened again with File &gt; Open schedule.</p>
+        <p className="help">It is saved as a file in Worshiply&apos;s data folder, and can be opened again with File &gt; Open schedule.</p>
         <div className="bar">
           <span className="spacer" />
           <button id="save-yes" type="button" className="primary" autoFocus onClick={() => answer("yes")}>Yes</button>
@@ -276,7 +276,7 @@ export function ScheduleFilesProvider({ children }: { children: ReactNode }) {
           <button type="button" onClick={() => setFiles(null)}>Close</button>
         </div>
       </Dialog>
-      {closed && <div className="closed">Nnwom has closed. You can close this window.</div>}
+      {closed && <div className="closed">Worshiply has closed. You can close this window.</div>}
     </Context.Provider>
   );
 }

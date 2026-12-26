@@ -89,7 +89,7 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onScreen2, screen2O
         ];
       case "help":
         return [
-          { label: "Nnwom Help", action: () => dialogs.open("help") },
+          { label: "Worshiply Help", action: () => dialogs.open("help") },
           { label: "Show Getting Started…", action: () => dialogs.open("tour") },
           LINE,
           {
@@ -98,11 +98,11 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onScreen2, screen2O
               void updates.check(true).then((found) => {
                 if (!found) toast("Could not reach the internet to check.", true);
                 else if (found.error) toast(found.error, true);
-                else if (!found.newer) toast(`Nnwom ${found.current} is the newest version.`);
+                else if (!found.newer) toast(`Worshiply ${found.current} is the newest version.`);
               }),
           },
           LINE,
-          { label: "About Nnwom…", action: () => dialogs.open("settings", "updates") },
+          { label: "About Worshiply…", action: () => dialogs.open("settings", "updates") },
         ];
     }
   };

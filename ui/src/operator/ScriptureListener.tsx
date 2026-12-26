@@ -38,7 +38,7 @@ export const useHeard = () =>
   );
 
 /**
- * With the setting on, Nnwom listens for Bible places said aloud ("Exodus chapter 5 verse 2",
+ * With the setting on, Worshiply listens for Bible places said aloud ("Exodus chapter 5 verse 2",
  * "John 316") and for lines quoted from scripture. What it hears is offered in a small panel;
  * with automatic showing on, a named place goes on the screen at once.
  */

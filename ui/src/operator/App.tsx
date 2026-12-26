@@ -39,7 +39,7 @@ function Screen() {
   const audio = useAudio();
   const dialogs = useDialogs();
   const projector = useProjector();
-  // Opened by itself once, when Nnwom starts and the church asked for it.
+  // Opened by itself once, when Worshiply starts and the church asked for it.
   const started = useRef(false);
   useEffect(() => {
     if (started.current || !op.settings) return;
@@ -92,7 +92,7 @@ function Screen() {
       />
       {op.restartNeeded && (
         <div id="restart-needed" role="alert">
-          Nnwom was updated. Close the black window, then run <strong>start.bat</strong> again.
+          Worshiply was updated. Close the black window, then run <strong>start.bat</strong> again.
         </div>
       )}
       <Workspace>

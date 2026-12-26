@@ -12,8 +12,8 @@ export async function shareSongs(ids: string[]): Promise<number> {
   if (picker) {
     try {
       const handle = await picker.call(window, {
-        suggestedName: `${name.replace(/[/:*?"<>|]+/g, " ")}.nnwomsongs`,
-        types: [{ description: "Nnwom songs", accept: { "application/json": [".nnwomsongs"] } }],
+        suggestedName: `${name.replace(/[/:*?"<>|]+/g, " ")}.worshiplysongs`,
+        types: [{ description: "Worshiply songs", accept: { "application/json": [".worshiplysongs"] } }],
       });
       const file = await handle.createWritable();
       await file.write(text);
@@ -25,7 +25,7 @@ export async function shareSongs(ids: string[]): Promise<number> {
   } else {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    link.download = `${name}.nnwomsongs`;
+    link.download = `${name}.worshiplysongs`;
     link.click();
     URL.revokeObjectURL(link.href);
   }

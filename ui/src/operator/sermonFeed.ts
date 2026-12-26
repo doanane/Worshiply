@@ -4,7 +4,7 @@ const PAUSE = 3000; // this long after the last word, what was said is kept
 
 /**
  * Passes what the pastor says to the sermon notes. The listener gives the words said so far;
- * after a pause the new part goes to Nnwom, so no one has to press anything.
+ * after a pause the new part goes to Worshiply, so no one has to press anything.
  */
 export function sermonFeed() {
   let words: string[] = [];

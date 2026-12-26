@@ -51,7 +51,7 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
     const name = message.title.replace(/[/\\:*?"<>|]+/g, " ").trim() || "presentation";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
-    link.download = `${name}.nnwom-message`;
+    link.download = `${name}.worshiply-message`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
@@ -146,7 +146,7 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
         <input
           id="message-file"
           type="file"
-          accept=".json,.nnwom-message,application/json"
+          accept=".json,.worshiply-message,.nnwom-message,application/json"
           hidden
           onChange={(event) => {
             const [file] = event.target.files ?? [];

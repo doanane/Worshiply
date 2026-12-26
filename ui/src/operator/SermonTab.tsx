@@ -25,7 +25,7 @@ const when = (stamp: string) => new Date(stamp);
 const day = (stamp: string) => when(stamp).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const clock = (stamp: string) => when(stamp).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
-/** Sermon notes: what the pastor says is kept while Nnwom listens, and notes are written from it. */
+/** Sermon notes: what the pastor says is kept while Worshiply listens, and notes are written from it. */
 export function SermonTab() {
   const op = useOp();
   const { toast } = useToast();
@@ -76,7 +76,7 @@ export function SermonTab() {
   return (
     <div id="sermon-tab">
       <div className="sm-bar">
-        <label className="sm-switch" title="Nnwom listens to the pastor and keeps the words">
+        <label className="sm-switch" title="Worshiply listens to the pastor and keeps the words">
           <input type="checkbox" checked={listening} onChange={(e) => change({ scripture_listen: e.target.checked })} />
           Listen to the pastor
         </label>
