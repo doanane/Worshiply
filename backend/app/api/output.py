@@ -24,6 +24,11 @@ def output(s: ServicesDep):
     return _state(s)
 
 
+@router.get("/output/status")
+def output_status(s: ServicesDep):
+    return {"open": s.projector.is_open()}
+
+
 @router.post("/output/open")
 def open_output(body: OpenScreen, request: Request, s: ServicesDep):
     monitors = list_monitors()
