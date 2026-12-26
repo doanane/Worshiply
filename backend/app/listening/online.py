@@ -118,6 +118,11 @@ def web_titles(query: str) -> list[str]:
     return [html.unescape(t).strip() for t in found][:10]
 
 
+def plain(text: str) -> str:
+    """The words with commas, quotes and other punctuation taken out (letters keep their marks)."""
+    return " ".join(re.sub(r"[\W_]+", " ", text.replace("\u2019", "").replace("'", "")).split())
+
+
 def title_query(page_title: str) -> str:
     """A song search from a web page title such as
     "Emmanuel lyrics by Gabriel Eziashi - African Gospel Lyrics"."""
@@ -179,6 +184,7 @@ class OnlineFinder:
         `known` holds the compact names of singers whose songs are saved.
         Only gospel songs are returned, unless `everything` is set.
         """
+        text = plain(text) or text
         found: list[dict] = []
         problems: list[str] = []
         if token:
