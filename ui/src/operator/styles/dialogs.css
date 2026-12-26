@@ -968,3 +968,232 @@ dialog.sync {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Screen Configuration (the live screen, as in ProPresenter) */
+#screens {
+  width: min(860px, 96vw);
+}
+
+.sc {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 420px;
+  border: 1px solid var(--seam);
+}
+
+.sc-side {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--seam);
+  background: #262626;
+}
+
+.sc-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #1f1f1f;
+  font-size: 16px;
+}
+
+.sc-screen {
+  padding: 8px 10px;
+  margin: 4px;
+  border: 1px solid #5a5a5a;
+  background: #3a3a3a;
+}
+
+.sc-screen small {
+  display: block;
+  color: var(--muted);
+}
+
+.sc-spacer {
+  flex: 1;
+}
+
+.sc-identify {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--seam);
+}
+
+.sc-patterns {
+  margin: 8px 12px 12px;
+}
+
+.sc-switch {
+  flex: none;
+  position: relative;
+  width: 44px;
+  min-height: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #555;
+  border-radius: 11px;
+  background: #1a1a1a;
+}
+
+.sc-switch span {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #cfcfcf;
+}
+
+.sc-switch.on {
+  background: var(--select);
+}
+
+.sc-switch.on span {
+  left: 24px;
+  background: #fff;
+}
+
+.sc-open {
+  min-height: 22px;
+  padding: 0 10px;
+}
+
+.sc-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #2b2b2b;
+}
+
+.sc-main header {
+  padding: 10px 14px 6px;
+  background: #1f1f1f;
+}
+
+.sc-main h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.sc-main h4 {
+  margin: 12px 14px 6px;
+  font-size: 15px;
+}
+
+.sc-main header small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.sc-map {
+  position: relative;
+  height: 150px;
+  margin: 12px 14px 0;
+  background: #222;
+}
+
+.sc-map p {
+  margin: 0;
+  padding: 16px;
+  color: var(--muted);
+}
+
+.sc-map > button {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 2px;
+  border: 2px solid #777;
+  border-radius: 0;
+  background: #444;
+  overflow: hidden;
+}
+
+.sc-map > button.on {
+  border-color: #fff;
+}
+
+.sc-map > button b {
+  font-size: 22px;
+}
+
+.sc-map > button small {
+  color: var(--muted);
+}
+
+.sc-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 0 14px;
+}
+
+.sc-tabs button {
+  min-height: 24px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: #5a5a5a;
+}
+
+.sc-tabs button.on {
+  background: var(--select);
+}
+
+.sc-panel {
+  flex: 1;
+  margin: 0 14px 14px;
+  padding: 14px;
+  border: 1px solid #555;
+  background: #3a3a3a;
+}
+
+.sc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.sc-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sc-grid select {
+  width: 100%;
+}
+
+.sc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sc-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.sc-patterns-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sc-patterns-row button.on {
+  background: var(--select);
+}
+
+#screens .buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
