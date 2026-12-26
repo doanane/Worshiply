@@ -49,7 +49,7 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onEdit, onNewSong, 
           { label: "Edit the words", disabled: !song, action: () => song && onEdit(song.id) },
           { label: "Add to schedule", disabled: !song, action: () => song && void op.schedule([{ song_id: song.id }]) },
           LINE, { label: "Search songs", hint: "Ctrl+K", action: () => op.focusSearch.current() },
-          LINE, { label: "Options…", action: () => dialogs.open("settings") },
+          LINE, { label: "Options…", action: () => dialogs.open("options") },
         ];
       case "live":
         return [
