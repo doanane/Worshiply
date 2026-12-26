@@ -1,5 +1,5 @@
 // The welcome screen and quick tour: cards that turn in 3D. It opens by itself the
-// first time Nnwom is used on a laptop, and again from Help > Quick tour.
+// first time Worshiply is used on a laptop, and again from Help > Quick tour.
 
 import { icon } from "/static/shared/icons.js";
 import { fill, h } from "/static/shared/ui.js";
@@ -10,7 +10,7 @@ const SEEN = "nnwom-tour-done";
 const STEPS = [
   {
     icon: "music",
-    title: "Welcome to Nnwom",
+    title: "Welcome to Worshiply",
     lines: ["Songs, pictures and videos on your projector.", "A short tour shows where everything is."],
   },
   {
@@ -28,7 +28,7 @@ const STEPS = [
     lines: [
       "Drag songs, pictures and videos in.",
       "Right-click an item to rename it or add a note.",
-      "Ctrl+S saves it as a .nnwom file.",
+      "Ctrl+S saves it as a .worshiply file.",
     ],
   },
   {
@@ -125,7 +125,7 @@ function go(number) {
   });
   [...$("tour-dots").children].forEach((dot, n) => dot.classList.toggle("on", n === at));
   $("tour-back").disabled = at === 0;
-  $("tour-next").textContent = at === STEPS.length - 1 ? "Start using Nnwom" : "Next";
+  $("tour-next").textContent = at === STEPS.length - 1 ? "Start using Worshiply" : "Next";
 }
 
 function finish() {

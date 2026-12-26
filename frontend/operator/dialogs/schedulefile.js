@@ -12,7 +12,7 @@ import {
   showSetlist,
 } from "../panels/setlist.js";
 
-let leaving = false; // Nnwom is closing, so the browser need not ask again
+let leaving = false; // Worshiply is closing, so the browser need not ask again
 let asking = false;
 
 /** "The current Schedule is not saved." Resolves to "yes", "no" or "cancel". */
@@ -34,11 +34,11 @@ function askSave() {
 }
 
 const handles = new Map(); // schedule id -> the file chosen with Save As
-const TYPES = [{ description: "Nnwom schedule", accept: { "application/json": [".nnwom"] } }];
+const TYPES = [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply"] } }];
 
 /**
  * Save the schedule. The first time (or with `saveAs`) Windows asks where, as in
- * EasyWorship; a copy always goes to Nnwom's own folder too. False if cancelled.
+ * EasyWorship; a copy always goes to Worshiply's own folder too. False if cancelled.
  */
 export async function saveSchedule({ saveAs = false } = {}) {
   const id = currentSetlistId();
@@ -51,13 +51,13 @@ export async function saveSchedule({ saveAs = false } = {}) {
     try {
       const name = (await api("GET", `/setlists/${id}`)).name;
       handle = await window.showSaveFilePicker({
-        suggestedName: `${name}.nnwom`,
+        suggestedName: `${name}.worshiply`,
         types: TYPES,
       });
       handles.set(id, handle);
     } catch (error) {
       if (error.name === "AbortError") return false; // Cancel
-      handle = null; // no picker here: the copy in Nnwom's folder is the save
+      handle = null; // no picker here: the copy in Worshiply's folder is the save
     }
   }
   const saved = await attempt(() => api("POST", `/setlists/${id}/save`));
@@ -100,7 +100,7 @@ async function closeApp() {
   await fetch("/api/system/quit", { method: "POST" }).catch(() => {});
   window.close();
   document.body.append(
-    h("div", { class: "closed" }, "Nnwom has closed. You can close this window."),
+    h("div", { class: "closed" }, "Worshiply has closed. You can close this window."),
   );
 }
 
@@ -157,7 +157,7 @@ async function browse() {
   let chosen;
   try {
     [chosen] = await window.showOpenFilePicker({
-      types: [{ description: "Nnwom schedule", accept: { "application/json": [".nnwom", ".json"] } }],
+      types: [{ description: "Worshiply schedule", accept: { "application/json": [".worshiply", ".json"] } }],
     });
   } catch {
     return; // Cancel
@@ -181,12 +181,12 @@ async function finishOpen(opened) {
   );
 }
 
-/** Nnwom was started by double-clicking a .nnwom file. */
+/** Worshiply was started by double-clicking a .worshiply file. */
 async function openFromAddress() {
   const path = new URLSearchParams(location.search).get("open");
   if (!path) return;
   history.replaceState(null, "", location.pathname);
-  if (/\.nnwomsongs$/i.test(path)) {
+  if (/\.worshiplysongs$/i.test(path)) {
     const result = await attempt(() => api("POST", "/songs/pack/open-path", { path }));
     if (result) {
       toast(`Added ${result.added.length} ${result.added.length === 1 ? "song" : "songs"}.`);
@@ -203,7 +203,7 @@ export function setUpScheduleFiles() {
   $("open-browse").addEventListener("click", browse);
   openFromAddress();
   // The window was closed with the close button (the browser's own question was
-  // answered "Leave"): keep a copy in Nnwom's folder so nothing is lost.
+  // answered "Leave"): keep a copy in Worshiply's folder so nothing is lost.
   window.addEventListener("pagehide", () => {
     const id = currentSetlistId();
     if (!leaving && id && scheduleDirty()) navigator.sendBeacon(`/api/setlists/${id}/save`);

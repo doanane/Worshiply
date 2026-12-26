@@ -480,7 +480,7 @@ async function exportFile() {
   const name = message.title.replace(/[\\/:*?"<>|]+/g, " ").trim() || "presentation";
   const link = h("a", {
     href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" })),
-    download: `${name}.nnwom-message`,
+    download: `${name}.worshiply-message`,
   });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);

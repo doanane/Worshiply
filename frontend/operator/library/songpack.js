@@ -1,9 +1,9 @@
-// Sharing songs: several saved songs go into one .nnwomsongs file.
+// Sharing songs: several saved songs go into one .worshiplysongs file.
 
 import { api, attempt, toast } from "../core/common.js";
 
 const TYPES = [
-  { description: "Nnwom songs", accept: { "application/json": [".nnwomsongs"] } },
+  { description: "Worshiply songs", accept: { "application/json": [".worshiplysongs"] } },
 ];
 
 /** Save the songs as one file to keep or send. Opening it adds them all. */
@@ -16,7 +16,7 @@ export async function shareSongs(ids) {
     if (window.showSaveFilePicker) {
       try {
         const handle = await window.showSaveFilePicker({
-          suggestedName: `${name.replace(/[\/:*?"<>|]+/g, " ")}.nnwomsongs`,
+          suggestedName: `${name.replace(/[\/:*?"<>|]+/g, " ")}.worshiplysongs`,
           types: TYPES,
         });
         const file = await handle.createWritable();
@@ -29,7 +29,7 @@ export async function shareSongs(ids) {
     } else {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-      link.download = `${name}.nnwomsongs`;
+      link.download = `${name}.worshiplysongs`;
       link.click();
       URL.revokeObjectURL(link.href);
     }

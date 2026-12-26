@@ -15,7 +15,7 @@ export async function api(method, path, body) {
       body: isFile ? body : body && JSON.stringify(body),
     });
   } catch {
-    throw new Error("Cannot reach Nnwom. Is its black window still open?");
+    throw new Error("Cannot reach Worshiply. Is its black window still open?");
   }
   if (response.status === 204) return null;
   const data = await response.json().catch(() => null);

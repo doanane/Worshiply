@@ -5,11 +5,11 @@ import { icon } from "/static/shared/icons.js";
 import { h } from "/static/shared/ui.js";
 
 const TYPES = {
-  item: "application/x-nnwom-item", // a schedule row being moved
-  song: "application/x-nnwom-song",
-  media: "application/x-nnwom-media",
-  theme: "application/x-nnwom-theme",
-  online: "application/x-nnwom-online", // a search result not saved yet
+  item: "application/x-worshiply-item", // a schedule row being moved
+  song: "application/x-worshiply-song",
+  media: "application/x-worshiply-media",
+  theme: "application/x-worshiply-theme",
+  online: "application/x-worshiply-online", // a search result not saved yet
   files: "Files",
 };
 
