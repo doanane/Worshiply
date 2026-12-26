@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.21.1";
+export const VERSION = "1.22.0";
 export const SHA256 = "5b623899f62c31bb94fc0d4341b13c091940816e0203d51d3a7e3bfefd01ad04";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,25 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.22.0",
+    when: "December 2026",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "The app is now called Worshiply. Installing over Nnwom keeps your songs, schedules and settings.",
+          "Short file types: .wsy for schedules, .wss for song packs, .wst for themes and .wsm for messages. Old files still open.",
+          "Online lyrics can be shown as a strip of numbered slides as well as a list.",
+          "Alerts, the Options window, a second independent screen, Sermon Notes and per-word colours and sizes.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: ["Commas and other punctuation no longer stop an online song search from finding the song."],
+      },
+    ],
+  },
   {
     version: "1.21.1",
     when: "December 2026",
