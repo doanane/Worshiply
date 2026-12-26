@@ -66,7 +66,8 @@ def update_song(song_id: str, body: SongIn, s: ServicesDep):
 @router.delete("/songs/{song_id}", status_code=204)
 def delete_song(song_id: str, s: ServicesDep):
     s.songs.delete(song_id)
-    s.live.song_deleted(song_id)
+    for live in s.screens:
+        live.song_deleted(song_id)
     s.hub.publish({"type": "songs"})
 
 
