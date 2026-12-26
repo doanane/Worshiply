@@ -199,6 +199,12 @@ class SettingsPatch(BaseModel):
     highlight_color: str | None = Field(default=None, pattern=HEX_COLOR)
     font_min: int | None = Field(default=None, ge=12, le=200)
     logo_media: str | None = Field(default=None, max_length=64)
+    screen_output: str | None = Field(default=None, max_length=100)
+    screen_fullscreen: bool | None = None
+    screen_ratio: Literal["auto", "16:9", "16:10", "4:3"] | None = None
+    screen_fit: Literal["fill", "fit", "stretch"] | None = None
+    screen_color: str | None = Field(default=None, pattern=HEX_COLOR)
+    screen_test: Literal["", "bars", "grid", "white"] | None = None
     church_name: str | None = Field(default=None, max_length=100)
     remote_pin: str | None = Field(default=None, pattern=r"^[0-9]{4}$")
     ai_provider: Literal["openai", "gemini", "anthropic", "groq", "openrouter"] | None = None

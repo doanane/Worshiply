@@ -19,6 +19,12 @@ DEFAULTS: dict[str, Any] = {
     "scripture_theme": "",  # the theme new Bible passages use; "" is the default theme
     "presentation_theme": "",  # the theme new presentations use; "" is the default theme
     "logo_media": "",
+    "screen_output": "",  # the monitor the live screen opens on; "" is the first that is not the main one
+    "screen_fullscreen": True,  # Live opens the screen full size by itself
+    "screen_ratio": "auto",  # auto matches the monitor; or 16:9, 16:10, 4:3
+    "screen_fit": "fill",  # pictures and videos: fill (crop the edges), fit (show it all) or stretch
+    "screen_color": "#000000",  # what shows where the picture does not reach
+    "screen_test": "",  # a test pattern on the live screen: bars, grid or white (never kept)
     "church_name": "",
     "remote_pin": "",
     "ai_provider": "gemini",  # which AI service the assistant tab uses
@@ -61,6 +67,10 @@ DISPLAY_KEYS = (
     "auto_save_schedule",
     "highlight_words",
     "highlight_color",
+    "screen_fit",
+    "screen_ratio",
+    "screen_color",
+    "screen_test",
     "scripture_listen",
     "scripture_confirm",
 )
