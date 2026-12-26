@@ -92,6 +92,26 @@ def clean_text(raw: dict, number: int) -> dict | None:
     }
 
 
+MAX_SPANS = 120
+
+
+def clean_span(raw) -> dict | None:
+    """Some words on a slide with a look of their own: a colour, a size or a font."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("text"), str) or not raw["text"].strip():
+        return None
+    out: dict = {"text": raw["text"][:300], "nth": int(_number(raw.get("nth"), 0, 99, 0))}
+    if _color(raw.get("color")):
+        out["color"] = raw["color"]
+    if raw.get("size") is not None:
+        out["size"] = int(_number(raw["size"], 30, 300, 100))
+    if isinstance(raw.get("font"), str) and raw["font"].strip():
+        out["font"] = raw["font"].strip()[:60]
+    for key in ("bold", "italic", "underline"):
+        if raw.get(key) in (True, False):
+            out[key] = raw[key]
+    return out if len(out) > 2 else None
+
+
 def clean_slide_design(raw) -> dict:
     """One slide's look, with every value checked. Anything odd is dropped."""
     raw = raw if isinstance(raw, dict) else {}
@@ -124,6 +144,12 @@ def clean_slide_design(raw) -> dict:
         out["font"] = raw["font"].strip()[:60]
     if (box := clean_box(raw.get("text_box"))) is not None:
         out["text_box"] = box
+    spans = raw.get("spans")
+    out["spans"] = [
+        span
+        for item in (spans[:MAX_SPANS] if isinstance(spans, list) else [])
+        if (span := clean_span(item))
+    ]
     texts = raw.get("texts")
     out["texts"] = [
         text
