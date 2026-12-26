@@ -4,6 +4,7 @@ import { useFullscreenToggle } from "../lib/useFullscreenToggle";
 import { useKeepAwake } from "../lib/useKeepAwake";
 import { liveContent } from "../slide/content";
 import { SlideView } from "../slide/SlideView";
+import { TestPattern } from "./TestPattern";
 import type { Live, Settings } from "../slide/types";
 
 const options = new URLSearchParams(location.search);
@@ -16,7 +17,9 @@ export function Display() {
   const [state, setState] = useState<Live | null>(null);
   const [settings, setSettings] = useState<Settings>({});
   const [highlight, setHighlight] = useState<{ line: number; word: number } | null>(null);
-  const [hint, setHint] = useState("Drag this window to the projector, then double-click or press F11");
+  // Opened full screen by Nnwom, there is nothing to explain: only how to close it.
+  const filled = window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2;
+  const [hint, setHint] = useState(filled ? "Press Esc to close this screen" : "Drag this window to the projector, then double-click or press F11");
   const [hintGone, setHintGone] = useState(false);
   const [idleMouse, setIdleMouse] = useState(false);
   const live = useRef<Live | null>(null);
@@ -25,6 +28,17 @@ export function Display() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("transparent", TRANSPARENT);
+  }, []);
+
+  // Esc closes the live screen when it covers the whole monitor and has no buttons of its own.
+  useEffect(() => {
+    if (OVERLAY) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || document.fullscreenElement) return;
+      void fetch("/api/output/close", { method: "POST" }).catch(() => {}).finally(() => window.close());
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   // While disconnected the last slide stays up: never blank a live screen.
@@ -83,11 +97,20 @@ export function Display() {
     document.body.classList.toggle("idle-mouse", idleMouse);
   }, [idleMouse]);
 
+  // A fixed shape (16:9, 4:3) is drawn as large as fits, with the screen colour around it.
+  const [shapeW, shapeH] = (settings.screen_ratio ?? "auto").split(":").map(Number);
+  const size =
+    OVERLAY || !shapeH
+      ? { width: "100%", height: "100%" }
+      : { width: `min(100vw, calc(100vh * ${shapeW} / ${shapeH}))`, height: `min(100vh, calc(100vw * ${shapeH} / ${shapeW}))` };
+
   const content = useMemo(() => (state ? liveContent(state, settings) : { settings }), [state, settings]);
 
   return (
     <>
-      <div className="fixed inset-0">
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: OVERLAY ? undefined : (settings.screen_color ?? "#000000") }}>
+        <div className="relative" style={size}>
+        {settings.screen_test && !OVERLAY && <TestPattern kind={settings.screen_test} />}
         <SlideView
           content={content}
           overlay={OVERLAY}
@@ -101,6 +124,7 @@ export function Display() {
           }}
           className="h-full w-full"
         />
+        </div>
       </div>
       {!OVERLAY && (
         <div
