@@ -30,6 +30,7 @@ from app.listening.sites import SiteFinder
 from app.assistant import Assistant
 from app.listening.fingerprint import FingerprintStore
 from app.listening.whisper import Whisper
+from app.presentation.alerts import Alerts
 from app.presentation.hub import Hub
 from app.presentation.live import LiveController
 from app.presentation.media import MediaStore
@@ -74,6 +75,7 @@ class Services:
         )
         self.messages = import_seed_files(self.songs, self.settings, seed_dir)
         self.hub = Hub()
+        self.alerts = Alerts(self.settings, self.hub)
         self.live = LiveController(
             self.db,
             self.songs,
