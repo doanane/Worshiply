@@ -57,6 +57,8 @@ export type Decor = Partial<
   };
   shapes?: Shape[];
   texts?: TextBox[];
+  /** Words with a look of their own (a colour, size or font). */
+  spans?: import("./spans").Span[];
 };
 
 export type MediaState = {
@@ -88,6 +90,8 @@ export type Settings = {
   screen_margin_x?: number;
   screen_margin_y?: number;
   startup_live?: boolean;
+  sermon_record?: boolean;
+  sermon_ai?: boolean;
   screen_ratio?: "auto" | "16:9" | "16:10" | "4:3";
   screen_color?: string;
   screen_test?: "" | "bars" | "grid" | "white";
