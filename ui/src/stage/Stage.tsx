@@ -48,7 +48,7 @@ export function Stage() {
   useKeepAwake();
 
   const connected = useLiveSocket((message) => {
-    if (message.type === "state") setState(message as Live);
+    if (message.type === "state" && ((message as { screen?: number }).screen ?? 1) === 1) setState(message as Live);
   });
 
   useEffect(() => {
