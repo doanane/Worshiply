@@ -6,6 +6,7 @@ import { useImporting } from "./importing";
 import { MessageEditor } from "./MessageEditor";
 import { ScheduleFilesProvider, useScheduleFiles } from "./ScheduleFiles";
 import { Tour } from "./Tour";
+import { ScreensDialog } from "./ScreensDialog";
 import { SettingsDialog } from "./SettingsDialog";
 import { UpdatesProvider } from "./Updates";
 import { BiblesDialog } from "./BiblesDialog";
@@ -61,7 +62,7 @@ function Screen() {
 
   return (
     <>
-      <MenuBar online={op.online} onTab={(name) => setTab(name as TabName)} onProjector={() => void projector.toggle()} onEdit={editSong} onNewSong={() => editSong(null)} />
+      <MenuBar online={op.online} onTab={(name) => setTab(name as TabName)} onProjector={() => void projector.toggle()} projectorOpen={projector.open} onEdit={editSong} onNewSong={() => editSong(null)} />
       <Toolbar projectorOpen={projector.open} onProjector={() => void projector.toggle()} onNew={() => editSong(null)} onImport={() => picker.current?.click()} />
       <input
         id="import-file"
@@ -87,6 +88,7 @@ function Screen() {
       <Resources tab={tab} onTab={setTab} onEdit={editSong} onNew={() => editSong(null)} onEditTheme={(theme, kind) => setThemeEditing({ theme, kind })} onEditMessage={editMessage} />
       <MessageEditor open={messageEditing !== null} messageId={messageEditing?.id ?? null} onClose={() => setMessageEditing(null)} />
       <SettingsDialog />
+      <ScreensDialog />
       <CountdownDialog />
       <BiblesDialog />
       <VerseDialog />

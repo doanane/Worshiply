@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
-export type DialogName = "settings" | "countdown" | "remote" | "log" | "help" | "tour" | "bibles" | "verse";
+export type DialogName = "settings" | "countdown" | "remote" | "log" | "help" | "tour" | "bibles" | "verse" | "screens";
 
 type DialogApi = {
   current: DialogName | null;
