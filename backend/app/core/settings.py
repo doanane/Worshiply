@@ -32,6 +32,7 @@ DEFAULTS: dict[str, Any] = {
     "alert_message_speed": 50,
     "alert_message_size": 5,  # percent of the screen's height
     "screen_output": "",  # the monitor the live screen opens on; "" is the first that is not the main one
+    "screen2_output": "",  # the monitor the second screen opens on; "" is another one than the main screen uses
     "screen_fullscreen": True,  # Live opens the screen full size by itself
     "screen_ratio": "auto",  # auto matches the monitor; or 16:9, 16:10, 4:3
     "screen_fit": "fill",  # pictures and videos: fill (crop the edges), fit (show it all) or stretch
