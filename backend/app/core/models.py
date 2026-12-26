@@ -237,6 +237,8 @@ class SettingsPatch(BaseModel):
     screen_margin_x: int | None = Field(default=None, ge=0, le=25)
     screen_margin_y: int | None = Field(default=None, ge=0, le=25)
     startup_live: bool | None = None
+    sermon_record: bool | None = None
+    sermon_ai: bool | None = None
 
 
 class TextBox(BaseModel):
