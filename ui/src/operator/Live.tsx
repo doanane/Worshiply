@@ -144,6 +144,10 @@ export function Live() {
     <section id="live-panel" className={`panel ${zone.className}${folded ? " folded" : ""}`} aria-label="Live" data-drop={zone["data-drop"]} onDragOver={zone.onDragOver} onDragLeave={zone.onDragLeave} onDrop={zone.onDrop}>
       <header>
         <span className="panel-name">Live</span>
+        <span className="target-switch" role="group" aria-label="Which screen the buttons control">
+          <button type="button" className={op.target === 1 ? "on" : ""} aria-pressed={op.target === 1} title="Control the main screen" onClick={() => op.setTarget(1)}>Main</button>
+          <button type="button" className={op.target === 2 ? "on" : ""} aria-pressed={op.target === 2} title="Control screen 2, which shows its own content" onClick={() => op.setTarget(2)}>Screen 2</button>
+        </span>
         <strong id="live-title">{media?.name ?? live?.title ?? ""}</strong>
         <span className="spacer" />
         <FollowControls timingOpen={timing.open} onTiming={timing.toggle} />
