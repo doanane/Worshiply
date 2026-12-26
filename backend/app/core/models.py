@@ -211,6 +211,7 @@ class SettingsPatch(BaseModel):
     alert_message_speed: int | None = Field(default=None, ge=1, le=100)
     alert_message_size: int | None = Field(default=None, ge=3, le=14)
     screen_output: str | None = Field(default=None, max_length=100)
+    screen2_output: str | None = Field(default=None, max_length=100)
     screen_fullscreen: bool | None = None
     screen_ratio: Literal["auto", "16:9", "16:10", "4:3"] | None = None
     screen_fit: Literal["fill", "fit", "stretch"] | None = None
