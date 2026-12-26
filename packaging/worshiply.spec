@@ -1,4 +1,4 @@
-# How PyInstaller packs Nnwom into one folder with Nnwom.exe in it.
+# How PyInstaller packs Worshiply into one folder with Worshiply.exe in it.
 # Run through packaging/build.py, which prepares the build folder first.
 
 import sys
@@ -28,12 +28,12 @@ for package in ("faster_whisper", "ctranslate2"):
     hidden += more_hidden
 
 analysis = Analysis(
-    [str(ROOT / "packaging" / "nnwom_app.py")],
+    [str(ROOT / "packaging" / "worshiply_app.py")],
     pathex=[str(ROOT / "backend")],
     binaries=binaries,
     datas=datas,
     hiddenimports=hidden,
-    # onnxruntime only serves Whisper's voice filter, which Nnwom turns off;
+    # onnxruntime only serves Whisper's voice filter, which Worshiply turns off;
     # hf_xet only speeds up downloads, and the model is already inside.
     excludes=["pytest", "tkinter", "ruff", "onnxruntime", "hf_xet"],
 )
@@ -44,22 +44,22 @@ program = EXE(
     analysis.scripts,
     [],
     exclude_binaries=True,
-    name="Nnwom",
+    name="Worshiply",
     console=False,  # no black window
-    icon=str(ROOT / "packaging" / ("nnwom.ico" if windows else "nnwom.icns")),
+    icon=str(ROOT / "packaging" / ("worshiply.ico" if windows else "worshiply.icns")),
     version=str(PREPARED / "version.txt") if windows else None,
     upx=False,  # packed programs are often mistaken for viruses
 )
-bundle = COLLECT(program, analysis.binaries, analysis.datas, name="Nnwom", upx=False)
+bundle = COLLECT(program, analysis.binaries, analysis.datas, name="Worshiply", upx=False)
 if mac:
     app = BUNDLE(
         bundle,
-        name="Nnwom.app",
-        icon=str(ROOT / "packaging" / "nnwom.icns"),
-        bundle_identifier="app.nnwom.desktop",
+        name="Worshiply.app",
+        icon=str(ROOT / "packaging" / "worshiply.icns"),
+        bundle_identifier="app.worshiply.desktop",
         info_plist={
-            "CFBundleName": "Nnwom",
-            "CFBundleDisplayName": "Nnwom",
+            "CFBundleName": "Worshiply",
+            "CFBundleDisplayName": "Worshiply",
             "CFBundleShortVersionString": VERSION,
             "NSHighResolutionCapable": True,
             "LSMinimumSystemVersion": "11.0",

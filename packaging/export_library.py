@@ -1,4 +1,4 @@
-"""Write the songs of a Nnwom database into data/library/songs.jsonl.gz.
+"""Write the songs of a Worshiply database into data/library/songs.jsonl.gz.
 
 That file ships with the app, and a new laptop gets those songs the first time
 it starts. Usage:  python packaging/export_library.py <path to nnwom.db>

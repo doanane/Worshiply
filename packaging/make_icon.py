@@ -1,6 +1,6 @@
 """Make the app icon from the logo picture.
 
-Writes packaging/nnwom.ico, nnwom.icns, nnwom-512.png and the small pictures the pages
+Writes packaging/worshiply.ico, worshiply.icns, worshiply-512.png and the small pictures the pages
 use. Needs Pillow (pip install pillow); the app itself does not. Run it again if the
 logo (site/public/media/app-logo.png) changes.
 
@@ -64,13 +64,13 @@ def icns(images: dict[int, bytes]) -> bytes:
 
 def main() -> None:
     images = {size: png(size) for size in SIZES}
-    (ROOT / "packaging" / "nnwom.ico").write_bytes(ico(images))
+    (ROOT / "packaging" / "worshiply.ico").write_bytes(ico(images))
     (ROOT / "frontend" / "shared" / "icon.png").write_bytes(images[128])
     (ROOT / "site" / "public" / "favicon.png").write_bytes(images[64])
     big = {size: images[size] if size in images else png(size) for size in (128, 256, 512)}
-    (ROOT / "packaging" / "nnwom.icns").write_bytes(icns(big))
-    (ROOT / "packaging" / "nnwom-512.png").write_bytes(big[512])  # for Linux
-    print("Made nnwom.ico, nnwom.icns, nnwom-512.png, frontend/shared/icon.png and favicon.png")
+    (ROOT / "packaging" / "worshiply.icns").write_bytes(icns(big))
+    (ROOT / "packaging" / "worshiply-512.png").write_bytes(big[512])  # for Linux
+    print("Made worshiply.ico, worshiply.icns, worshiply-512.png, frontend/shared/icon.png and favicon.png")
 
 
 if __name__ == "__main__":

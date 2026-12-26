@@ -19,7 +19,7 @@ set "PYTHONPATH=backend"
 "%PY%" -m app.listening.whisper download
 if errorlevel 1 goto failed
 echo.
-echo Offline listening is ready. Close Nnwom and start it again.
+echo Offline listening is ready. Close Worshiply and start it again.
 echo.
 pause
 exit /b
@@ -27,7 +27,7 @@ exit /b
 :failed
 echo.
 echo Whisper was not installed. Check the internet connection and try again.
-echo Everything else in Nnwom still works.
+echo Everything else in Worshiply still works.
 echo.
 pause
 exit /b 1

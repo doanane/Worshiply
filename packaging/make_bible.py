@@ -1,4 +1,4 @@
-"""Make data/library/bible.json.gz, the Bibles that come with Nnwom.
+"""Make data/library/bible.json.gz, the Bibles that come with Worshiply.
 
     python packaging/make_bible.py
 

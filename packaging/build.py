@@ -2,12 +2,12 @@
 
     python packaging/build.py
 
-    Windows  release/Nnwom-Setup-<version>.exe          (needs Inno Setup 6)
-    macOS    release/Nnwom-<version>-macos-<arm64|x64>.dmg
-    Linux    release/Nnwom-<version>-linux-x64.tar.gz
+    Windows  release/Worshiply-Setup-<version>.exe          (needs Inno Setup 6)
+    macOS    release/Worshiply-<version>-macos-<arm64|x64>.dmg
+    Linux    release/Worshiply-<version>-linux-x64.tar.gz
 
 Needs the packages in backend/requirements-build.txt. The speech model is NOT
-inside: Nnwom fetches it the first time it is wanted (Settings > Listening), which
+inside: Worshiply fetches it the first time it is wanted (Settings > Listening), which
 keeps the download small. For an installer with the model already inside, for
 churches with no internet, run `python packaging/build.py --with-model` (it needs
 the model: install-listening.bat, or `python -m app.listening.whisper download`
@@ -60,12 +60,12 @@ def version_resource(number: str) -> str:
     """What Windows shows in the program's properties."""
     four = tuple(int(part) for part in (number + ".0.0.0").split(".")[:4])
     details = {
-        "CompanyName": "Nnwom",
-        "FileDescription": "Nnwom",
+        "CompanyName": "Worshiply",
+        "FileDescription": "Worshiply",
         "FileVersion": number,
-        "ProductName": "Nnwom",
+        "ProductName": "Worshiply",
         "ProductVersion": number,
-        "OriginalFilename": "Nnwom.exe",
+        "OriginalFilename": "Worshiply.exe",
     }
     strings = ", ".join(f"StringStruct({k!r}, {v!r})" for k, v in details.items())
     return (
@@ -113,12 +113,12 @@ def pack() -> Path:
             "--log-level", "WARN",
             "--distpath", str(BUILD / "dist"),
             "--workpath", str(BUILD / "work"),
-            str(ROOT / "packaging" / "nnwom.spec"),
+            str(ROOT / "packaging" / "worshiply.spec"),
         ],
         check=True,
         cwd=ROOT,
     )  # fmt: skip
-    folder = BUILD / "dist" / "Nnwom"
+    folder = BUILD / "dist" / "Worshiply"
     private = [p for p in folder.rglob("*") if p.name.lower().endswith(PRIVATE)]
     if private:
         sys.exit(f"Stopped: private files would be shared: {private[:5]}")
@@ -149,17 +149,17 @@ def checksum(file: Path) -> None:
 
 def make_dmg(number: str) -> None:
     arch = "arm64" if platform.machine() == "arm64" else "x64"
-    app = BUILD / "dist" / "Nnwom.app"
+    app = BUILD / "dist" / "Worshiply.app"
     stage = BUILD / "dmg"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
-    shutil.copytree(app, stage / "Nnwom.app", symlinks=True)
+    shutil.copytree(app, stage / "Worshiply.app", symlinks=True)
     (stage / "Applications").symlink_to("/Applications")
-    out = ROOT / "release" / f"Nnwom-{number}-macos-{arch}.dmg"
+    out = ROOT / "release" / f"Worshiply-{number}-macos-{arch}.dmg"
     out.parent.mkdir(exist_ok=True)
     out.unlink(missing_ok=True)
     subprocess.run(
-        ["hdiutil", "create", "-volname", "Nnwom", "-srcfolder", str(stage),
+        ["hdiutil", "create", "-volname", "Worshiply", "-srcfolder", str(stage),
          "-ov", "-format", "UDZO", str(out)],
         check=True,
     )  # fmt: skip
@@ -168,7 +168,7 @@ def make_dmg(number: str) -> None:
 
 LAUNCHER = """[Desktop Entry]
 Type=Application
-Name=Nnwom
+Name=Worshiply
 Comment=Lyrics and media for church services
 Exec={exec}
 Icon={icon}
@@ -177,34 +177,34 @@ Categories=AudioVideo;Presentation;
 """
 
 INSTALL = """#!/bin/sh
-# Puts Nnwom in your home folder and adds it to the applications menu.
+# Puts Worshiply in your home folder and adds it to the applications menu.
 set -e
 here="$(cd "$(dirname "$0")" && pwd)"
-target="$HOME/.local/opt/Nnwom"
+target="$HOME/.local/opt/Worshiply"
 mkdir -p "$HOME/.local/opt" "$HOME/.local/share/applications" "$HOME/.local/bin"
 rm -rf "$target"
-cp -r "$here/Nnwom" "$target"
-ln -sf "$target/Nnwom" "$HOME/.local/bin/nnwom"
-cp "$here/nnwom.png" "$target/nnwom.png"
-sed "s|@HOME@|$HOME|g" "$here/nnwom.desktop" > "$HOME/.local/share/applications/nnwom.desktop"
-echo "Nnwom is installed. Find it in your applications menu, or run: nnwom"
+cp -r "$here/Worshiply" "$target"
+ln -sf "$target/Worshiply" "$HOME/.local/bin/worshiply"
+cp "$here/worshiply.png" "$target/worshiply.png"
+sed "s|@HOME@|$HOME|g" "$here/worshiply.desktop" > "$HOME/.local/share/applications/worshiply.desktop"
+echo "Worshiply is installed. Find it in your applications menu, or run: worshiply"
 """
 
 
 def make_tarball(number: str, folder: Path) -> None:
-    stage = BUILD / "linux" / f"Nnwom-{number}"
+    stage = BUILD / "linux" / f"Worshiply-{number}"
     shutil.rmtree(stage.parent, ignore_errors=True)
     stage.mkdir(parents=True)
-    shutil.copytree(folder, stage / "Nnwom", symlinks=True)
-    shutil.copy2(ROOT / "packaging" / "nnwom-512.png", stage / "nnwom.png")
-    (stage / "nnwom.desktop").write_text(
-        LAUNCHER.format(exec="@HOME@/.local/opt/Nnwom/Nnwom", icon="@HOME@/.local/opt/Nnwom/nnwom.png"),
+    shutil.copytree(folder, stage / "Worshiply", symlinks=True)
+    shutil.copy2(ROOT / "packaging" / "worshiply-512.png", stage / "worshiply.png")
+    (stage / "worshiply.desktop").write_text(
+        LAUNCHER.format(exec="@HOME@/.local/opt/Worshiply/Worshiply", icon="@HOME@/.local/opt/Worshiply/worshiply.png"),
         encoding="utf-8",
     )
     script = stage / "install.sh"
     script.write_text(INSTALL, encoding="utf-8", newline="\n")
     script.chmod(0o755)
-    out = ROOT / "release" / f"Nnwom-{number}-linux-x64.tar.gz"
+    out = ROOT / "release" / f"Worshiply-{number}-linux-x64.tar.gz"
     out.parent.mkdir(exist_ok=True)
     with tarfile.open(out, "w:gz") as archive:
         archive.add(stage, arcname=stage.name)
@@ -214,7 +214,7 @@ def make_tarball(number: str, folder: Path) -> None:
 def main() -> None:
     number = version()
     compiler = find_compiler() if sys.platform == "win32" else None
-    print(f"Building Nnwom {number} ...", flush=True)
+    print(f"Building Worshiply {number} ...", flush=True)
     prepare(number)
     folder = pack()
     size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
@@ -229,12 +229,12 @@ def main() -> None:
             str(compiler),
             "/Qp",
             f"/DVersion={number}",
-            *(["/FNnwom-Setup-" + number + "-offline"] if WITH_MODEL else []),
+            *(["/FWorshiply-Setup-" + number + "-offline"] if WITH_MODEL else []),
             str(ROOT / "packaging" / "installer.iss"),
         ],
         check=True,
     )
-    setup = ROOT / "release" / f"Nnwom-Setup-{number}{'-offline' if WITH_MODEL else ''}.exe"
+    setup = ROOT / "release" / f"Worshiply-Setup-{number}{'-offline' if WITH_MODEL else ''}.exe"
     checksum(setup)
 
 

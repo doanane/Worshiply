@@ -1,5 +1,5 @@
 @echo off
-rem Builds release\Nnwom-Setup-<version>.exe. See docs\DEVELOPERS.md.
+rem Builds release\Worshiply-Setup-<version>.exe. See docs\DEVELOPERS.md.
 setlocal
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (

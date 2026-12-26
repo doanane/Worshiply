@@ -1,4 +1,4 @@
-"""The program that Nnwom.exe starts."""
+"""The program that Worshiply.exe starts."""
 
 import sys
 
