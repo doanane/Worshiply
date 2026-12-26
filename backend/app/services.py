@@ -31,6 +31,7 @@ from app.assistant import Assistant
 from app.listening.fingerprint import FingerprintStore
 from app.listening.whisper import Whisper
 from app.presentation.alerts import Alerts
+from app.library.sermons import Sermons
 from app.presentation.hub import Hub
 from app.presentation.live import LiveController
 from app.presentation.media import MediaStore
@@ -55,6 +56,8 @@ class Services:
         self.db = Database(data_dir / "nnwom.db")
         self.settings = Settings(self.db)
         self.settings.set("screen_test", "")  # a test pattern is never left on from last time
+        self.sermons = Sermons(data_dir / "sermons")
+        self.sermon_writing: set[str] = set()  # sermons whose notes are being written now
         self.projector = Projector(paths.HOME / "projector")
         self.projector2 = Projector(paths.HOME / "projector2")  # the second screen's own window
         self.search = SearchEngine(self.db)
