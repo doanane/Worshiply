@@ -91,7 +91,7 @@
 .sv-media > video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: var(--media-fit, cover);
 }
 
 .slideview[data-screen="media"] .sv-media {

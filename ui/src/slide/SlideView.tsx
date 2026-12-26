@@ -8,6 +8,7 @@ import "./slideview.css";
 
 const JUSTIFY: Record<string, string> = { left: "flex-start", right: "flex-end" };
 const ALIGN: Record<string, string> = { top: "flex-start", bottom: "flex-end" };
+const FIT = { fill: "cover", fit: "contain", stretch: "fill" } as const; // pictures and videos on the screen
 const REFERENCE_HEIGHT = 1080; // theme sizes are pixels on a screen this high
 
 function remaining(end: string) {
@@ -157,6 +158,7 @@ export function SlideView({
       className={`slideview ${overlay ? "overlay" : ""} ${className}`}
       style={{
         ["--unit" as string]: `${unit}px`,
+        ["--media-fit" as string]: FIT[settings.screen_fit ?? "fill"],
         fontFamily: `"${theme.font ?? "Noto Sans"}", "Noto Sans", sans-serif`,
         color: theme.text_color ?? "#fff",
       }}

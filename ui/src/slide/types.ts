@@ -84,6 +84,10 @@ export type Settings = {
   font_min?: number;
   same_size?: boolean;
   lines_per_slide?: number;
+  screen_fit?: "fill" | "fit" | "stretch";
+  screen_ratio?: "auto" | "16:9" | "16:10" | "4:3";
+  screen_color?: string;
+  screen_test?: "" | "bars" | "grid" | "white";
 };
 
 export type SlideInfo = {
