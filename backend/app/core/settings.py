@@ -37,6 +37,12 @@ DEFAULTS: dict[str, Any] = {
     "screen_fit": "fill",  # pictures and videos: fill (crop the edges), fit (show it all) or stretch
     "screen_color": "#000000",  # what shows where the picture does not reach
     "screen_test": "",  # a test pattern on the live screen: bars, grid or white (never kept)
+    "screen_margin_x": 5,  # percent of the width kept clear at each side, for projectors that cut the edges
+    "screen_margin_y": 6,  # percent of the height kept clear at the top and bottom
+    "startup_live": False,  # the live screen opens by itself when Nnwom starts
+    "scripture_verse_numbers": True,  # each verse is led by its raised number
+    "scripture_reference": "bottom",  # where the reference is written: bottom, top or none
+    "scripture_per_verse": False,  # every verse gets its own slide
     "church_name": "",
     "remote_pin": "",
     "ai_provider": "gemini",  # which AI service the assistant tab uses
@@ -83,6 +89,8 @@ DISPLAY_KEYS = (
     "screen_ratio",
     "screen_color",
     "screen_test",
+    "screen_margin_x",
+    "screen_margin_y",
     "scripture_listen",
     "scripture_confirm",
 )
