@@ -76,7 +76,7 @@ export function Live() {
   });
   const timing = useTimingPop();
   const op = useOp();
-  const { live, settings } = op;
+  const { live, settings, alerts } = op;
   const size = useViewSize("live");
   const folded = useLayout().isFolded("live");
   const [song, setSong] = useState<Song | null>(null);
@@ -105,7 +105,7 @@ export function Live() {
     };
   }, [key, media, live]);
 
-  const content = useMemo(() => (live ? liveContent(live, settings ?? {}) : { settings: settings ?? {} }), [live, settings]);
+  const content = useMemo(() => (live ? { ...liveContent(live, settings ?? {}), alerts } : { settings: settings ?? {}, alerts }), [live, settings, alerts]);
   const flag = !live
     ? ""
     : live.black

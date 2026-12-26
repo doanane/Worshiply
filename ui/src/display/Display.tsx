@@ -4,6 +4,7 @@ import { useFullscreenToggle } from "../lib/useFullscreenToggle";
 import { useKeepAwake } from "../lib/useKeepAwake";
 import { liveContent } from "../slide/content";
 import { SlideView } from "../slide/SlideView";
+import type { AlertsState } from "../slide/AlertLayer";
 import { TestPattern } from "./TestPattern";
 import type { Live, Settings } from "../slide/types";
 
@@ -16,6 +17,7 @@ const CLOSE_AFTER = 12000;
 export function Display() {
   const [state, setState] = useState<Live | null>(null);
   const [settings, setSettings] = useState<Settings>({});
+  const [alerts, setAlerts] = useState<AlertsState | null>(null);
   const [highlight, setHighlight] = useState<{ line: number; word: number } | null>(null);
   // Opened full screen by Nnwom, there is nothing to explain: only how to close it.
   const filled = window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2;
@@ -49,7 +51,8 @@ export function Display() {
       if (live.current?.song_id === spoken.song_id && live.current.slide_index === spoken.slide_index) {
         setHighlight(spoken.word < 0 ? null : { line: spoken.line, word: spoken.word });
       }
-    } else if (message.type === "settings") setSettings(message as Settings);
+    } else if (message.type === "alerts") setAlerts(message as unknown as AlertsState);
+    else if (message.type === "settings") setSettings(message as Settings);
     else if (message.type === "state") {
       live.current = message as Live;
       setHighlight(null);
@@ -105,6 +108,8 @@ export function Display() {
       : { width: `min(100vw, calc(100vh * ${shapeW} / ${shapeH}))`, height: `min(100vh, calc(100vw * ${shapeH} / ${shapeW}))` };
 
   const content = useMemo(() => (state ? liveContent(state, settings) : { settings }), [state, settings]);
+  const withAlerts = useMemo(() => ({ ...content, alerts: OVERLAY ? null : alerts }), [content, alerts]);
+  const alertDone = (id: string) => void fetch(`/api/alerts/message?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => {});
 
   return (
     <>
@@ -112,7 +117,8 @@ export function Display() {
         <div className="relative" style={size}>
         {settings.screen_test && !OVERLAY && <TestPattern kind={settings.screen_test} />}
         <SlideView
-          content={content}
+          content={withAlerts}
+          onAlertDone={alertDone}
           overlay={OVERLAY}
           sound={!OVERLAY}
           highlight={highlight}

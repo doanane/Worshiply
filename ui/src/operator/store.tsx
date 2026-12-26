@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLiveSocket } from "../lib/socket";
 import type { ServerMessage } from "../lib/types";
+import type { AlertsState } from "../slide/AlertLayer";
 import { api } from "./api";
 import { useToast } from "./Toast";
 import type { LiveState, MediaItem, Setlist, SetlistSummary, Settings, Song, ThemeRow } from "./types";
@@ -238,6 +239,7 @@ function useOperatorState() {
   const [libraryVersion, setLibraryVersion] = useState(0);
   const [biblesVersion, setBiblesVersion] = useState(0);
   const biblesTimer = useRef(0);
+  const [alerts, setAlerts] = useState<AlertsState | null>(null);
   const [autoRemote, setAutoRemote] = useState<{ action: string; n: number } | null>(null);
 
   const online = useLiveSocket((message: ServerMessage) => {
@@ -275,6 +277,8 @@ function useOperatorState() {
       // Bibles are added one after another when they are found on this computer.
       window.clearTimeout(biblesTimer.current);
       biblesTimer.current = window.setTimeout(() => setBiblesVersion((n) => n + 1), 600);
+    } else if (m.type === "alerts") {
+      setAlerts(m as unknown as AlertsState);
     } else if (m.type === "remote_auto") {
       setAutoRemote({ action: m.action as string, n: Date.now() });
     }
@@ -321,7 +325,7 @@ function useOperatorState() {
   }, [mediaVersion, loadMedia]);
 
   return {
-    online, live, settings, themes, highlight, restartNeeded,
+    online, live, alerts, settings, themes, highlight, restartNeeded,
     song, media, selected, setSelected,
     liveCommand, previewSong, previewMedia, showSong, reloadPreview, goLive, saveSong, styleSong,
     setlist, setlists, loadSetlists, createSetlist, schedule, changeSetlist, clearSetlist, dirty,
