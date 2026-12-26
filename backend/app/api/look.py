@@ -19,7 +19,7 @@ public = APIRouter()  # screens on any device need the backgrounds
 
 
 def _themes_changed(s) -> None:
-    s.live.refresh()  # screens redraw with the new look
+    s.refresh_screens()  # screens redraw with the new look
     s.hub.publish({"type": "themes"})
 
 
