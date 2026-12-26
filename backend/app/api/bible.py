@@ -55,7 +55,13 @@ def present_passage(s: Services, q: str, version: str, first: int | None = None,
             raise HTTPException(422, "Those verses are not in this passage.")
         found["reference"] = label(found["book"], found["chapter"], found["verses"][0]["n"], found["verses"][-1]["n"])
     title = f"{found['reference']} ({found['short']})"
-    slides = [{"label": x["label"], "lines": x["lines"], "design": {}} for x in slides_for(found)]
+    cut = slides_for(
+        found,
+        numbers=s.settings.get("scripture_verse_numbers"),
+        reference=s.settings.get("scripture_reference"),
+        per_verse=s.settings.get("scripture_per_verse"),
+    )
+    slides = [{"label": x["label"], "lines": x["lines"], "design": {}} for x in cut]
     song, design = build_message(title, slides)
     same = next((m for m in s.songs.messages() if m["title"] == title), None)
     if same:

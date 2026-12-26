@@ -452,7 +452,7 @@ def raised(number: int) -> str:
     return str(number).translate(_RAISED)
 
 
-def slides_for(passage: dict, most: int = 260) -> list[dict]:
+def slides_for(passage: dict, most: int = 260, numbers: bool = True, reference: str = "bottom", per_verse: bool = False) -> list[dict]:
     """A passage cut into slides that read well on a screen: whole verses, a few to a slide.
 
     Each slide is {"label", "lines"}: the verse words, each led by its raised number, then the reference."""
@@ -460,7 +460,7 @@ def slides_for(passage: dict, most: int = 260) -> list[dict]:
     size = 0
     for verse in passage["verses"]:
         length = len(verse["text"])
-        if groups and size + length > most:
+        if groups and (per_verse or size + length > most):
             groups.append([])
             size = 0
         if not groups:
@@ -471,6 +471,8 @@ def slides_for(passage: dict, most: int = 260) -> list[dict]:
     for group in groups:
         first, last = group[0]["n"], group[-1]["n"]
         name = label(passage["book"], passage["chapter"], first, last)
-        words = [f"{raised(v['n'])} {v['text']}" for v in group]
-        slides.append({"label": name, "lines": [*words, f"{name} ({passage['short']})"]})
+        words = [f"{raised(v['n'])} {v['text']}" if numbers else v["text"] for v in group]
+        cite = [f"{name} ({passage['short']})"]
+        lines = {"top": [*cite, *words], "none": words}.get(reference, [*words, *cite])
+        slides.append({"label": name, "lines": lines})
     return slides
