@@ -12,6 +12,7 @@ import { UpdatesProvider } from "./Updates";
 import { BiblesDialog } from "./BiblesDialog";
 import { ScriptureListener } from "./ScriptureListener";
 import { VerseDialog } from "./VerseDialog";
+import { OptionsDialog } from "./OptionsDialog";
 import { AlertsDialog, SimpleAlertDialog } from "./AlertsDialog";
 import { CountdownDialog, HelpDialog, LogDialog, RemoteDialog } from "./SmallDialogs";
 import { SongEditor } from "./SongEditor";
@@ -38,6 +39,19 @@ function Screen() {
   const audio = useAudio();
   const dialogs = useDialogs();
   const projector = useProjector();
+  // Opened by itself once, when Nnwom starts and the church asked for it.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !op.settings) return;
+    started.current = true;
+    // Only when no screen is open yet: reloading this page must not close one.
+    if (op.settings.startup_live) {
+      void fetch("/api/output/status")
+        .then((r) => r.json() as Promise<{ open: boolean }>)
+        .then((status) => (status.open ? undefined : projector.toggle()))
+        .catch(() => {});
+    }
+  }, [op.settings, projector]);
   useLetterKeys();
   useShortcuts(op, {
     search: () => {
@@ -91,6 +105,7 @@ function Screen() {
       <SettingsDialog />
       <ScreensDialog />
       <CountdownDialog />
+      <OptionsDialog />
       <AlertsDialog />
       <SimpleAlertDialog />
       <BiblesDialog />
