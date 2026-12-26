@@ -24,8 +24,8 @@ def test_a_word_sung_reaches_every_screen(client):
     song = add_song(client)
     with client.websocket_connect("/ws") as screen:
         screen.send_json({"type": "get_state"})
-        screen.receive_json()
-        screen.receive_json()
+        for _ in range(4):  # settings, both screens, the alerts
+            screen.receive_json()
         sent = {"song_id": song["id"], "slide_index": 0, "line": 1, "word": 3}
         assert client.post("/api/live/highlight", json=sent).status_code == 204
         assert screen.receive_json() == {"type": "highlight", **sent}
