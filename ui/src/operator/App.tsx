@@ -12,6 +12,7 @@ import { UpdatesProvider } from "./Updates";
 import { BiblesDialog } from "./BiblesDialog";
 import { ScriptureListener } from "./ScriptureListener";
 import { VerseDialog } from "./VerseDialog";
+import { AlertsDialog, SimpleAlertDialog } from "./AlertsDialog";
 import { CountdownDialog, HelpDialog, LogDialog, RemoteDialog } from "./SmallDialogs";
 import { SongEditor } from "./SongEditor";
 import { ThemeEditor } from "./ThemeEditor";
@@ -90,6 +91,8 @@ function Screen() {
       <SettingsDialog />
       <ScreensDialog />
       <CountdownDialog />
+      <AlertsDialog />
+      <SimpleAlertDialog />
       <BiblesDialog />
       <VerseDialog />
       <ScriptureListener />
