@@ -26,7 +26,7 @@
 /* The safe area: projectors often cut off the edges. */
 .sv-area {
   position: absolute;
-  inset: 6% 5%;
+  inset: var(--margin-y, 6%) var(--margin-x, 5%);
   display: flex;
 }
 

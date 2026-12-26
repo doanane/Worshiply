@@ -163,6 +163,8 @@ export function SlideView({
       style={{
         ["--unit" as string]: `${unit}px`,
         ["--media-fit" as string]: FIT[settings.screen_fit ?? "fill"],
+        ["--margin-x" as string]: `${settings.screen_margin_x ?? 5}%`,
+        ["--margin-y" as string]: `${settings.screen_margin_y ?? 6}%`,
         fontFamily: `"${theme.font ?? "Noto Sans"}", "Noto Sans", sans-serif`,
         color: theme.text_color ?? "#fff",
       }}
