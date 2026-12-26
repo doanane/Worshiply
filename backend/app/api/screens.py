@@ -75,7 +75,8 @@ async def live_updates(socket: WebSocket):
                 continue
             if kind == "get_state":
                 s.hub.send(queue, s.screen_settings())
-                s.hub.send(queue, s.live.snapshot())
+                for live in s.screens:
+                    s.hub.send(queue, live.snapshot())
                 s.hub.send(queue, s.alerts.state())
             elif kind == "ping":
                 s.hub.send(queue, {"type": "pong"})
