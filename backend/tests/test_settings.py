@@ -60,3 +60,12 @@ def test_automatic_slide_settings(client):
 
 def test_five_lines_to_a_slide(client):
     assert client.patch("/api/settings", json={"lines_per_slide": 5}).status_code == 200
+
+
+def test_screen_margins_and_scripture_options_are_kept_and_checked(client):
+    change = {"screen_margin_x": 8, "screen_margin_y": 10, "scripture_reference": "top", "scripture_per_verse": True, "scripture_verse_numbers": False, "startup_live": True}
+    assert client.patch("/api/settings", json=change).status_code == 200
+    got = client.get("/api/settings").json()
+    assert got["screen_margin_x"] == 8 and got["scripture_reference"] == "top" and got["startup_live"] is True
+    assert client.patch("/api/settings", json={"screen_margin_x": 60}).status_code == 422
+    assert client.patch("/api/settings", json={"scripture_reference": "side"}).status_code == 422

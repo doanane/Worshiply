@@ -119,3 +119,14 @@ def test_the_whole_text_and_more_matches_are_served(with_bible):
 def test_a_space_before_a_comma_is_taken_out(bible):
     text = bible.lookup("1 samuel 1:12")["verses"][0]["text"]
     assert "LORD," in text and " ," not in text
+
+
+def test_scripture_options_change_how_a_passage_is_cut(bible):
+    passage = bible.lookup("john 3:16-17")
+    plain = slides_for(passage, numbers=False, reference="none")
+    assert all(line[0] not in "¹²³⁴⁵⁶⁷⁸⁹⁰" for slide in plain for line in slide["lines"])
+    assert len(plain[0]["lines"]) == 2  # two verses, no reference
+    top = slides_for(passage, reference="top")
+    assert top[0]["lines"][0].startswith("John 3:16-17")
+    separate = slides_for(passage, per_verse=True)
+    assert len(separate) == 2
