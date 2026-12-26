@@ -77,7 +77,7 @@ function Screen() {
 
   return (
     <>
-      <MenuBar online={op.online} onTab={(name) => setTab(name as TabName)} onProjector={() => void projector.toggle()} projectorOpen={projector.open} onEdit={editSong} onNewSong={() => editSong(null)} />
+      <MenuBar online={op.online} onTab={(name) => setTab(name as TabName)} onProjector={() => void projector.toggle()} projectorOpen={projector.open} onScreen2={() => void projector.toggle2()} screen2Open={projector.open2} onEdit={editSong} onNewSong={() => editSong(null)} />
       <Toolbar projectorOpen={projector.open} onProjector={() => void projector.toggle()} onNew={() => editSong(null)} onImport={() => picker.current?.click()} />
       <input
         id="import-file"
