@@ -118,3 +118,10 @@ def test_query_no_match():
     assert not query_matches("amazing", "Yɛda wo ase")
     assert not query_matches("", "Yɛda wo ase")
     assert not query_matches("!!", "Yɛda wo ase")
+
+
+def test_online_search_ignores_punctuation():
+    from app.listening.online import plain
+
+    assert plain("Hello, world!") == "Hello world"
+    assert plain("Don\u2019t stop \u2014 y\u025bda") == "Dont stop y\u025bda"
