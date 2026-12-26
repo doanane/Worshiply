@@ -17,7 +17,12 @@ type SetlistItemInput = { song_id?: string; media_id?: string };
 
 function useOperatorState() {
   const { toast, attempt } = useToast();
-  const [live, setLive] = useState<LiveState | null>(null);
+  // Two sanctuary screens, each with its own content. `target` is the one the buttons act on.
+  const [lives, setLives] = useState<{ 1: LiveState | null; 2: LiveState | null }>({ 1: null, 2: null });
+  const [target, setTarget] = useState<1 | 2>(1);
+  const targetRef = useRef<1 | 2>(1);
+  targetRef.current = target;
+  const live = lives[target];
   const [settings, setSettings] = useState<Settings | null>(null);
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [highlight, setHighlight] = useState<{ song_id: string; slide_index: number; line: number; word: number } | null>(null);
@@ -36,6 +41,8 @@ function useOperatorState() {
   selectedRef.current = selected;
   const liveRef = useRef<LiveState | null>(null);
   liveRef.current = live;
+  const lives1Ref = useRef<LiveState | null>(null);
+  lives1Ref.current = lives[1];
 
   // Songs shown in the schedule come from this cache; bumping the counter redraws them.
   const [songsVersion, setSongsVersion] = useState(0);
@@ -49,7 +56,7 @@ function useOperatorState() {
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const liveCommand = useCallback(
     (action: string, extra: object = {}) => {
-      queue.current = queue.current.then(() => attempt(() => api("POST", "/live", { action, ...extra })));
+      queue.current = queue.current.then(() => attempt(() => api("POST", `/live?screen=${targetRef.current}`, { action, ...extra })));
       return queue.current;
     },
     [attempt],
@@ -246,8 +253,10 @@ function useOperatorState() {
     const m = message as ServerMessage & Record<string, unknown>;
     if (m.type === "state") {
       const state = m as unknown as LiveState;
-      const first = liveRef.current === null;
-      setLive(state);
+      const screen = (m.screen as number) === 2 ? 2 : 1;
+      setLives((was) => ({ ...was, [screen]: state }));
+      if (screen === 2) return;
+      const first = lives1Ref.current === null;
       // After a restart, show in Preview what was on screen.
       if (first && state.media) previewMedia(state.media as unknown as MediaItem);
       else if (first && state.song_id && !songRef.current) void previewSong(state.song_id, state.slide_index);
@@ -325,7 +334,7 @@ function useOperatorState() {
   }, [mediaVersion, loadMedia]);
 
   return {
-    online, live, alerts, settings, themes, highlight, restartNeeded,
+    online, live, live2: lives[2], target, setTarget, alerts, settings, themes, highlight, restartNeeded,
     song, media, selected, setSelected,
     liveCommand, previewSong, previewMedia, showSong, reloadPreview, goLive, saveSong, styleSong,
     setlist, setlists, loadSetlists, createSetlist, schedule, changeSetlist, clearSetlist, dirty,
