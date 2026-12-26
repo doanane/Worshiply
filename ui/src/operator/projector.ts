@@ -31,10 +31,14 @@ async function anyScreenOpen(): Promise<boolean> {
 export function useProjector() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
+  const [open2, setOpen2] = useState(false);
 
   // The Live button stays pressed while the projector window is open.
   useEffect(() => {
-    const check = () => void anyScreenOpen().then(setOpen);
+    const check = () => {
+      void anyScreenOpen().then(setOpen);
+      void api<{ open2: boolean }>("GET", "/output/status").then((s) => setOpen2(s.open2), () => {});
+    };
     check();
     const timer = window.setInterval(check, 2000);
     return () => window.clearInterval(timer);
@@ -86,5 +90,26 @@ export function useProjector() {
     toast("Move the window to the projector, then double-click it. Press Live again to close it.");
   }, [toast]);
 
-  return { open, toggle };
+  /** The second screen, which shows its own content: opened and closed like the first. */
+  const toggle2 = useCallback(async () => {
+    if (open2) {
+      await api("POST", "/output/close?screen=2").catch(() => {});
+      setOpen2(false);
+      toast("Screen 2 is closed.");
+      return;
+    }
+    try {
+      await api("POST", "/output/open?screen=2", {});
+      setOpen2(true);
+      toast("Screen 2 is open. Send it content with the Screen 2 switch above the Live panel.");
+    } catch (failure) {
+      if (failure instanceof ApiError && failure.status === 501) {
+        // No browser to draw it: a window of this browser, to be dragged to the other screen.
+        if (window.open("/display?screen=2", "nnwom-display-2", "popup,width=960,height=540")) setOpen2(true);
+        else toast("The browser blocked the window. Allow pop-ups, then try again.", true);
+      } else toast("Could not open Screen 2.", true);
+    }
+  }, [open2, toast]);
+
+  return { open, toggle, open2, toggle2 };
 }
