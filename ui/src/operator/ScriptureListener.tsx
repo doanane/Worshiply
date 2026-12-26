@@ -7,6 +7,7 @@ import { useToast } from "./Toast";
 import { BOOK_NAMES } from "./bibleBooks";
 import { goToBible } from "./bibleGo";
 import { useVerses } from "./verse";
+import { sermonFeed } from "./sermonFeed";
 
 type Engines = { browser_ok: boolean; whisper_installed: boolean; mic: string };
 type Match = { q: string; reference: string; text: string; first: number; last: number; version: string };
@@ -68,6 +69,7 @@ export function ScriptureListener() {
     let timer: number | undefined;
     let consumed = 0; // words already dealt with
     let blocked = false;
+    const notes = sermonFeed();
 
     const look = async (all: string[]) => {
       const tail = all.slice(consumed).slice(-KEEP).join(" ");
@@ -106,6 +108,7 @@ export function ScriptureListener() {
     };
 
     const onWords = (text: string) => {
+      notes.push(text);
       const all = text.trim().split(/\s+/).filter(Boolean);
       if (all.length < consumed) consumed = all.length; // the engine reworded what it had heard
       update({ words: all.slice(consumed).slice(-10).join(" ") });
@@ -157,6 +160,7 @@ export function ScriptureListener() {
     return () => {
       alive = false;
       window.clearTimeout(timer);
+      notes.flush();
       stop?.();
       update({ listening: false, words: "" });
     };
