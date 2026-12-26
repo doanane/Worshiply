@@ -34,6 +34,7 @@
 }
 
 .panel > header strong {
+  min-width: 0;
   overflow: hidden;
   font-weight: 400;
   text-overflow: ellipsis;
@@ -444,6 +445,7 @@ button.slide-row.live .number .icon {
 .output {
   display: flex;
   flex: none;
+  overflow: hidden auto;
   flex-direction: column;
   min-height: 0;
   border-top: 3px solid var(--seam);
@@ -952,6 +954,9 @@ dialog.ask p {
 }
 
 /* Which screen the Live buttons control */
-.target-switch { display: inline-flex; margin: 0 8px; border: 1px solid var(--seam); border-radius: 3px; overflow: hidden; }
-.target-switch button { padding: 1px 9px; border: 0; border-radius: 0; background: transparent; font-size: 12px; }
+.target-switch { display: inline-flex; flex: none; margin: 0 4px; border: 1px solid var(--seam); border-radius: 3px; overflow: hidden; }
+.target-switch button { flex: none; white-space: nowrap; padding: 1px 9px; border: 0; border-radius: 0; background: transparent; font-size: 12px; }
 .target-switch button.on { background: #31456b; color: #fff; }
+
+/* In a narrow panel only the song title gives way; every button stays whole. */
+.panel > header > :not(strong):not(.spacer) { flex: none; }
