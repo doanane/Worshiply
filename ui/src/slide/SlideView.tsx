@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { fitText } from "../lib/fit";
 import { AlertLayer } from "./AlertLayer";
+import { marksFor, type Span } from "./spans";
 import { withDecor } from "./content";
 import { MediaLayer } from "./MediaLayer";
 import { ShapeNode } from "./shapes";
@@ -11,6 +12,34 @@ const JUSTIFY: Record<string, string> = { left: "flex-start", right: "flex-end" 
 const ALIGN: Record<string, string> = { top: "flex-start", bottom: "flex-end" };
 const FIT = { fill: "cover", fit: "contain", stretch: "fill" } as const; // pictures and videos on the screen
 const REFERENCE_HEIGHT = 1080; // theme sizes are pixels on a screen this high
+
+/** A line of words, with the words that have a look of their own drawn in it. */
+function looked(line: string, marks: { start: number; end: number; span: Span }[] | undefined) {
+  if (!marks?.length) return line;
+  const parts: ReactNode[] = [];
+  let at = 0;
+  marks.forEach(({ start, end, span }, n) => {
+    if (start > at) parts.push(line.slice(at, start));
+    parts.push(
+      <span
+        key={n}
+        style={{
+          color: span.color,
+          fontSize: span.size ? `${span.size}%` : undefined,
+          fontFamily: span.font ? `'${span.font}', sans-serif` : undefined,
+          fontWeight: span.bold === undefined ? undefined : span.bold ? 700 : 400,
+          fontStyle: span.italic === undefined ? undefined : span.italic ? "italic" : "normal",
+          textDecoration: span.underline ? "underline" : undefined,
+        }}
+      >
+        {line.slice(start, end)}
+      </span>,
+    );
+    at = end;
+  });
+  if (at < line.length) parts.push(line.slice(at));
+  return parts;
+}
 
 function remaining(end: string) {
   const seconds = Math.max(0, Math.ceil((Date.parse(end) - Date.now()) / 1000));
@@ -94,6 +123,7 @@ export function SlideView({
   const words = screen === "words" && !clear ? (content.lines ?? []) : [];
   const marking = Boolean(settings.highlight_words);
   const decorated = screen === "words" && !clear;
+  const marks = useMemo(() => marksFor(words, decorated ? content.decor?.spans : undefined), [words, decorated, content.decor?.spans]);
 
   // The size of this view decides the size of everything in it.
   useLayoutEffect(() => {
@@ -239,7 +269,7 @@ export function SlideView({
                 ? line.split(/(\s+)/).map((part, j) =>
                     part.trim() ? <span key={j} className="w">{part}</span> : part,
                   )
-                : line}
+                : looked(line, marks[i])}
             </div>
           ))}
         </div>
