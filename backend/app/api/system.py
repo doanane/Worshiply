@@ -31,7 +31,7 @@ def patch_settings(body: SettingsPatch, s: ServicesDep):
         for key, value in changes.items():
             s.settings.set(key, value)
     s.hub.publish(s.screen_settings())
-    s.live.refresh()  # lines per slide or the logo may have changed
+    s.refresh_screens()  # lines per slide or the logo may have changed
     return get_settings(s)
 
 
