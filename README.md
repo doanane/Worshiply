@@ -20,7 +20,7 @@ slides and announcements, all from one central place, and most of it **without i
 - **Built for worship.** Designed around the natural flow of a church service: a schedule for the day, songs, Scripture, media and announcements in order.
 - **Instant Scripture lookup.** Type "John 3:16", or let Nnwom hear the pastor say it, and the passage is ready to show.
 - **Integrated songbook.** Hundreds of songs come with it. Show a planned song, or find one on the spot from a line you remember.
-- **Separate screens.** The congregation sees the slide, singers get their own stage screen, and the operator keeps a preview of what comes next.
+- **Independent screen control.** Show different content on two sanctuary screens at the same time, with a switch to choose which one you are controlling. Singers also get their own stage screen.
 - **Mobile control.** Run the slides from a phone, like a PowerPoint clicker, and jump to any slide.
 - **Offline.** Everything saved works without internet, and it comes back after a power cut on the very same slide.
 - **Volunteer-friendly.** Made so someone with little technical experience can run it, with alerts such as "silence phones" and "nursery call" ready to use.
