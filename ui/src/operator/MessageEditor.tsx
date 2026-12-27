@@ -8,7 +8,7 @@ import { Thumb } from "./Thumb";
 import { useToast } from "./Toast";
 import { ShapeNode } from "../slide/shapes";
 import { SlideView } from "../slide/SlideView";
-import type { Decor, Shape, ShapeKind, TextBox, Theme } from "../slide/types";
+import type { Decor, PictureBox, Shape, ShapeKind, TextBox, Theme } from "../slide/types";
 import { clearLooks, lookOf, piecesOf, restyle, type Span } from "../slide/spans";
 import type { MediaItem } from "./types";
 
@@ -38,6 +38,7 @@ type Design = {
   text_box?: { x: number; y: number; w: number; h: number };
   shapes: (Shape & { id: string })[];
   texts: (TextBox & { id: string })[];
+  pictures?: (PictureBox & { id: string; media_id: string })[];
   spans?: Span[];
 };
 type MSlide = { label: string; lines: string[]; design: Design };
@@ -50,6 +51,8 @@ function prepare(data: Message): Message {
     item.design.shapes.forEach((shape, n) => (shape.id ??= `s${n}`));
     item.design.texts ??= [];
     item.design.texts.forEach((text, n) => (text.id ??= `t${n}`));
+    item.design.pictures ??= [];
+    item.design.pictures.forEach((picture, n) => (picture.id ??= `p${n}`));
     item.design.text_color ??= "#ffffff";
   }
   return data;
@@ -63,7 +66,11 @@ function decorOf(look: Design, media: MediaItem[]): Decor {
     back.url = item && item.kind === back.type ? item.url : null;
     if (back.type !== "color" && !back.url) back.type = "color";
   }
-  return { ...look, ...(back ? { background: back } : {}) } as unknown as Decor;
+  const pictures = (look.pictures ?? []).map((p) => {
+    const file = media.find((m) => m.id === p.media_id);
+    return { ...p, url: file?.url, kind: file?.kind };
+  });
+  return { ...look, pictures, ...(back ? { background: back } : {}) } as unknown as Decor;
 }
 
 type Typing = { id: string; left: number; top: number; width: number; height: number; value: string };
@@ -124,6 +131,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
 
   const shape = design?.shapes.find((s) => s.id === chosen);
   const text = design?.texts.find((t) => t.id === chosen);
+  const picture = design?.pictures?.find((p) => p.id === chosen);
   const mainBox = design?.text_box ?? USUAL_BOX;
 
   const go = (n: number) => {
@@ -183,7 +191,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
     setChosen(id);
     if (!design) return;
     const area = canvas.current!.getBoundingClientRect();
-    const item = id === MAIN ? mainBox : (design.shapes.find((s) => s.id === id) ?? design.texts.find((t) => t.id === id));
+    const item = id === MAIN ? mainBox : (design.shapes.find((s) => s.id === id) ?? design.texts.find((t) => t.id === id) ?? design.pictures?.find((p) => p.id === id));
     if (!item) return;
     const from = { x: item.x, y: item.y, w: item.w, h: item.h };
     const [startX, startY] = [event.clientX, event.clientY];
@@ -194,7 +202,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
       const dx = ((at.clientX - startX) / area.width) * 100;
       const dy = ((at.clientY - startY) / area.height) * 100;
       here((d) => {
-        const target = id === MAIN ? (d.text_box ??= { ...USUAL_BOX }) : (d.shapes.find((s) => s.id === id) ?? d.texts.find((t) => t.id === id)!);
+        const target = id === MAIN ? (d.text_box ??= { ...USUAL_BOX }) : (d.shapes.find((s) => s.id === id) ?? d.texts.find((t) => t.id === id) ?? d.pictures!.find((p) => p.id === id)!);
         const { box, guides: lines } = dragBox(from, how, dx, dy, { w: 3, h: isText ? 3 : 0.5 }, !at.altKey);
         Object.assign(target, box);
         setGuides(lines);
@@ -252,11 +260,30 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
     setTimeout(() => typeIn(id), 50);
   };
 
+  /** Put a picture or video from the library on the slide, in the middle, keeping its shape. */
+  const addPicture = (file: MediaItem) => {
+    const id = `p${Date.now().toString(36)}`;
+    here((d) => {
+      (d.pictures ??= []).push({ id, media_id: file.id, x: 25, y: 20, w: 50, h: 60, fit: "contain", opacity: 1 });
+    });
+    setChosen(id);
+  };
+
+  /** Pick a picture or video from this computer: it joins the Media library, then goes on the slide. */
+  const upload = async (file: File) => {
+    const added = await attempt(() => api<MediaItem>("PUT", `/media?name=${encodeURIComponent(file.name)}`, file));
+    if (!added) return;
+    setMedia((now) => [...now.filter((m) => m.id !== added.id), added]);
+    void op.loadMedia();
+    return added;
+  };
+
   const deleteChosen = () => {
     if (chosen === MAIN || !chosen) return; // the slide's own words stay; "Put back" resets them
     here((d) => {
       d.shapes = d.shapes.filter((s) => s.id !== chosen);
       d.texts = d.texts.filter((t) => t.id !== chosen);
+      d.pictures = (d.pictures ?? []).filter((p) => p.id !== chosen);
     });
     setChosen(null);
   };
@@ -396,6 +423,7 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
               {handle(MAIN, mainBox, " main")}
               {design.shapes.map((s) => handle(s.id, s, " shape"))}
               {design.texts.map((t) => handle(t.id, t, " text"))}
+              {(design.pictures ?? []).map((p) => handle(p.id, p, " shape"))}
             </div>
             {guides?.v.map((at) => <i key={`v${at}`} className="ed-guide v" style={{ left: `${at}%` }} />)}
             {guides?.h.map((at) => <i key={`h${at}`} className="ed-guide h" style={{ top: `${at}%` }} />)}
@@ -506,6 +534,37 @@ export function MessageEditor({ open, messageId, onClose }: { open: boolean; mes
             >
               Use this background on every slide
             </button>
+          </section>
+          <section>
+            <h3>Pictures and videos</h3>
+            <div className="me-row">
+              <button id="me-add-picture" type="button" className="compact" title="Choose a picture or a video from this computer" onClick={() => document.getElementById("me-picture-file")?.click()}>Add from this computer</button>
+              <input
+                id="me-picture-file"
+                type="file"
+                accept="image/*,video/*"
+                hidden
+                onChange={(event) => {
+                  const [file] = event.target.files ?? [];
+                  event.target.value = "";
+                  if (file) void upload(file).then((added) => added && addPicture(added));
+                }}
+              />
+            </div>
+            {media.length > 0 && (
+              <div className="me-media">
+                {media.map((item) => (
+                  <button key={item.id} type="button" className="pick" title={`Put ${item.name} on the slide`} onClick={() => addPicture(item)}>
+                    {item.kind === "image" ? <img src={item.url} alt={item.name} draggable={false} /> : <video src={`${item.url}#t=0.5`} muted preload="metadata" />}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div id="me-picture-tools" className="me-row" hidden={!picture}>
+              <label>See-through <input type="range" min={10} max={100} step={5} value={Math.round((picture?.opacity ?? 1) * 100)} onChange={(e) => here((d) => void (d.pictures!.find((p) => p.id === chosen)!.opacity = Number(e.target.value) / 100))} /></label>
+              <button type="button" className={`compact ${on(picture?.fit === "cover")}`} title="Fill the box, trimming the edges" onClick={() => here((d) => { const p = d.pictures!.find((x) => x.id === chosen)!; p.fit = p.fit === "cover" ? "contain" : "cover"; })}>Fill the box</button>
+              <button type="button" className="compact" onClick={deleteChosen}>Remove picture</button>
+            </div>
           </section>
           <section>
             <h3>Text and shapes</h3>
