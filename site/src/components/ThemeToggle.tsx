@@ -9,7 +9,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to the light look" : "Switch to the dark look"}
-      className="grid size-10 cursor-pointer place-items-center rounded-full text-ink-2 shadow-[inset_0_0_0_1px_var(--color-rule)] transition-[background-color,color] duration-200 hover:bg-paper-2 hover:text-ink"
+      className="grid size-10 cursor-pointer place-items-center glass rounded-full text-ink-2 transition-colors duration-200 hover:text-ink"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {dark ? (

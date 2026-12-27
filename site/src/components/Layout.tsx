@@ -38,7 +38,7 @@ function Banner() {
 function Nav() {
   const active = ({ isActive }: { isActive: boolean }) => `${link} ${isActive ? "!text-ink" : ""}`;
   return (
-    <header className="sticky top-0 z-[300] border-b border-rule bg-paper/85 backdrop-blur-[14px]">
+    <header className="sticky top-0 z-[300] glass-bar">
       <div className="wrap flex min-h-[68px] items-center justify-between gap-6">
         <Link to="/" aria-label="Worshiply home" className="inline-flex items-center gap-3 text-[1.375rem] font-bold tracking-[-0.03em] no-underline">
           <Mark /> Worshiply

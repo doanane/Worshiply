@@ -18,7 +18,7 @@ export function Button({ children, variant = "primary", small, to, href, onClick
   const look =
     variant === "primary"
       ? "bg-accent text-accent-ink hover:bg-heat-4 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_color-mix(in_oklab,var(--color-accent)_70%,transparent)]"
-      : "bg-transparent text-ink shadow-[inset_0_0_0_1px_var(--color-rule)] hover:bg-paper-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-ink)_30%,transparent)]";
+      : "glass text-ink hover:-translate-y-0.5";
   const cls = `${base}${look} ${className}`;
   if (to) return <Link to={to} className={cls}>{children}</Link>;
   if (href) return <a href={href} className={cls}>{children}</a>;
