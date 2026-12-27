@@ -46,7 +46,7 @@ export function Explorer() {
   return (
     <section id="features" className="py-[120px] max-sm:py-14">
       <div className="wrap">
-        <h2 className="mx-auto max-w-[22ch] text-center text-section">Everything for Sunday, in one app.</h2>
+        <h2 className="mx-auto max-w-[22ch] text-center text-section">Everything for the service, in one app.</h2>
         <div role="tablist" aria-label="Features" className="mx-auto mt-10 flex max-w-full flex-wrap justify-center gap-2">
           {tabs.map((t) => (
             <button
