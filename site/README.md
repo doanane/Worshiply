@@ -2,6 +2,7 @@
 
 React, TypeScript and Tailwind CSS, built with Vite.
 
+
 ```
 cd site
 npm install
