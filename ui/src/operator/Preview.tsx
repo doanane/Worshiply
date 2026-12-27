@@ -20,7 +20,7 @@ function Tool({ icon, title, onClick, label }: { icon: string; title: string; on
 }
 
 /** Lines per slide, text size, look and theme for this song, and the buttons for a picture. */
-function PreviewTools({ onEdit }: { onEdit: (songId: string) => void }) {
+function PreviewTools({ onEdit, onEditMessage }: { onEdit: (songId: string) => void; onEditMessage: (id: string) => void }) {
   const op = useOp();
   const { song, media, themes } = op;
 
@@ -107,7 +107,7 @@ function PreviewTools({ onEdit }: { onEdit: (songId: string) => void }) {
         </select>
       </div>
       <div className="tool-line">
-        <Tool icon="edit" title="Edit the words" label="Edit" onClick={() => onEdit(song.id)} />
+        <Tool icon="edit" title="Edit the words" label="Edit" onClick={() => (song.kind === "message" ? onEditMessage(song.id) : onEdit(song.id))} />
         <Tool icon="queue" title="Add to schedule" label="Schedule" onClick={() => void op.schedule([{ song_id: song.id }])} />
       </div>
     </div>
@@ -115,7 +115,7 @@ function PreviewTools({ onEdit }: { onEdit: (songId: string) => void }) {
 }
 
 /** The Preview panel: what is being prepared. Nothing here is on the projector until it is sent to Live. */
-export function Preview({ onEdit }: { onEdit: (songId: string) => void }) {
+export function Preview({ onEdit, onEditMessage }: { onEdit: (songId: string) => void; onEditMessage: (id: string) => void }) {
   const op = useOp();
   const { song, media, selected } = op;
   const size = useViewSize("preview");
@@ -210,7 +210,7 @@ export function Preview({ onEdit }: { onEdit: (songId: string) => void }) {
           <div id="preview-monitor" className={`monitor ${monitorZone.className}`} data-drop={monitorZone["data-drop"]} onDragOver={monitorZone.onDragOver} onDragLeave={monitorZone.onDragLeave} onDrop={monitorZone.onDrop}>
             <SlideView content={content} video="still" className="h-full w-full" />
           </div>
-          <PreviewTools onEdit={onEdit} />
+          <PreviewTools onEdit={onEdit} onEditMessage={onEditMessage} />
         </div>
       </div>
     </section>

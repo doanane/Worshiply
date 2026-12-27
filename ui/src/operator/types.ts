@@ -14,6 +14,7 @@ export type Slide = {
 export type Song = {
   id: string;
   title: string;
+  kind?: string;
   artist?: string;
   credit?: string;
   status?: string;

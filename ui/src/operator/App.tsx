@@ -97,7 +97,7 @@ function Screen() {
       )}
       <Workspace>
         <Schedule onNew={files.guardSchedule} onOpenEditor={editSong} onOpenMessageEditor={editMessage} />
-        <Preview onEdit={editSong} />
+        <Preview onEdit={editSong} onEditMessage={editMessage} />
         <Live />
       </Workspace>
       <Resources tab={tab} onTab={setTab} onEdit={editSong} onNew={() => editSong(null)} onEditTheme={(theme, kind) => setThemeEditing({ theme, kind })} onEditMessage={editMessage} />
