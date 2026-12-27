@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { REPO, VERSION } from "../data/site";
 import { Button } from "./Button";
 import { Mark } from "./icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type ScrollState = { scroll?: string } | null;
 
@@ -50,6 +51,7 @@ function Nav() {
             <li className="hidden md:block"><NavLink to="/requirements" className={active}>Requirements</NavLink></li>
             <li className="hidden md:block"><NavLink to="/support" className={active}>Support</NavLink></li>
           </ul>
+          <ThemeToggle />
           <Button to="/download" small>Download</Button>
         </nav>
       </div>
