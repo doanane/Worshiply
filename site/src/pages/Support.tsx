@@ -24,7 +24,7 @@ const card = "block rounded-well border border-rule bg-paper-2 px-6 py-10 no-und
 export default function Support() {
   return (
     <>
-      <PageHead title="Support" lead="Fixes for the things that go wrong on a Sunday, and where to ask for more." crumb="Support" />
+      <PageHead title="Support" lead="Fixes for the things that go wrong during a service, and where to ask for more." crumb="Support" />
       <div className="wrap pb-[120px]">
         <div className="grid gap-4 md:grid-cols-3">
           <Reveal><Link to="/quick-start" className={card}><h3 className="mb-2 text-[1.953rem]">Quick start</h3><p className="text-sm text-ink-2">Install, connect the projector, show a song.</p></Link></Reveal>

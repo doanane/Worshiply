@@ -12,7 +12,7 @@ const optional: { title: string; text: string }[] = [
 ];
 
 const faqs: [string, ReactNode][] = [
-  ["Do I need the internet on Sunday?", "No. Songs, scripture, themes, pictures and videos you have saved work offline. You can also download offline speech once, about 145 MB, so listening works without a connection."],
+  ["Do I need the internet during the service?", "No. Songs, scripture, themes, pictures and videos you have saved work offline. You can also download offline speech once, about 145 MB, so listening works without a connection."],
   ["Do I need an administrator password?", "No. The installer for Windows does not ask for one."],
   ["Which phones can use the remote?", "Any phone or tablet with a browser: iPhone, iPad and Android. It must be on the same Wi-Fi as the computer."],
   ["Is there a version for Mac and Linux?", <>Yes. They are built with each release and attached to its download page. Version {VERSION} is the latest.</>],

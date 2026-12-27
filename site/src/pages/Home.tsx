@@ -42,7 +42,7 @@ function Features() {
     <section className="pb-[120px] max-sm:pb-14">
       <div className="wrap">
         <div className="mb-14 text-center">
-          <Reveal as="h2" className="mx-auto max-w-[24ch] text-section">Built for the Sunday it will be used on.</Reveal>
+          <Reveal as="h2" className="mx-auto max-w-[24ch] text-section">Built for the service it will be used in.</Reveal>
           <Reveal as="p" delay={1} className="mx-auto mt-5 max-w-[56ch] text-lead text-ink-2">Made in Ghana for churches everywhere: for the person at the projector, who has the song to find and a choir that does not wait.</Reveal>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
