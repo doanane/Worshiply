@@ -61,6 +61,32 @@
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes sheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
+/* The light look: a pale sky over a soft grey floor. */
+:root[data-theme="light"] {
+  --color-paper: oklch(98.6% 0.004 250);
+  --color-paper-2: oklch(96% 0.008 250);
+  --color-paper-3: oklch(93% 0.012 250);
+  --color-ink: oklch(17% 0.02 255);
+  --color-ink-2: oklch(31% 0.02 255);
+  --color-muted: oklch(46% 0.02 255);
+  --color-rule: oklch(20% 0.02 255 / 0.13);
+  --color-accent: oklch(52% 0.2 258);
+  --color-focus: oklch(52% 0.18 250);
+  --color-heat-0: oklch(97% 0.01 250);
+  --color-heat-1: oklch(90% 0.04 250);
+  --color-heat-2: oklch(80% 0.08 245);
+  --color-heat-3: oklch(66% 0.12 235);
+  --color-heat-4: oklch(56% 0.14 240);
+  --color-heat-5: oklch(46% 0.15 245);
+  --color-sky-0: oklch(95% 0.025 245);
+  --color-sky-1: oklch(88% 0.055 242);
+  --color-sky-2: oklch(80% 0.09 235);
+  --color-sky-3: oklch(76% 0.1 222);
+  --color-sky-4: oklch(84% 0.09 208);
+  --color-floor: oklch(94% 0.008 250);
+  --shadow-card: 0 40px 70px -30px oklch(30% 0.04 255 / 0.28);
+}
+
 @utility wrap {
   width: 100%;
   max-width: 1440px;
@@ -91,6 +117,11 @@
 }
 .hero-sky::after { content: ""; position: absolute; inset: calc(100% - var(--floor)) 0 0; z-index: -1; background: radial-gradient(60% 100% at 50% 0%, color-mix(in oklab, var(--color-sky-3) 26%, transparent), transparent 75%); pointer-events: none; }
 
+/* Devices fly in from depth, one after the other. */
+@keyframes fly { from { opacity: 0; transform: translate3d(0, 70px, -700px); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.fly { animation: fly 1.3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 180ms); }
+.stage3d { transform-style: preserve-3d; transform: rotateY(calc(var(--mx, 0) * 9deg)) rotateX(calc(var(--sy, 0) * 16deg + var(--my, 0) * -5deg)); will-change: transform; }
+
 /* The depth scene. Only transform and opacity move. */
 .rig { transform-style: preserve-3d; transform: rotateY(calc(-12deg + var(--mx, 0) * 8deg)) rotateX(calc(6deg + var(--my, 0) * -6deg)); will-change: transform; }
 .layer { position: absolute; transform-style: preserve-3d; animation: var(--animate-bob); }
@@ -105,7 +136,8 @@
 .rv[data-in="true"] { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer, .sheen::after { animation: none; }
+  .layer, .sheen::after, .fly { animation: none; }
+  .stage3d { transform: none; }
   .rv { opacity: 1; translate: 0 0; transition: none; }
   .rig { transform: rotateY(-12deg) rotateX(6deg); }
   * { scroll-behavior: auto !important; }
