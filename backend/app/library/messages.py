@@ -27,6 +27,7 @@ SHAPES = (
 BLANK = "\u200b"  # the one invisible "line" of a slide with no words
 MAX_SHAPES = 30
 MAX_TEXTS = 20
+MAX_PICTURES = 12
 MAX_SLIDES = 80
 _COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -89,6 +90,22 @@ def clean_text(raw: dict, number: int) -> dict | None:
         "align": raw.get("align") if raw.get("align") in ("left", "center", "right") else "center",
         "bold": raw.get("bold") is not False,
         "italic": raw.get("italic") is True,
+    }
+
+
+def clean_picture(raw: dict, number: int) -> dict | None:
+    """A picture or video placed anywhere on the slide, like a PowerPoint picture."""
+    if not isinstance(raw, dict) or not raw.get("media_id"):
+        return None
+    return {
+        "id": str(raw.get("id") or f"p{number}")[:20],
+        "media_id": str(raw["media_id"])[:64],
+        "x": _number(raw.get("x"), -50, 150, 25),
+        "y": _number(raw.get("y"), -50, 150, 25),
+        "w": _number(raw.get("w"), 3, 200, 50),
+        "h": _number(raw.get("h"), 3, 200, 50),
+        "fit": raw.get("fit") if raw.get("fit") in ("contain", "cover") else "contain",
+        "opacity": _number(raw.get("opacity"), 0.1, 1, 1),
     }
 
 
@@ -156,6 +173,12 @@ def clean_slide_design(raw) -> dict:
         for number, item in enumerate(texts[:MAX_TEXTS] if isinstance(texts, list) else [])
         if (text := clean_text(item, number))
     ]
+    pictures = raw.get("pictures")
+    out["pictures"] = [
+        picture
+        for number, item in enumerate(pictures[:MAX_PICTURES] if isinstance(pictures, list) else [])
+        if (picture := clean_picture(item, number))
+    ]
     shapes = raw.get("shapes")
     out["shapes"] = [
         shape
@@ -216,5 +239,11 @@ def apply_design(
                 background["type"] = "color"
             background["url"] = item["url"] if item else None
             look["background"] = background
+        pictures = []
+        for picture in look.get("pictures") or []:
+            item = media_for(picture["media_id"])
+            if item:  # a deleted file is simply left out
+                pictures.append({**picture, "url": item["url"], "kind": item["kind"]})
+        look["pictures"] = pictures
         slide.decor = look
     return slides

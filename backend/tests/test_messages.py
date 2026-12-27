@@ -125,3 +125,21 @@ def test_some_words_can_have_a_look_of_their_own(client):
     first = client.get(f"/api/songs/{message['id']}").json()["slides"][0]["decor"]["spans"]
     assert first[0] == {"text": "Genesis 1:2", "nth": 0, "color": "#ff9900", "size": 120, "bold": True}
     assert len(first) == 2 and first[1]["size"] == 300 and first[1]["nth"] == 99 and "color" not in first[1]
+
+
+def test_a_picture_can_be_placed_on_a_slide(client):
+    png = b"\x89PNG\r\n\x1a\n" + b"p" * 60
+    file = client.put("/api/media", params={"name": "cross.png"}, content=png).json()
+    message = make(client, "blank")
+    slides = message["slides"]
+    slides[0]["design"]["pictures"] = [
+        {"id": "a", "media_id": file["id"], "x": 10, "y": 10, "w": 30, "h": 40, "fit": "cover"},
+        {"id": "b", "media_id": "gone", "x": 0, "y": 0, "w": 10, "h": 10},
+        {"x": 1},
+    ]
+    saved = client.put(f"/api/messages/{message['id']}", json={"title": "x", "slides": slides}).json()
+    kept = saved["slides"][0]["design"]["pictures"]
+    assert [p["id"] for p in kept] == ["a", "b"] and kept[0]["fit"] == "cover"
+    shown = client.get(f"/api/songs/{message['id']}").json()["slides"][0]["decor"]["pictures"]
+    assert [p["id"] for p in shown] == ["a"]  # a deleted file is left out
+    assert shown[0]["url"] and shown[0]["kind"] == "image"
