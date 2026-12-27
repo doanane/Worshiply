@@ -1,16 +1,12 @@
 import type { ReactNode } from "react";
 import { Button } from "../components/Button";
-import { Embers } from "../components/Embers";
 import { Laptop } from "../components/Devices";
-import { MediaCarousel } from "../components/MediaCarousel";
-import { Showcase } from "../components/Showcase";
-import { asset } from "../lib/assets";
-import { FindDemo } from "../components/FindDemo";
+import { Explorer } from "../components/Explorer";
 import { GoTo } from "../components/Layout";
-import { Reel } from "../components/Reel";
+import { HeroStage } from "../components/HeroStage";
 import { Reveal } from "../components/Reveal";
-import { Scene } from "../components/Scene";
 import { Download, FeatureIcon } from "../components/icons";
+import { asset } from "../lib/assets";
 import { VERSION } from "../data/site";
 
 const features: { title: string; text: string; icon: ReactNode }[] = [
@@ -24,20 +20,18 @@ const features: { title: string; text: string; icon: ReactNode }[] = [
 
 function Hero() {
   return (
-    <section className="relative isolate grid min-h-[min(860px,calc(100svh-72px))] items-center py-16 max-lg:min-h-0">
-      <div aria-hidden="true" className="absolute -inset-x-[10%] -top-[20%] -z-20 h-[130%] opacity-[var(--glow)] bg-[radial-gradient(60%_55%_at_72%_62%,color-mix(in_oklab,var(--color-heat-3)_46%,transparent),transparent_70%),radial-gradient(40%_40%_at_78%_70%,color-mix(in_oklab,var(--color-heat-4)_34%,transparent),transparent_70%),radial-gradient(70%_60%_at_20%_0%,color-mix(in_oklab,var(--color-heat-2)_18%,transparent),transparent_70%)]" />
-      <Embers />
-      <div className="wrap grid items-center gap-8 lg:grid-cols-[5fr_7fr]">
-        <div>
-          <h1 className="max-w-[11ch] text-display">Lyrics on the screen, in time.</h1>
-          <p className="mt-6 max-w-[52ch] text-lead text-ink-2">Find any gospel song and let the slides follow the singing.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button to="/download"><Download />Download</Button>
-            <Button to="/quick-start" variant="ghost">Quick start</Button>
-          </div>
-          <small className="mt-6 block text-sm text-muted">Version {VERSION}. Free. Windows, Mac and Linux.</small>
+    <section className="hero-sky relative isolate overflow-clip pb-[76px] pt-[64px] max-sm:pt-12">
+      <div className="wrap text-center">
+        <h1 className="mx-auto max-w-[14ch] text-display font-extrabold">Worship, simplified.</h1>
+        <p className="mx-auto mt-6 max-w-[48ch] text-lead text-ink-2">Songs, scripture, videos and alerts on the projector. Run it from a laptop, a phone or a tablet.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Button to="/download"><Download />Download for free</Button>
+          <Button to="/quick-start" variant="ghost">Quick start</Button>
         </div>
-        <Scene />
+        <small className="mt-5 block text-sm text-ink-2">Version {VERSION}. Windows 10 and 11. Mac and Linux builds are on the download page.</small>
+      </div>
+      <div className="wrap mt-10 max-sm:mt-8">
+        <HeroStage />
       </div>
     </section>
   );
@@ -45,17 +39,17 @@ function Hero() {
 
 function Features() {
   return (
-    <section id="features" className="py-[120px] max-sm:py-14">
+    <section className="pb-[120px] max-sm:pb-14">
       <div className="wrap">
-        <div className="mb-16 grid items-end gap-8 lg:grid-cols-[7fr_5fr]">
-          <Reveal as="h2" className="max-w-[30ch] text-section">Built for the Sunday it will be used on.</Reveal>
-          <Reveal as="p" delay={1} className="text-ink-2">Made in Ghana for churches everywhere: for the person at the projector, who has the song to find and a choir that does not wait.</Reveal>
+        <div className="mb-14 text-center">
+          <Reveal as="h2" className="mx-auto max-w-[24ch] text-section">Built for the Sunday it will be used on.</Reveal>
+          <Reveal as="p" delay={1} className="mx-auto mt-5 max-w-[56ch] text-lead text-ink-2">Made in Ghana for churches everywhere: for the person at the projector, who has the song to find and a choir that does not wait.</Reveal>
         </div>
-        <div className="grid border-t border-rule lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
-            <Reveal key={f.title} as="article" delay={i % 3} className={`group border-b border-rule py-10 ${i % 3 !== 2 ? "lg:border-r lg:pr-10" : ""} ${i % 3 !== 0 ? "lg:pl-10" : ""}`}>
+            <Reveal key={f.title} as="article" delay={i % 3} className="group rounded-card bg-paper-2 p-8 shadow-[inset_0_0_0_1px_var(--color-rule)]">
               <FeatureIcon>{f.icon}</FeatureIcon>
-              <h3 className="mb-2 text-[1.5rem] leading-tight">{f.title}</h3>
+              <h3 className="mb-2 text-[1.375rem] leading-tight">{f.title}</h3>
               <p className="text-ink-2">{f.text}</p>
             </Reveal>
           ))}
@@ -87,7 +81,7 @@ function GetBand() {
     <section id="get" className="py-[120px] max-sm:py-14">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[7fr_5fr]">
         <Reveal>
-          <div className="font-display text-[clamp(5rem,14vw,11rem)] leading-[0.9] tracking-[-0.04em] [font-variant-numeric:lining-nums_tabular-nums]">{VERSION}</div>
+          <div className="text-[clamp(5rem,14vw,11rem)] font-extrabold leading-[0.9] tracking-[-0.05em] [font-variant-numeric:lining-nums_tabular-nums]">{VERSION}</div>
         </Reveal>
         <Reveal delay={1}>
           <h2 className="max-w-[30ch] text-section">Install it in five minutes.</h2>
@@ -106,10 +100,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Showcase />
-      <MediaCarousel />
-      <FindDemo />
-      <Reel />
+      <Explorer />
       <Features />
       <AiBand />
       <GetBand />
