@@ -8,6 +8,7 @@ import { useOp } from "./store";
 import { Thumb } from "./Thumb";
 import { useToast } from "./Toast";
 import { useSongDetails } from "./songCache";
+import { SermonTab } from "./SermonTab";
 
 type Message = { id: string; title: string };
 type Template = { id: string; name: string; description: string; slides: number; colors: [string, string] };
@@ -31,6 +32,7 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [templates, setTemplates] = useState<Template[] | null>(null);
   const [title, setTitle] = useState("");
+  const [view, setView] = useState<"slides" | "sermon">("slides"); // Sermon notes live with the presentations
 
   const load = useCallback(async () => {
     const loaded = await attempt(() => api<Message[]>("GET", "/messages"));
@@ -79,7 +81,8 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
     const list = await attempt(() => api<Template[]>("GET", "/message-templates"));
     if (!list) return;
     setTitle("");
-    setTemplates(list);
+    // A blank presentation comes first: type your own words, add pictures and videos.
+    setTemplates([...list.filter((t) => t.id === "blank"), ...list.filter((t) => t.id !== "blank")]);
   };
 
   const create = async (template: Template) => {
@@ -103,10 +106,14 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
     <div id="tab-messages" className="tab">
       <aside className="tree">
         <h3>Presentations</h3>
-        <button id="message-all" type="button" className="active" onClick={() => void load()}><Icon name="queue" />All presentations</button>
+        <button id="message-all" type="button" className={view === "slides" ? "active" : ""} onClick={() => { setView("slides"); void load(); }}><Icon name="queue" />All presentations</button>
+        <button id="message-sermon" type="button" className={view === "sermon" ? "active" : ""} onClick={() => setView("sermon")}><Icon name="mic" />Sermon notes</button>
         <button id="message-new-side" type="button" onClick={() => void openTemplates()}><Icon name="plus" />New presentation…</button>
-        <p className="help side-help">Slides for what is preached: points, scripture, prayer points. Type them while the pastor speaks.</p>
+        <p className="help side-help">Slides for what is preached, with pictures and videos. Sermon notes are kept here too.</p>
       </aside>
+      {view === "sermon" ? (
+        <div className="content"><SermonTab /></div>
+      ) : (
       <div className="content">
         <div id="message-grid" className="gallery">
           {messages.length === 0 ? (
@@ -155,6 +162,7 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
           }}
         />
       </div>
+      )}
       <Dialog id="message-templates" open={templates !== null} onClose={() => setTemplates(null)}>
         <h2>New presentation</h2>
         <label className="stack">Title

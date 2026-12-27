@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AssistantTab } from "./AssistantTab";
-import { SermonTab } from "./SermonTab";
 import { BibleTab } from "./BibleTab";
 import { useAudio } from "./audio";
 import { MediaTab } from "./MediaTab";
@@ -17,7 +16,6 @@ const TABS = [
   ["media", "Media"],
   ["themes", "Themes"],
   ["messages", "Presentations"],
-  ["sermon", "Sermon Notes"],
   ["assistant", "AI Assistant"],
 ] as const;
 
@@ -84,7 +82,6 @@ export function Resources({ tab, onTab, onEdit, onNew, onEditTheme, onEditMessag
         {tab === "media" && <MediaTab />}
         {tab === "themes" && <ThemesTab onEdit={onEditTheme} />}
         {tab === "assistant" && <AssistantTab />}
-        {tab === "sermon" && <SermonTab />}
         {tab === "messages" && <MessagesTab onEdit={onEditMessage} />}
         {tab === "online" && <OnlineTab />}
         {tab === "bible" && <BibleTab />}

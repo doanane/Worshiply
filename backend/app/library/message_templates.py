@@ -144,7 +144,7 @@ TEMPLATES = [
     {"id": "scripture", "name": "Scripture study", "description": "Verses on green, left aligned", "build": _scripture, "colors": ["#041c13", "#1d6b45"]},
     {"id": "clean-light", "name": "Clean and light", "description": "White paper with blue", "build": _light, "colors": ["#ffffff", "#eef1f6"]},
     {"id": "altar-call", "name": "Altar call", "description": "Invitation and response", "build": _altar, "colors": ["#101010", "#303030"]},
-    {"id": "blank", "name": "Blank", "description": "One empty slide", "build": _blank, "colors": ["#000000", "#000000"]},
+    {"id": "blank", "name": "Blank presentation", "description": "Start empty: type, add pictures and videos", "build": _blank, "colors": ["#000000", "#000000"]},
 ]
 
 
