@@ -20,7 +20,7 @@ const features: { title: string; text: string; icon: ReactNode }[] = [
 
 function Hero() {
   return (
-    <section className="hero-sky relative isolate overflow-clip pb-[76px] pt-[64px] max-sm:pt-12">
+    <section className="hero-sky relative isolate overflow-clip pb-[76px] pt-[48px] max-sm:pt-10">
       <div className="wrap text-center">
         <h1 className="mx-auto max-w-[14ch] text-display font-extrabold">Worship, simplified.</h1>
         <p className="mx-auto mt-6 max-w-[48ch] text-lead text-ink-2">Songs, scripture, videos and alerts on the projector. Run it from a laptop, a phone or a tablet.</p>
@@ -30,7 +30,7 @@ function Hero() {
         </div>
         <small className="mt-5 block text-sm text-ink-2">Version {VERSION}. Windows 10 and 11. Mac and Linux builds are on the download page.</small>
       </div>
-      <div className="wrap mt-10 max-sm:mt-8">
+      <div className="wrap mt-6 max-sm:mt-6">
         <HeroStage />
       </div>
     </section>
