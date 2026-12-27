@@ -124,6 +124,11 @@ body::before { content: ""; position: fixed; inset: -10vmax; z-index: -1; pointe
 .glass-bar { background: color-mix(in oklab, var(--color-paper) calc(var(--glass-fill) * 100% + 18%), transparent); box-shadow: inset 0 -1px 0 var(--glass-edge), 0 10px 30px -24px oklch(5% 0.02 255 / 0.6); }
 .glass:hover { background: color-mix(in oklab, var(--color-paper-3) 58%, transparent); }
 
+/* The download counter: a liquid blue glass slab with a bright number. */
+.download-glass { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(70% 90% at 20% 0%, color-mix(in oklab, var(--color-accent) 46%, transparent), transparent 70%), radial-gradient(60% 80% at 90% 100%, color-mix(in oklab, var(--color-sky-4) 40%, transparent), transparent 70%), color-mix(in oklab, var(--color-paper-2) 50%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.9); backdrop-filter: blur(28px) saturate(1.9); box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), 0 40px 80px -40px color-mix(in oklab, var(--color-accent) 70%, transparent); }
+.download-glass::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, oklch(100% 0 0 / 0.16) 48%, transparent 62%); transform: translateX(-120%); animation: sheen 9s var(--ease-in-out) 1s infinite; }
+.download-number { background: linear-gradient(180deg, var(--color-ink) 20%, color-mix(in oklab, var(--color-accent) 70%, var(--color-ink)) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 /* The hero: a dark sky that warms to a teal horizon, a hard line, then a black floor. */
 .hero-sky {
   --floor: 96px;
@@ -152,7 +157,7 @@ body::before { content: ""; position: fixed; inset: -10vmax; z-index: -1; pointe
 .rv[data-in="true"] { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer, .sheen::after, .fly, body::before { animation: none; }
+  .layer, .sheen::after, .fly, body::before, .download-glass::before { animation: none; }
   .stage3d { transform: none; }
   .rv { opacity: 1; translate: 0 0; transition: none; }
   .rig { transform: rotateY(-12deg) rotateX(6deg); }
