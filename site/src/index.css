@@ -31,6 +31,9 @@
   --color-sky-4: oklch(68% 0.1 200);
   --color-floor: oklch(8% 0.01 250);
   --glow: 1;
+  --glass-hi: oklch(100% 0 0 / 0.24);
+  --glass-edge: oklch(100% 0 0 / 0.11);
+  --glass-fill: 0.42;
 
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -85,6 +88,9 @@
   --color-sky-4: oklch(84% 0.09 208);
   --color-floor: oklch(94% 0.008 250);
   --shadow-card: 0 40px 70px -30px oklch(30% 0.04 255 / 0.28);
+  --glass-hi: oklch(100% 0 0 / 0.95);
+  --glass-edge: oklch(30% 0.04 255 / 0.1);
+  --glass-fill: 0.55;
 }
 
 @utility wrap {
@@ -107,6 +113,16 @@
   code, kbd { font-family: var(--font-mono); font-size: 0.88em; padding: 2px 8px; border-radius: 6px; background: var(--color-paper-3); }
   a { text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 }
+
+/* Liquid glass: a see-through pane that blurs what is behind it, with a lit top edge and a soft highlight. */
+body::before { content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none; background: radial-gradient(38vmax 30vmax at 12% 18%, color-mix(in oklab, var(--color-accent) 20%, transparent), transparent 70%), radial-gradient(34vmax 28vmax at 88% 62%, color-mix(in oklab, var(--color-sky-4) 22%, transparent), transparent 70%), radial-gradient(30vmax 24vmax at 40% 105%, color-mix(in oklab, var(--color-sky-2) 22%, transparent), transparent 70%); animation: drift 38s var(--ease-in-out) infinite alternate; }
+@keyframes drift { from { transform: translate3d(-2%, -1%, 0); } to { transform: translate3d(2%, 2%, 0); } }
+.glass, .glass-card { position: relative; }
+.glass, .glass-card, .glass-bar { isolation: isolate; background: color-mix(in oklab, var(--color-paper-2) calc(var(--glass-fill) * 100%), transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), 0 18px 44px -26px oklch(5% 0.02 255 / 0.55); }
+.glass::before, .glass-card::before, .glass-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(140deg, oklch(100% 0 0 / 0.2), transparent 34%, transparent 66%, oklch(100% 0 0 / 0.07)); }
+.glass-card { border-radius: var(--radius-card); }
+.glass-bar { background: color-mix(in oklab, var(--color-paper) calc(var(--glass-fill) * 100% + 18%), transparent); box-shadow: inset 0 -1px 0 var(--glass-edge), 0 10px 30px -24px oklch(5% 0.02 255 / 0.6); }
+.glass:hover { background: color-mix(in oklab, var(--color-paper-3) 58%, transparent); }
 
 /* The hero: a dark sky that warms to a teal horizon, a hard line, then a black floor. */
 .hero-sky {
@@ -136,7 +152,7 @@
 .rv[data-in="true"] { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer, .sheen::after, .fly { animation: none; }
+  .layer, .sheen::after, .fly, body::before { animation: none; }
   .stage3d { transform: none; }
   .rv { opacity: 1; translate: 0 0; transition: none; }
   .rig { transform: rotateY(-12deg) rotateX(6deg); }
