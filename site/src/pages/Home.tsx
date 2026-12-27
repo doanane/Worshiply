@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "../components/Button";
 import { Laptop } from "../components/Devices";
+import { DownloadCount } from "../components/DownloadCount";
 import { Explorer } from "../components/Explorer";
 import { GoTo } from "../components/Layout";
 import { HeroStage } from "../components/HeroStage";
@@ -102,6 +103,7 @@ export default function Home() {
       <Hero />
       <Explorer />
       <Features />
+      <DownloadCount />
       <AiBand />
       <GetBand />
     </>
