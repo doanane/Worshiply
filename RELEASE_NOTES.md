@@ -1,3 +1,11 @@
+## What's new in 1.22.1
+
+- **Make your own presentation.** In the presentation editor, add pictures and videos from this computer or from the Media tab, and place them anywhere on a slide: drag to move, drag the edges to resize, make them see-through, or fill the box. Text boxes and shapes work as before. **New presentation** now offers a blank presentation first.
+- **Edit on a presentation opens the presentation editor**, not the song editor.
+- **Sermon Notes are inside Presentations.** The separate tab is gone; open **Sermon notes** from the Presentations list.
+- **Sermon notes keep the words while someone speaks without a pause** (for example a recording or video). They are saved at least every 8 seconds.
+- **The live screen is only the slide.** It opens full screen with no message and no pointer. Click or tap it to go to the next slide, and press Esc to close it.
+
 ## What's new in 1.22.0
 
 - **New name: Worshiply.** The app, the installer and the website carry the new name. Installing over a copy of Nnwom keeps your songs, schedules and settings where they are, and removes the old Nnwom program file and shortcuts.
