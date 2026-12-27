@@ -1,15 +1,10 @@
+import { asset } from "../lib/assets";
 import type { ReactNode } from "react";
 
 const line = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-export function Mark({ className = "size-[30px]" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect x="3" y="5" width="26" height="17" rx="4" {...line} />
-      <path d="M16 9c2.6 2.4 4 4.2 4 6.2a4 4 0 0 1-8 0c0-1.2.5-2 1.4-3 .3 1.2.9 1.7 1.5 1.7C15 12.4 14.8 10.8 16 9z" className="fill-accent" />
-      <path d="M11 27h10" {...line} />
-    </svg>
-  );
+export function Mark({ className = "size-[34px]" }: { className?: string }) {
+  return <img src={asset("media/app-logo.png")} alt="" aria-hidden="true" className={`${className} rounded-[9px]`} />;
 }
 
 export function Download() {
