@@ -3,7 +3,7 @@
 ; Songs live in %LOCALAPPDATA%\Worshiply and are kept when Worshiply is updated or removed.
 
 #ifndef Version
-  #define Version "1.22.0"
+  #define Version "1.22.1"
 #endif
 
 [Setup]
