@@ -20,10 +20,6 @@ export function Display() {
   const [settings, setSettings] = useState<Settings>({});
   const [alerts, setAlerts] = useState<AlertsState | null>(null);
   const [highlight, setHighlight] = useState<{ line: number; word: number } | null>(null);
-  // Opened full screen by Worshiply, there is nothing to explain: only how to close it.
-  const filled = window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2;
-  const [hint, setHint] = useState(filled ? "Press Esc to close this screen" : "Drag this window to the projector, then double-click or press F11");
-  const [hintGone, setHintGone] = useState(false);
   const live = useRef<Live | null>(null);
   useKeepAwake();
 
@@ -86,11 +82,6 @@ export function Display() {
     return () => channel.close();
   }, []);
 
-  useEffect(() => {
-    const hide = window.setTimeout(() => setHintGone(true), 6000);
-    return () => window.clearTimeout(hide);
-  }, []);
-
   // The pointer is never shown on the live screen.
   useEffect(() => {
     document.body.classList.add("idle-mouse");
@@ -118,25 +109,10 @@ export function Display() {
           overlay={OVERLAY}
           sound={!OVERLAY}
           highlight={highlight}
-          onBlocked={() => {
-            // Browsers allow sound only after someone has clicked the page.
-            setHint("Click this screen to turn the sound on");
-            setHintGone(false);
-            document.addEventListener("click", () => setHintGone(true), { once: true });
-          }}
           className="h-full w-full"
         />
         </div>
       </div>
-      {!OVERLAY && (
-        <div
-          className={`fixed bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[rgb(40_40_40/0.9)] px-3.5 py-1.5 text-sm text-[#ddd] transition-opacity duration-[600ms] ${
-            hintGone ? "pointer-events-none opacity-0" : ""
-          }`}
-        >
-          {hint}
-        </div>
-      )}
     </>
   );
 }
