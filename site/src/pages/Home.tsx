@@ -47,7 +47,7 @@ function Features() {
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
-            <Reveal key={f.title} as="article" delay={i % 3} className="group rounded-card bg-paper-2 p-8 shadow-[inset_0_0_0_1px_var(--color-rule)]">
+            <Reveal key={f.title} as="article" delay={i % 3} className="group glass-card p-8">
               <FeatureIcon>{f.icon}</FeatureIcon>
               <h3 className="mb-2 text-[1.375rem] leading-tight">{f.title}</h3>
               <p className="text-ink-2">{f.text}</p>
@@ -88,7 +88,7 @@ function GetBand() {
           <p className="mt-4 max-w-[65ch] text-ink-2">One installer. Python and the free offline listening are inside. No administrator password.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button to="/download"><Download />Download</Button>
-            <GoTo to="/download" section="releases" className="inline-flex min-h-[50px] items-center rounded-full px-6 font-medium text-ink no-underline shadow-[inset_0_0_0_1px_var(--color-rule)] transition-colors duration-200 hover:bg-paper-2">What is new</GoTo>
+            <GoTo to="/download" section="releases" className="inline-flex min-h-[50px] items-center glass rounded-full px-6 font-medium text-ink no-underline">What is new</GoTo>
           </div>
         </Reveal>
       </div>

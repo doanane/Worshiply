@@ -57,13 +57,13 @@ export function Explorer() {
               aria-selected={t.id === open}
               aria-controls="explorer-panel"
               onClick={() => setOpen(t.id)}
-              className={`min-h-11 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors duration-200 ${t.id === open ? "bg-ink text-paper" : "bg-paper-2 text-ink-2 shadow-[inset_0_0_0_1px_var(--color-rule)] hover:bg-paper-3 hover:text-ink"}`}
+              className={`min-h-11 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors duration-200 ${t.id === open ? "bg-ink text-paper" : "glass text-ink-2 hover:text-ink"}`}
             >
               {t.label}
             </button>
           ))}
         </div>
-        <div id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="mt-14 grid items-center gap-10 rounded-card bg-paper-2 p-8 shadow-[inset_0_0_0_1px_var(--color-rule)] lg:grid-cols-[4fr_7fr] lg:p-14">
+        <div id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="mt-14 grid items-center gap-10 glass-card p-8 lg:grid-cols-[4fr_7fr] lg:p-14">
           <div>
             <h3 className="text-[2rem] leading-tight">{tab.title}</h3>
             <p className="mt-4 text-lead text-ink-2">{tab.text}</p>

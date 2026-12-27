@@ -26,7 +26,7 @@ export default function Requirements() {
       <PageHead title="Requirements" lead="What you need to run Worshiply, and what is only nice to have." crumb="Requirements" />
       <div className="wrap pb-[120px]">
         <div className="grid gap-5 md:grid-cols-2">
-          <Reveal as="section" className="rounded-card bg-paper-2 p-8 shadow-[inset_0_0_0_1px_var(--color-rule)]">
+          <Reveal as="section" className="glass-card p-8">
             <h2 className="text-[1.75rem]">Computer</h2>
             <ul className="m-0 mt-5 grid list-none gap-4 p-0">
               {platforms.map((p) => (
@@ -37,7 +37,7 @@ export default function Requirements() {
               ))}
             </ul>
           </Reveal>
-          <Reveal as="section" delay={1} className="rounded-card bg-paper-2 p-8 shadow-[inset_0_0_0_1px_var(--color-rule)]">
+          <Reveal as="section" delay={1} className="glass-card p-8">
             <h2 className="text-[1.75rem]">Nice to have</h2>
             <ul className="m-0 mt-5 grid list-none gap-4 p-0">
               {optional.map((o) => (
