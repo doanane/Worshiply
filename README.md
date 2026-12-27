@@ -257,3 +257,7 @@ npm run build    # writes the screens to frontend/app, which Python serves
 
 The built files in `frontend/app` are kept in the repository, so running Worshiply
 from the source folder needs no Node.js.
+
+## Licence
+
+The Worshiply source code is free under the [MIT licence](LICENSE). Song lyrics, Bible translations and pictures are not part of that licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
