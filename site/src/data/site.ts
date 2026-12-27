@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.22.0";
+export const VERSION = "1.22.1";
 export const SHA256 = "b99846a00d552f1163554d46c9fea63bc4bb3bba51e560e37cbce00ca03ec854";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,27 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.22.1",
+    when: "December 2026",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "Make your own presentation: add pictures and videos from your computer, place and resize them, and add text, like a slide show for the church.",
+          "Sermon Notes are now inside Presentations.",
+          "The live screen shows only the slide. Click or tap it for the next slide, and press Esc to close it.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Sermon notes now keep the words of a recording or a video, even when nobody pauses.",
+          "Edit on a presentation opens the presentation editor.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.22.0",
     when: "December 2026",
