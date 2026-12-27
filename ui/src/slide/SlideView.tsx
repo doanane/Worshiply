@@ -217,6 +217,15 @@ export function SlideView({
       <svg className="sv-shapes" width="100%" height="100%">
         {(decorated ? content.decor?.shapes : [])?.map((shape, i) => <ShapeNode key={i} shape={shape} />)}
       </svg>
+      <div className="sv-pictures">
+        {(decorated ? content.decor?.pictures : [])?.map((p, i) =>
+          !p.url ? null : p.kind === "video" ? (
+            !overlay && <video key={i} className="sv-picture" src={p.url} autoPlay={video === "play"} loop muted playsInline style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%`, objectFit: p.fit ?? "contain", opacity: p.opacity ?? 1 }} />
+          ) : (
+            <img key={i} className="sv-picture" src={p.url} alt="" draggable={false} style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%`, objectFit: p.fit ?? "contain", opacity: p.opacity ?? 1 }} />
+          ),
+        )}
+      </div>
       <div className="sv-texts">
         {(decorated ? content.decor?.texts : [])?.map((t, i) => (
           <div

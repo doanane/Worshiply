@@ -146,6 +146,17 @@ html.transparent .sv-background {
 }
 
 /* Shapes of a message slide, between the background and the words. */
+.sv-pictures {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sv-picture {
+  position: absolute;
+  display: block;
+}
+
 .sv-texts {
   position: absolute;
   inset: 0;

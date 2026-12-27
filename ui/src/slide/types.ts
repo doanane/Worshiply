@@ -45,6 +45,14 @@ export type TextBox = Box & {
   italic?: boolean;
 };
 
+/** A picture or video placed on a slide. */
+export type PictureBox = Box & {
+  url?: string;
+  kind?: "image" | "video";
+  fit?: "contain" | "cover";
+  opacity?: number;
+};
+
 export type Decor = Partial<
   Pick<Theme, "text_color" | "text_size" | "align" | "position" | "bold" | "font" | "text_box">
 > & {
@@ -57,6 +65,7 @@ export type Decor = Partial<
   };
   shapes?: Shape[];
   texts?: TextBox[];
+  pictures?: PictureBox[];
   /** Words with a look of their own (a colour, size or font). */
   spans?: import("./spans").Span[];
 };
