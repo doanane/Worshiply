@@ -173,7 +173,7 @@ export function MessagesTab({ onEdit }: { onEdit: (id: string) => void }) {
             <button key={template.id} type="button" className="template" onClick={() => void create(template)}>
               <span className="swatch" style={{ background: `linear-gradient(${template.colors[0]}, ${template.colors[1]})` }} />
               <span className="name">{template.name}</span>
-              <span className="about">{`${template.description} · ${template.slides} slides`}</span>
+              <span className="about">{`${template.description} · ${template.slides} ${template.slides === 1 ? "slide" : "slides"}`}</span>
             </button>
           ))}
         </div>
