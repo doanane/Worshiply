@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLiveSocket } from "../lib/socket";
-import { useFullscreenToggle } from "../lib/useFullscreenToggle";
 import { useKeepAwake } from "../lib/useKeepAwake";
 import { liveContent } from "../slide/content";
 import { SlideView } from "../slide/SlideView";
@@ -25,20 +24,26 @@ export function Display() {
   const filled = window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2;
   const [hint, setHint] = useState(filled ? "Press Esc to close this screen" : "Drag this window to the projector, then double-click or press F11");
   const [hintGone, setHintGone] = useState(false);
-  const [idleMouse, setIdleMouse] = useState(false);
   const live = useRef<Live | null>(null);
-  useFullscreenToggle();
   useKeepAwake();
 
   useEffect(() => {
     document.documentElement.classList.toggle("transparent", TRANSPARENT);
   }, []);
 
+  // Click or tap the live screen to go to the next slide, as in EasyWorship.
+  useEffect(() => {
+    if (OVERLAY) return;
+    const onClick = () => void fetch(`/api/live?screen=${SCREEN}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "next" }) }).catch(() => {});
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   // Esc closes the live screen when it covers the whole monitor and has no buttons of its own.
   useEffect(() => {
     if (OVERLAY) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || document.fullscreenElement) return;
+      if (event.key !== "Escape") return;
       void fetch(`/api/output/close?screen=${SCREEN}`, { method: "POST" }).catch(() => {}).finally(() => window.close());
     };
     document.addEventListener("keydown", onKey);
@@ -82,25 +87,14 @@ export function Display() {
   }, []);
 
   useEffect(() => {
-    let timer: number | undefined;
-    const moved = () => {
-      setIdleMouse(false);
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setIdleMouse(true), 2000);
-    };
-    document.addEventListener("mousemove", moved);
-    moved();
     const hide = window.setTimeout(() => setHintGone(true), 6000);
-    return () => {
-      document.removeEventListener("mousemove", moved);
-      window.clearTimeout(timer);
-      window.clearTimeout(hide);
-    };
+    return () => window.clearTimeout(hide);
   }, []);
 
+  // The pointer is never shown on the live screen.
   useEffect(() => {
-    document.body.classList.toggle("idle-mouse", idleMouse);
-  }, [idleMouse]);
+    document.body.classList.add("idle-mouse");
+  }, []);
 
   // A fixed shape (16:9, 4:3) is drawn as large as fits, with the screen colour around it.
   const [shapeW, shapeH] = (settings.screen_ratio ?? "auto").split(":").map(Number);
