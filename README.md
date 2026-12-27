@@ -152,7 +152,7 @@ familiar from the first minute.
 
 ## Install in five minutes
 
-1. Copy **`Worshiply-Setup-1.22.0.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.22.1.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More info**,
    then **Run anyway**. (Windows says this because the file is not signed with a paid
    certificate. Only run a copy you got from someone you trust.)
