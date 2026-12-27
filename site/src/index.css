@@ -1,40 +1,46 @@
-/* Hallmark · shape: Workbench with a pinned reel · genre: atmospheric · theme: Kiln (deal 1/3, seed dark-motion-church-lyrics-e799·7ac4688d·2026-12-17·r0) · job: try · draw: manual
- * hero: Stage, the projector built in depth on the right · nav: edge-aligned wordmark, four links, one action · footer: a mast over the links · imagery: the product built in 3D · signature: a projector screen whose words light one by one as they are sung · kiln: ember
- * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the support page is mostly a list, kept plain on purpose so it reads fast on a bad connection */
+/* Hallmark · shape: Showcase with a device stage · genre: atmospheric · theme: Horizon (dark sky to a teal horizon over a black floor, one blue action, Inter) · job: try · draw: manual
+ * hero: Stage, three real devices standing on the horizon · nav: banner, wordmark, five links, one action · footer: a mast over the links · imagery: the app on real devices · signature: the horizon line the devices stand on
+ * axes: dark/high-contrast-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the requirements page is mostly facts, kept plain on purpose so it reads fast on a bad connection */
 @import "tailwindcss";
 
 @theme {
-  --color-paper: oklch(13% 0.012 40);
-  --color-paper-2: oklch(17.5% 0.016 40);
-  --color-paper-3: oklch(22% 0.018 40);
-  --color-ink: oklch(94% 0.02 80);
-  --color-ink-2: oklch(84% 0.025 70);
-  --color-muted: oklch(72% 0.03 60);
-  --color-rule: oklch(96% 0.01 80 / 0.12);
-  --color-accent: oklch(70% 0.2 45);
-  --color-accent-ink: oklch(14% 0.02 40);
-  --color-focus: oklch(76% 0.19 56);
-  --color-heat-0: oklch(12% 0.012 40);
-  --color-heat-1: oklch(22% 0.07 22);
-  --color-heat-2: oklch(40% 0.16 27);
-  --color-heat-3: oklch(60% 0.21 36);
-  --color-heat-4: oklch(76% 0.19 56);
-  --color-heat-5: oklch(89% 0.14 78);
+  --color-paper: oklch(12.5% 0.012 255);
+  --color-paper-2: oklch(17% 0.016 255);
+  --color-paper-3: oklch(22% 0.02 255);
+  --color-ink: oklch(97% 0.005 250);
+  --color-ink-2: oklch(86% 0.012 250);
+  --color-muted: oklch(72% 0.02 250);
+  --color-rule: oklch(96% 0.01 250 / 0.12);
+  --color-accent: oklch(58% 0.2 258);
+  --color-accent-ink: oklch(99% 0.005 250);
+  --color-focus: oklch(78% 0.14 235);
+  --color-heat-0: oklch(11% 0.02 255);
+  --color-heat-1: oklch(22% 0.07 255);
+  --color-heat-2: oklch(36% 0.12 250);
+  --color-heat-3: oklch(54% 0.12 225);
+  --color-heat-4: oklch(68% 0.12 205);
+  --color-heat-5: oklch(82% 0.1 195);
   --color-device: oklch(15% 0.01 260);
   --color-device-2: oklch(11% 0.01 260);
   --color-device-edge: oklch(30% 0.01 260);
+  --color-sky-0: oklch(10% 0.02 262);
+  --color-sky-1: oklch(19% 0.07 258);
+  --color-sky-2: oklch(34% 0.1 238);
+  --color-sky-3: oklch(55% 0.1 208);
+  --color-sky-4: oklch(68% 0.1 200);
+  --color-floor: oklch(8% 0.01 250);
   --glow: 1;
 
-  --font-display: "Boska", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
-  --radius-card: 28px;
+  --radius-card: 24px;
   --radius-well: 16px;
-  --shadow-card: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5);
+  --shadow-card: 0 50px 90px -30px oklch(5% 0.01 250 / 0.6);
 
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-display: clamp(2.75rem, 5.2vw + 1rem, 5.5rem);
   --text-display--line-height: 1.02;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
   --text-display-s--line-height: 1.04;
@@ -48,22 +54,6 @@
 
   --animate-bob: bob 7s var(--ease-in-out) infinite alternate;
   --animate-blink: blink 1s steps(2) infinite;
-}
-
-/* The light look: warm paper, dark ink, a deeper ember so white letters on it stay readable. */
-[data-theme="light"] {
-  --color-paper: oklch(97.5% 0.012 80);
-  --color-paper-2: oklch(94.8% 0.016 78);
-  --color-paper-3: oklch(91% 0.02 75);
-  --color-ink: oklch(20% 0.02 40);
-  --color-ink-2: oklch(33% 0.025 45);
-  --color-muted: oklch(46% 0.03 50);
-  --color-rule: oklch(20% 0.02 40 / 0.13);
-  --color-accent: oklch(58% 0.19 42);
-  --color-accent-ink: oklch(99% 0.01 80);
-  --color-focus: oklch(50% 0.19 45);
-  --shadow-card: 0 40px 70px -28px oklch(30% 0.04 40 / 0.35);
-  --glow: 0.45;
 }
 
 @keyframes bob { from { translate: 0 -7px; } to { translate: 0 9px; } }
@@ -86,11 +76,20 @@
   body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
   ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
   :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; font-synthesis: none; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: -0.035em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
   p { margin: 0; text-wrap: pretty; }
   code, kbd { font-family: var(--font-mono); font-size: 0.88em; padding: 2px 8px; border-radius: 6px; background: var(--color-paper-3); }
   a { text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 }
+
+/* The hero: a dark sky that warms to a teal horizon, a hard line, then a black floor. */
+.hero-sky {
+  --floor: 96px;
+  background:
+    radial-gradient(60% 30% at 50% calc(100% - var(--floor)), color-mix(in oklab, var(--color-sky-4) 34%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-sky-0) 0%, var(--color-sky-1) 34%, var(--color-sky-2) 62%, var(--color-sky-3) calc(100% - var(--floor) - 40px), var(--color-sky-4) calc(100% - var(--floor)), var(--color-floor) calc(100% - var(--floor)), var(--color-floor) 100%);
+}
+.hero-sky::after { content: ""; position: absolute; inset: calc(100% - var(--floor)) 0 0; z-index: -1; background: radial-gradient(60% 100% at 50% 0%, color-mix(in oklab, var(--color-sky-3) 26%, transparent), transparent 75%); pointer-events: none; }
 
 /* The depth scene. Only transform and opacity move. */
 .rig { transform-style: preserve-3d; transform: rotateY(calc(-12deg + var(--mx, 0) * 8deg)) rotateX(calc(6deg + var(--my, 0) * -6deg)); will-change: transform; }
