@@ -139,7 +139,9 @@ def choose_monitor(monitors: list[dict], wanted: str = "") -> dict | None:
 
 
 def projector_command(browser: Path, url: str, profile: Path, monitor: dict | None) -> list[str]:
-    command = [str(browser), f"--app={url}", f"--user-data-dir={profile}", *PROJECTOR_FLAGS, "--start-fullscreen"]
+    # Kiosk, not plain full screen: no "move the mouse to the top to exit" message and no
+    # browser bar. Esc is handled by the page itself and closes the screen.
+    command = [str(browser), f"--app={url}", f"--user-data-dir={profile}", *PROJECTOR_FLAGS, "--kiosk", "--edge-kiosk-type=fullscreen"]
     if monitor:
         # A point well inside the monitor, so the window opens there whatever the text scaling.
         command += [f"--window-position={monitor['x'] + 60},{monitor['y'] + 60}", "--window-size=800,600"]

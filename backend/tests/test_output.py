@@ -24,14 +24,15 @@ def test_a_chosen_monitor_wins_and_a_missing_one_falls_back():
 def test_the_live_screen_opens_full_screen_on_its_monitor():
     command = projector_command(Path("edge.exe"), "http://localhost:8000/display", Path("profile"), SIDE)
     assert "--app=http://localhost:8000/display" in command
-    assert "--start-fullscreen" in command
+    assert "--kiosk" in command
+    assert "--start-fullscreen" not in command
     assert "--window-position=1980,60" in command  # inside the second monitor
     assert any(part.startswith("--user-data-dir=") for part in command)
 
 
 def test_the_live_screen_without_a_known_monitor_is_still_full_screen():
     command = projector_command(Path("edge.exe"), "http://localhost:8000/display", Path("profile"), None)
-    assert "--start-fullscreen" in command
+    assert "--kiosk" in command
     assert not any(part.startswith("--window-position") for part in command)
 
 
