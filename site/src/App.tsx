@@ -4,6 +4,7 @@ import AiAssistant from "./pages/AiAssistant";
 import Download from "./pages/Download";
 import Home from "./pages/Home";
 import QuickStart from "./pages/QuickStart";
+import Requirements from "./pages/Requirements";
 import Support from "./pages/Support";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/download" element={<Download />} />
           <Route path="/quick-start" element={<QuickStart />} />
           <Route path="/ai-assistant" element={<AiAssistant />} />
+          <Route path="/requirements" element={<Requirements />} />
           <Route path="/support" element={<Support />} />
           <Route path="*" element={<Home />} />
         </Routes>
