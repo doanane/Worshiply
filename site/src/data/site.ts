@@ -1,6 +1,6 @@
 export const REPO = "https://github.com/doanane/Worshiply";
 export const VERSION = "1.22.1";
-export const SHA256 = "7b34a8214f9c9d2e4d0be2059bec75be46a87ac4e28ee7d171d486dee9c106f5";
+export const SHA256 = "6867a4c98ec1810c82ed25118b3a2469f18c9a0fbc5ac0a5b2683bfcfe4d1f39";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
 export type Platform = {
