@@ -21,6 +21,7 @@ from app.library.catalog import Catalog, Entry
 from app.library.matching import STRONG, best_line, clean_title, confidence, score_match
 from app.library.normalize import compact, normalize
 from app.library.timing import parse_lrc
+from app.listening.lyric_sources import has_title
 
 USER_AGENT = "Worshiply/0.2 (church lyrics projection app)"
 LRCLIB = "https://lrclib.net/api/search"
@@ -161,7 +162,9 @@ class OnlineFinder:
         catalog: Catalog | None = None,
         web: Callable[[str], list[str]] = web_titles,
         sites: Any = None,
+        lyric_sources: Any = None,
     ) -> None:
+        self._lyric_sources = lyric_sources  # more lyrics websites; None leaves them out
         self._sites = sites  # gospel lyrics websites; None leaves them out
         self._get = get
         self._post = post
@@ -215,6 +218,9 @@ class OnlineFinder:
                 found += self._lrclib(" ".join(text.split()))
                 found += self._by_line(text, gospel(found))
                 found += self._from_sites(text, problems)
+                if self._lyric_sources and not has_title(text, found):
+                    # The free sites lack the song named: try the other lyrics websites.
+                    found += self._lyric_sources.find(text)
                 if not gospel(found) and len(normalize(text).split()) > 3:
                     # Words from inside a song: its title may be among them.
                     self._try_queries(text, phrase_queries(text), found, gospel)

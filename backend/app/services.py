@@ -26,6 +26,7 @@ from app.library.songs import SongStore, import_seed_files
 from app.library.timing import TimingStore
 from app.listening.gospel import GospelDownload
 from app.listening.online import OnlineFinder
+from app.listening.lyric_sources import LyricSources
 from app.listening.sites import SiteFinder
 from app.assistant import Assistant
 from app.listening.fingerprint import FingerprintStore
@@ -105,7 +106,9 @@ class Services:
         self.catalog = Catalog(catalog_file)
         # The lyrics websites are read only in the real app, never in tests.
         sites = SiteFinder() if catalog_file else None
-        self.online = OnlineFinder(catalog=self.catalog, sites=sites)
+        self.online = OnlineFinder(
+            catalog=self.catalog, sites=sites, lyric_sources=LyricSources() if catalog_file else None
+        )
         self.gospel = GospelDownload(
             self.catalog, self.online, self.songs, self.hub, data_dir, self.timing
         )

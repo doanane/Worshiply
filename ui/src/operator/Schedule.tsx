@@ -225,11 +225,11 @@ export function Schedule({ onNew, onOpenEditor, onOpenMessageEditor }: {
   };
 
   /** The song row the pointer is in the middle of, where a dropped picture becomes its background. */
-  const songUnder = (event: DragEvent) => {
+  const songUnder = (event: DragEvent, anywhere = false) => {
     const row = (event.target as Element).closest?.<HTMLElement>("#setlist-items .item");
     if (!row || !setlist) return null;
     const box = row.getBoundingClientRect();
-    const middle = event.clientY > box.top + box.height * 0.25 && event.clientY < box.bottom - box.height * 0.25;
+    const middle = anywhere || (event.clientY > box.top + box.height * 0.25 && event.clientY < box.bottom - box.height * 0.25);
     const item = setlist.items.find((i) => i.id === row.dataset.id);
     return middle && item?.kind === "song" ? item : null;
   };
@@ -252,6 +252,21 @@ export function Schedule({ onNew, onOpenEditor, onOpenMessageEditor }: {
       item: ["Move here", (id, event) => move(id, indexAt(event))],
       song: ["Add to schedule", (id, event) => void op.schedule([{ song_id: id }], indexAt(event))],
       verse: ["Add to schedule", (ref, event) => void verses.schedule(JSON.parse(ref) as VerseRef, indexAt(event))],
+      theme: [
+        "Use theme",
+        (id, event) => {
+          // Dropped on a song, Bible passage or presentation: it takes this look.
+          const target = songUnder(event, true);
+          const theme = op.themes.find((t) => t.id === id);
+          if (!target || !theme) return toast("Drop the theme on a song, Bible passage or presentation.", true);
+          void attempt(async () => {
+            await api("PATCH", `/songs/${target.song_id}/style`, { theme_id: theme.is_default ? null : theme.id });
+            op.bumpSongs();
+            if (op.song?.id === target.song_id) await op.previewSong(target.song_id!);
+            toast(`“${theme.name}” applied to “${target.title}”.`);
+          });
+        },
+      ],
       media: [
         "Add to schedule",
         (id, event) => {
@@ -270,7 +285,7 @@ export function Schedule({ onNew, onOpenEditor, onOpenMessageEditor }: {
           setOpened(new Set(setlist.items.filter((i) => i.song_id).map((i) => i.id)));
         }
         const { row, after } = place(event);
-        if (kind === "media" && songUnder(event)) setMarked({ id: row!.dataset.id!, at: "on" });
+        if ((kind === "media" && songUnder(event)) || (kind === "theme" && songUnder(event, true))) setMarked({ id: row!.dataset.id!, at: "on" });
         else setMarked(row ? { id: row.dataset.id!, at: after ? "after" : "before" } : null);
       },
       leave: () => {
