@@ -44,6 +44,19 @@ export function songQuery(text: string) {
   );
 }
 
+const plainWords = (text: string) =>
+  text.toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, " ").replace(/&/g, " and ").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+const STOP = new Set(["the", "a", "an", "and", "of", "live"]);
+
+/** True if a result's title is made only of words the person typed: it is the song asked for, not another by the same singer. */
+export function titleTyped(title: string, typed: string) {
+  const asked = new Set(plainWords(typed));
+  const words = plainWords(title).filter((w) => !STOP.has(w));
+  return words.length > 0 && words.every((w) => asked.has(w));
+}
+
+const sameSong = (a: Found, b: Found) => `${a.title}|${a.artist ?? ""}`.toLowerCase() === `${b.title}|${b.artist ?? ""}`.toLowerCase();
+
 const firstLines = (lyrics?: string) =>
   (lyrics || "").split("\n").map((l) => l.trim()).filter((l) => l && !/^\[.*\]$/.test(l)).slice(0, 3);
 
@@ -51,7 +64,7 @@ type Card =
   | { id: number; question: string; state: "waiting" }
   | { id: number; question: string; state: "bad"; message: string }
   | { id: number; question: string; state: "answer"; text: string; done: boolean; seconds: number | null }
-  | { id: number; question: string; state: "songs"; found: Found[]; seconds: number }
+  | { id: number; question: string; state: "songs"; found: Found[]; seconds: number; audd?: boolean }
   | { id: number; question: string; state: "none" };
 
 /** The AI Assistant: ask for slide-ready words, or find a real song. */
@@ -100,9 +113,22 @@ export function AssistantTab() {
   async function findSong(question: string, id: number) {
     const started = performance.now();
     try {
-      const answer = await api<{ results: Found[] }>("POST", "/online/search", { text: songQuery(question), source: "all" });
-      const found = answer.results.filter((r) => r.lyrics || r.song_id).slice(0, 5);
-      update(id, (c) => (found.length ? { id, question: c.question, state: "songs", found, seconds: (performance.now() - started) / 1000 } : { id, question: c.question, state: "none" }));
+      const text = songQuery(question);
+      const answer = await api<{ results: Found[]; audd?: boolean }>("POST", "/online/search", { text, source: "all" });
+      let results = answer.results;
+      // The free sites often lack the exact song. With the church's AudD token, ask it once, as the Online tab's button does.
+      let asked = false;
+      if (answer.audd && !results.some((r) => titleTyped(r.title, text))) {
+        try {
+          const more = await api<{ results: Found[] }>("POST", "/online/search", { text, source: "online", paid: true });
+          asked = true;
+          results = [...more.results, ...results.filter((r) => !more.results.some((m) => sameSong(m, r)))];
+        } catch {
+          // AudD did not answer; the free results still stand.
+        }
+      }
+      const found = results.filter((r) => r.lyrics || r.song_id).slice(0, 5);
+      update(id, (c) => (found.length ? { id, question: c.question, state: "songs", found, seconds: (performance.now() - started) / 1000, audd: asked } : { id, question: c.question, state: "none" }));
     } catch (error) {
       update(id, (c) => ({ id, question: c.question, state: "bad", message: error instanceof Error ? error.message : "Could not search." }));
     }
@@ -269,7 +295,7 @@ export function AssistantTab() {
                         </div>
                       ))}
                     </div>
-                    <div className="ai-actions"><span className="ai-time">{card.seconds.toFixed(1)} s</span></div>
+                    <div className="ai-actions"><span className="ai-time">{card.seconds.toFixed(1)} s</span>{card.audd && <span className="ai-time"> · Checked with AudD (1 request)</span>}</div>
                   </>
                 )}
               </div>
