@@ -6,13 +6,17 @@ import { Reveal } from "./Reveal";
 
 type Counts = { total: number; windows: number; mac: number; linux: number };
 const KEY = "worshiply-downloads";
+const MAX_AGE = 2 * 60 * 1000; // refetch after two minutes
 const API = `https://api.github.com/repos/${REPO.split("github.com/")[1]}/releases?per_page=100`;
 
 /** Real download counts from the GitHub releases, summed over every version. */
 async function load(): Promise<Counts | null> {
   try {
     const cached = sessionStorage.getItem(KEY);
-    if (cached) return JSON.parse(cached) as Counts;
+    if (cached) {
+      const saved = JSON.parse(cached) as { at?: number; counts?: Counts };
+      if (saved.counts && saved.at && Date.now() - saved.at < MAX_AGE) return saved.counts;
+    }
     const reply = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
     if (!reply.ok) return null;
     const releases = (await reply.json()) as { assets: { name: string; download_count: number }[] }[];
@@ -26,7 +30,7 @@ async function load(): Promise<Counts | null> {
         else continue;
         counts.total += n;
       }
-    sessionStorage.setItem(KEY, JSON.stringify(counts));
+    sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), counts }));
     return counts;
   } catch {
     return null;
