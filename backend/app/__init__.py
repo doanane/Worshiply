@@ -1,3 +1,3 @@
 """Worshiply: song lyrics and media on the screen for churches."""
 
-__version__ = "1.22.1"
+__version__ = "1.22.2"

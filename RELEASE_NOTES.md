@@ -1,3 +1,9 @@
+## What's new in 1.22.2
+
+- **Drag a theme onto the schedule.** Drop a theme from the Themes tab on a song, a Bible passage or a presentation in the schedule, and it takes that look at once.
+- **Easier-to-read library tabs.** The tab you are on is raised and lighter, like a folder tab, and the others are plain words.
+- **More places to find lyrics online.** When the usual sites do not have the song you typed, Worshiply also looks at NetEase, LyricsMania and Paroles.net, and shows the first one that has the words.
+
 ## What's new in 1.22.1
 
 - **Make your own presentation.** In the presentation editor, add pictures and videos from this computer or from the Media tab, and place them anywhere on a slide: drag to move, drag the edges to resize, make them see-through, or fill the box. Text boxes and shapes work as before. **New presentation** now offers a blank presentation first.
