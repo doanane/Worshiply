@@ -11,7 +11,7 @@ import type { ThemeRow } from "./types";
 const SAMPLES = {
   song: ["Yɛda wo ase, Awurade", "Great is Your faithfulness"],
   scripture: ["For God so loved the world, that he gave his only begotten Son", "John 3:16 (KJV)"],
-  presentation: ["Welcome", "Sunday Service"],
+  presentation: ["Welcome", "Church Service"],
 };
 type Kind = keyof typeof SAMPLES;
 type Sort = { by: "made" | "title" | "date"; desc: boolean };

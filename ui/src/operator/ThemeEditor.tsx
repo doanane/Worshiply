@@ -11,7 +11,7 @@ import type { ThemeRow } from "./types";
 const SAMPLES: Record<string, string[]> = {
   song: ["Yɛda wo ase, Awurade", "Great is Your faithfulness"],
   scripture: ["In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep.", "Genesis 1:1-2 (KJV)"],
-  presentation: ["Welcome", "Sunday Service"],
+  presentation: ["Welcome", "Church Service"],
 };
 const USUAL: Box = { x: 5, y: 6, w: 90, h: 88 };
 const LEAST = 8; // the smallest the box may be, in percent
