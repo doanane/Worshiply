@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useState, type FormEvent } from "react";
 import { api } from "./api";
 import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogState";
@@ -241,14 +241,12 @@ export function VideoHelpDialog() {
     <Dialog id="video-help" open={open} onClose={dialogs.close}>
       <h2>Video troubleshooting</h2>
       <p>Worshiply plays videos with the browser it runs in. This is what it can play on this computer:</p>
-      <table>
-        <tbody>
-          {results.map(([name, answer]) => (
-            <tr key={name}><td>{name}</td><td>{answer ? "Plays" : "Not on this computer"}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <dl>
+      <dl className="keys">
+        {results.map(([name, answer]) => (
+          <Fragment key={name}><dt>{name}</dt><dd>{answer ? "Plays" : "Not on this computer"}</dd></Fragment>
+        ))}
+      </dl>
+      <dl className="tips">
         <dt>A video stays black or has no sound</dt>
         <dd>Convert it to MP4 (H.264 and AAC), which every computer plays. HandBrake, a free program, does this with its Fast 1080p30 setting. Then add the new file in the Media tab.</dd>
         <dt>A video stutters on the projector</dt>
