@@ -46,7 +46,12 @@ Type: files; Name: "{autodesktop}\Nnwom.lnk"
 [Files]
 Source: "..\build\dist\Worshiply\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
+[INI]
+; A link to the website, kept next to the program and in the Start menu.
+Filename: "{app}\Worshiply website.url"; Section: "InternetShortcut"; Key: "URL"; String: "https://worshiply.g0v.workers.dev"
+
 [Icons]
+Name: "{autoprograms}\Worshiply website"; Filename: "{app}\Worshiply website.url"
 Name: "{autoprograms}\Worshiply"; Filename: "{app}\Worshiply.exe"
 Name: "{autoprograms}\Worshiply songs and backups"; Filename: "{code:DataFolder}"
 Name: "{autodesktop}\Worshiply"; Filename: "{app}\Worshiply.exe"; Tasks: desktopicon
@@ -68,6 +73,7 @@ Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs\shell\open\command"; Value
 
 [Run]
 Filename: "{app}\Worshiply.exe"; Description: "Open Worshiply"; Flags: nowait postinstall skipifsilent
+Filename: "https://worshiply.g0v.workers.dev"; Description: "Visit the Worshiply website for guides and help"; Flags: shellexec postinstall skipifsilent unchecked
 
 [Code]
 { Songs stay in the old Nnwom folder on a laptop that already has one. }
