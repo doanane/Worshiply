@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogState";
 import { Icon } from "./icons";
+import { openSite } from "./site";
 
 const SEEN = "nnwom-tour-done";
 
@@ -92,6 +93,7 @@ export function Tour() {
         </div>
         <div className="tour-bar">
           <button id="tour-skip" type="button" onClick={finish}>Skip</button>
+          <button id="tour-site" type="button" title="Guides and help on the Worshiply website" onClick={() => openSite()}>Website</button>
           <div id="tour-dots" className="tour-dots">
             {STEPS.map((step, n) => (
               <button key={step.title} type="button" className={`dot${n === at ? " on" : ""}`} title={step.title} aria-label={`${n + 1}: ${step.title}`} onClick={() => go(n)} />

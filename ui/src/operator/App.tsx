@@ -14,7 +14,7 @@ import { ScriptureListener } from "./ScriptureListener";
 import { VerseDialog } from "./VerseDialog";
 import { OptionsDialog } from "./OptionsDialog";
 import { AlertsDialog, SimpleAlertDialog } from "./AlertsDialog";
-import { CountdownDialog, HelpDialog, LogDialog, RemoteDialog } from "./SmallDialogs";
+import { CountdownDialog, HelpDialog, LogDialog, RemoteDialog, VideoHelpDialog } from "./SmallDialogs";
 import { SongEditor } from "./SongEditor";
 import { ThemeEditor } from "./ThemeEditor";
 import type { ThemeRow } from "./types";
@@ -114,6 +114,7 @@ function Screen() {
       <RemoteDialog />
       <LogDialog />
       <HelpDialog />
+      <VideoHelpDialog />
       <Tour />
       <SongEditor open={editing !== null} songId={editing?.id ?? null} onClose={() => setEditing(null)} />
       <ThemeEditor open={themeEditing !== null} theme={themeEditing?.theme ?? null} kind={themeEditing?.kind} onClose={() => setThemeEditing(null)} />
