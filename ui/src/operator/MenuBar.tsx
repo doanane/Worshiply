@@ -1,3 +1,4 @@
+import { openSite } from "./site";
 import { useAudio } from "./audio";
 import { useUi } from "./uiState";
 import { useDialogs } from "./dialogState";
@@ -91,6 +92,13 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onScreen2, screen2O
         return [
           { label: "Worshiply Help", action: () => dialogs.open("help") },
           { label: "Show Getting Started…", action: () => dialogs.open("tour") },
+          { label: "Quick Start Guide Online", action: () => openSite("/quick-start") },
+          LINE,
+          { label: "Video Troubleshooting…", action: () => dialogs.open("video") },
+          { label: "AI Assistant Setup Guide", action: () => openSite("/ai-assistant") },
+          LINE,
+          { label: "Worshiply Website", action: () => openSite() },
+          { label: "Get Support Online", action: () => openSite("/support") },
           LINE,
           {
             label: "Check for Updates…",
