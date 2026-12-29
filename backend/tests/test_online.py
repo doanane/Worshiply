@@ -7,7 +7,7 @@ import pytest
 
 from app.core.db import _MIGRATIONS, Database
 from app.listening import online
-from app.listening.online import OnlineError, OnlineFinder, phrase_queries
+from app.listening.online import OnlineFinder, phrase_queries
 from tests.conftest import add_song, command
 
 LYRICS = "Golden harvest in the valley\nGather all your people\n\nSing a new morning"
@@ -15,24 +15,18 @@ ITEM = {"trackName": "Golden Harvest", "artistName": "Ama", "plainLyrics": LYRIC
 
 
 class Services:
-    """Pretend LRCLIB and AudD, remembering what was asked."""
+    """Pretend LRCLIB, remembering what was asked."""
 
-    def __init__(self, lrclib=None, audd=None, recognised=None):
+    def __init__(self, lrclib=None):
         self.lrclib = lrclib if lrclib is not None else {"golden harvest": [ITEM]}
-        self.audd, self.recognised = audd, recognised
         self.asked: list[str] = []
 
     def get(self, url, params):
-        if "audd" in url:
-            return self.audd
         self.asked.append(params["q"])
         return self.lrclib.get(params["q"].lower(), [])
 
-    def post(self, url, fields, audio):
-        return self.recognised
-
     def finder(self) -> OnlineFinder:
-        return OnlineFinder(self.get, self.post, pause=lambda _: None)
+        return OnlineFinder(self.get, pause=lambda _: None)
 
 
 def test_typed_title_and_singer():
@@ -56,17 +50,6 @@ def test_equal_matches_keep_the_service_order():
     services = Services({"gather all your": [known, obscure]})
     results = services.finder().search("gather all your")["results"]
     assert [r["title"] for r in results] == ["A Very Well Known Long Title", "Odd"]
-
-
-def test_uploaded_names_are_tidied_and_merged():
-    upload = {**ITEM, "trackName": "Ama - Golden Harvest", "artistName": "Ama - Topic"}
-    recognised = {
-        "status": "success",
-        "result": {"title": "Golden Harvest", "artist": "Ama"},
-    }
-    services = Services({"golden harvest ama": [upload, ITEM]}, recognised=recognised)
-    [result] = services.finder().recognize(b"", "t")["results"]
-    assert (result["title"], result["artist"]) == ("Golden Harvest", "Ama")
 
 
 def test_heard_words_find_a_song_through_its_title():
@@ -98,78 +81,6 @@ def test_phrase_queries():
     queries = phrase_queries("way maker you are way maker here working way maker")
     assert queries[0] == "way maker"
     assert len(queries) <= 6
-
-
-def test_audd_token_searches_inside_lyrics():
-    audd = {
-        "status": "success",
-        "result": [{"title": "Golden Harvest", "artist": "Ama", "lyrics": LYRICS}],
-    }
-    finder = Services({}, audd=audd).finder()
-    [result] = finder.search("gather all your people", token="t")["results"]
-    assert result["source"] == "AudD"
-
-
-def test_audd_gets_only_the_newest_heard_words():
-    asked = []
-
-    def get(url, params):
-        if "audd" in url:
-            asked.append(params["q"])
-            return {"status": "success", "result": []}
-        return []
-
-    heard = " ".join(f"w{n}" for n in range(40))
-    OnlineFinder(get, pause=lambda _: None).search(heard, heard=True, token="t")
-    assert asked == [" ".join(f"w{n}" for n in range(26, 40))]
-
-
-def test_audd_refusal_is_reported_and_lrclib_still_used():
-    audd = {"status": "error", "error": {"error_message": "wrong token"}}
-    answer = Services(audd=audd).finder().search("golden harvest", token="bad")
-    assert answer["problems"] == ["AudD: wrong token"]
-    assert answer["results"]
-
-
-def test_unclear_sound_is_explained_briefly():
-    refusal = {
-        "status": "error",
-        "error": {
-            "error_message": "Recognition failed: there's been a problem with "
-            "creating an audio fingerprint. Keep in mind that you should send only "
-            "audio files."
-        },
-    }
-    finder = Services(recognised=refusal).finder()
-    with pytest.raises(OnlineError, match="^The sound was not clear enough"):
-        finder.recognize(b"", "t")
-
-
-def test_recognise_a_recording():
-    recognised = {
-        "status": "success",
-        "result": {"title": "Golden Harvest", "artist": "Ama"},
-    }
-    services = Services({"golden harvest ama": [ITEM]}, recognised=recognised)
-    [result] = services.finder().recognize(b"RIFF", "t")["results"]
-    assert result["confidence"] == "recording"
-    assert result["lyrics"] == LYRICS
-
-
-def test_recognised_but_no_lyrics():
-    recognised = {"status": "success", "result": {"title": "Rare", "artist": "Kofi"}}
-    answer = Services({}, recognised=recognised).finder().recognize(b"", "t")
-    assert answer["results"] == []
-    assert "Rare" in answer["problems"][0]
-
-
-def test_nothing_recognised_and_no_token():
-    services = Services(recognised={"status": "success", "result": None})
-    answer = services.finder().recognize(b"", "t")
-    assert answer["results"] == []
-    assert "did not recognise" in answer["problems"][0]
-    with pytest.raises(OnlineError):
-        services.finder().recognize(b"", "")
 
 
 @pytest.mark.parametrize(
@@ -280,37 +191,6 @@ def test_heard_words_also_search_saved_songs(client, services):
     assert (first["source"], first["song_id"]) == ("Your songs", saved["id"])
 
 
-def test_free_searches_do_not_use_audd(client, app):
-    used = []
-
-    def get(url, params):
-        used.append("audd" in url)
-        return {"status": "success", "result": []} if "audd" in url else []
-
-    app.state.services.online = OnlineFinder(get, pause=lambda _: None)
-    client.patch("/api/settings", json={"audd_token": "t"})
-    body = {"text": "golden harvest valley", "heard": True, "paid": False}
-    client.post("/api/online/search", json=body)
-    assert used and not any(used)
-    client.post("/api/online/search", json={**body, "paid": True})
-    assert any(used)
-
-
-def test_nothing_goes_to_audd_unless_asked(client, app):
-    used = []
-
-    def get(url, params):
-        used.append("audd" in url)
-        return {"status": "success", "result": []} if "audd" in url else []
-
-    app.state.services.online = OnlineFinder(get, pause=lambda _: None)
-    client.patch("/api/settings", json={"audd_token": "t"})
-    answer = client.post("/api/online/search", json={"text": "golden harvest"})
-    assert answer.json()["audd"] is True
-    client.post("/api/online/search", json={"text": "yeda wo ase", "heard": True})
-    assert used and not any(used)
-
-
 @pytest.mark.parametrize(
     "typed",
     ["Aseda", "aseda ama", "yeda wo ase", "um yeda wo ase awurade wo ye osoro"],
@@ -339,22 +219,12 @@ def test_online_source_leaves_saved_songs_out(client, services):
     assert all(r["source"] != "Your songs" for r in answer["results"])
 
 
-def test_recognise_route(client, services):
-    assert client.post("/api/listen/recognize", content=b"junk").status_code == 422
-    clip = b"RIFF\x00\x00\x00\x00WAVEfmt "
-    response = client.post("/api/listen/recognize", content=clip)
-    assert response.status_code == 502
-    assert "token" in response.json()["detail"]
-
-
-def test_token_is_never_sent_to_other_screens(client):
-    client.patch("/api/settings", json={"audd_token": "secret123"})
-    with client.websocket_connect("/ws") as socket:
-        socket.send_json({"type": "get_state"})
-        assert "secret123" not in socket.receive_text()
-    assert client.patch("/api/settings", json={"audd_token": ""}).json()[
-        "audd_token"
-    ] == ("")
+def test_audd_is_gone(client):
+    assert client.post("/api/listen/recognize", content=b"junk").status_code in (404, 405)
+    assert "audd_token" not in client.get("/api/settings").json()
+    assert "audd" not in client.get("/api/listen/engines").json()
+    answer = client.post("/api/online/search", json={"text": "golden harvest"}).json()
+    assert "audd" not in answer
 
 
 def test_old_database_is_upgraded_and_keeps_songs(tmp_path, monkeypatch):

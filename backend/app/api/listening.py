@@ -23,7 +23,7 @@ from app.listening.online import MIN_HEARD_SCORE
 from app.presentation.live import SHOW
 from app.services import Services, ServicesDep
 
-MAX_AUDIO_BYTES = 10 * 1024 * 1024  # AudD's limit
+MAX_AUDIO_BYTES = 10 * 1024 * 1024
 MOST_SAVED = 5
 RECORDING_BYTES = 40 * 1024 * 1024  # 10 minutes of 11 kHz sound, with room to spare
 
@@ -129,19 +129,16 @@ def _clear_winner(results: list[dict]) -> None:
 
 @router.post("/online/search")
 def online_search(body: OnlineSearch, s: ServicesDep):
-    token = s.settings.get("audd_token")
     saved = [] if body.source == "online" else _saved_songs(s, body.text, body.heard)
     if body.source == "saved":
         answer = {"results": [], "problems": []}
     else:
-        spend = token if body.paid else ""
         answer = s.online.search(
-            body.text, body.heard, spend, _known_singers(s), body.everything
+            body.text, body.heard, _known_singers(s), body.everything
         )
     answer["results"] = saved + answer["results"]
     if body.heard:
         _clear_winner(answer["results"])
-    answer["audd"] = bool(token)  # whether "Ask AudD" can be offered
     return answer
 
 
@@ -204,7 +201,6 @@ def listen_engines(s: ServicesDep):
     return {
         "engine": "whisper" if use_whisper else "browser",
         "whisper_installed": installed,
-        "audd": bool(s.settings.get("audd_token")),
         "recordings": s.fingerprints.count(),
         "mic": s.settings.get("listen_mic"),
         # Edge's speech service is the more accurate one when online.
@@ -235,15 +231,6 @@ async def transcribe(request: Request, s: ServicesDep):
         s.whisper.transcribe, clip, None if language == "auto" else language
     )
     return {"text": text}
-
-
-@router.post("/listen/recognize")
-async def recognize(request: Request, s: ServicesDep):
-    """Name a recording with AudD (optional, needs the church's token)."""
-    clip = await _sound_clip(request)
-    return await run_in_threadpool(
-        s.online.recognize, clip, s.settings.get("audd_token")
-    )
 
 
 def _saved_result(s: Services, song_id: str, votes: int) -> dict:

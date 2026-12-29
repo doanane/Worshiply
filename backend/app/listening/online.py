@@ -1,8 +1,6 @@
 """Finding songs on the internet. Used only when the operator asks.
 
 LRCLIB (free, no account) searches titles and artists and returns lyrics.
-AudD (needs the church's own token) searches by words inside the lyrics, and
-recognises a short sound clip of a recording.
 """
 
 import html
@@ -12,7 +10,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import uuid
 from collections import Counter
 from collections.abc import Callable
 from typing import Any
@@ -25,13 +22,11 @@ from app.listening.lyric_sources import has_title
 
 USER_AGENT = "Worshiply/0.2 (church lyrics projection app)"
 LRCLIB = "https://lrclib.net/api/search"
-AUDD = "https://api.audd.io/"
 TIMEOUT = 12
 MAX_QUERIES = 6
 MAX_RESULTS = 12
 MAX_LISTED = 3  # catalog songs looked up for one search
 MIN_HEARD_SCORE = 50
-AUDD_HEARD_WORDS = 14
 WEB = "https://lite.duckduckgo.com/lite/"  # finds songs by a line of their words
 WEB_AGENT = "Mozilla/5.0 (compatible; Worshiply church lyrics projection app)"
 MAX_WEB_QUERIES = 5
@@ -75,30 +70,6 @@ def _open(request: urllib.request.Request) -> Any:
 def get_json(url: str, params: dict[str, str]) -> Any:
     request = urllib.request.Request(
         f"{url}?{urllib.parse.urlencode(params)}", headers={"User-Agent": USER_AGENT}
-    )
-    return _open(request)
-
-
-def post_file(url: str, fields: dict[str, str], audio: bytes) -> Any:
-    boundary = uuid.uuid4().hex
-    parts = [
-        f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"'
-        f"\r\n\r\n{value}\r\n".encode()
-        for name, value in fields.items()
-    ]
-    parts.append(
-        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; '
-        f'filename="clip.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()
-        + audio
-        + f"\r\n--{boundary}--\r\n".encode()
-    )
-    request = urllib.request.Request(
-        url,
-        data=b"".join(parts),
-        headers={
-            "User-Agent": USER_AGENT,
-            "Content-Type": f"multipart/form-data; boundary={boundary}",
-        },
     )
     return _open(request)
 
@@ -157,7 +128,6 @@ class OnlineFinder:
     def __init__(
         self,
         get: Callable[[str, dict[str, str]], Any] = get_json,
-        post: Callable[[str, dict[str, str], bytes], Any] = post_file,
         pause: Callable[[float], None] = time.sleep,
         catalog: Catalog | None = None,
         web: Callable[[str], list[str]] = web_titles,
@@ -167,7 +137,6 @@ class OnlineFinder:
         self._lyric_sources = lyric_sources  # more lyrics websites; None leaves them out
         self._sites = sites  # gospel lyrics websites; None leaves them out
         self._get = get
-        self._post = post
         self._web = web
         self._pause = pause
         # With a catalog, only gospel songs are kept.
@@ -178,7 +147,6 @@ class OnlineFinder:
         self,
         text: str,
         heard: bool = False,
-        token: str = "",
         known: frozenset[str] = frozenset(),
         everything: bool = False,
     ) -> dict:
@@ -190,13 +158,6 @@ class OnlineFinder:
         text = plain(text) or text
         found: list[dict] = []
         problems: list[str] = []
-        if token:
-            try:
-                # A short recent piece of heard singing searches best.
-                words = " ".join(text.split()[-AUDD_HEARD_WORDS:]) if heard else text
-                found += self._audd_lyrics(words, token)
-            except OnlineError as error:
-                problems.append(f"AudD: {error}")
 
         def gospel(songs: list[dict]) -> list[dict]:
             if not self._catalog or everything:  # "everything": any kind of song
@@ -377,45 +338,6 @@ class OnlineFinder:
             self._remember(key, _without_copies(theirs or songs)[:2])
         return self._cache[key]
 
-    def recognize(self, audio: bytes, token: str) -> dict:
-        """Name a recording from a short clip, then fetch its lyrics."""
-        if not token:
-            raise OnlineError("Add an AudD token in Settings to recognise recordings.")
-        answer = self._audd_result(self._post(AUDD, {"api_token": token}, audio))
-        if not answer:
-            note = (
-                "AudD did not recognise the sound. It knows released recordings, "
-                "and rarely live singing."
-            )
-            return {"results": [], "problems": [note]}
-        title, artist = str(answer.get("title", "")), str(answer.get("artist", ""))
-        problems: list[str] = []
-        found: list[dict] = []
-        try:
-            found = self._lrclib(f"{title} {artist}") or self._lrclib(title)
-        except OnlineError as error:
-            problems.append(str(error))
-        wanted = compact(clean_title(title))
-        found = [f for f in found if wanted in compact(f["title"])]
-        found.sort(key=lambda f: compact(artist) not in compact(f["artist"]))
-        if not found:
-            problems.append(
-                f"Recognised “{title}” by {artist}, but found no lyrics for it."
-            )
-        results = [
-            {
-                **{k: v for k, v in f.items() if k != "synced"},
-                "score": 100,
-                "confidence": "recording",
-                "line": "",
-                "highlights": [],
-            }
-            for f in _without_copies(found)[:3]
-        ]
-        return {"results": results, "problems": problems}
-
-    # ------------------------------------------------------------ services
-
     def _lrclib(self, query: str) -> list[dict]:
         return self._fetch(("lrclib", repr({"q": query})), {"q": query})
 
@@ -440,38 +362,6 @@ class OnlineFinder:
                 ],
             )
         return self._cache[key]
-
-    def _audd_lyrics(self, text: str, token: str) -> list[dict]:
-        key = ("audd", text)
-        if key not in self._cache:
-            answer = self._audd_result(
-                self._get(f"{AUDD}findLyrics/", {"q": text, "api_token": token})
-            )
-            self._remember(
-                key,
-                [
-                    song
-                    for item in (answer or [])
-                    if isinstance(item, dict)
-                    for song in _song(
-                        "AudD",
-                        item.get("title"),
-                        item.get("artist"),
-                        item.get("lyrics"),
-                    )
-                ],
-            )
-        return self._cache[key]
-
-    def _audd_result(self, answer: Any) -> Any:
-        if isinstance(answer, dict) and answer.get("status") == "success":
-            return answer.get("result")
-        error = answer.get("error") if isinstance(answer, dict) else None
-        message = error.get("error_message") if isinstance(error, dict) else None
-        if "fingerprint" in str(message):
-            # AudD's long answer when it cannot work with the sound.
-            raise OnlineError("The sound was not clear enough to name the recording.")
-        raise OnlineError(str(message or "unexpected answer.")[:300])
 
     def _remember(self, key: tuple[str, str], songs: list[dict]) -> None:
         if len(self._cache) >= 200:
