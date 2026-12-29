@@ -3,6 +3,7 @@ import { api } from "./api";
 import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogState";
 import { today, useOp } from "./store";
+import { openSite, SITE } from "./site";
 import { useToast } from "./Toast";
 
 function secondsUntil(time: string) {
@@ -221,13 +222,60 @@ export function LogDialog() {
   );
 }
 
+const VIDEO_TESTS: [string, string, string][] = [
+  ["MP4 with H.264 and AAC", "video/mp4", 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"'],
+  ["WebM with VP9 and Opus", "video/webm", 'video/webm; codecs="vp9, opus"'],
+  ["WebM with VP8 and Vorbis", "video/webm", 'video/webm; codecs="vp8, vorbis"'],
+  ["MP4 with H.265 (HEVC)", "video/mp4", 'video/mp4; codecs="hvc1.1.6.L93.B0"'],
+  ["MP3 sound", "audio/mpeg", "audio/mpeg"],
+];
+
+/** What this computer can play, and what to do when a video stays black or silent. */
+export function VideoHelpDialog() {
+  const dialogs = useDialogs();
+  const open = dialogs.current === "video";
+  const results = open
+    ? VIDEO_TESTS.map(([name, , type]) => [name, document.createElement("video").canPlayType(type)] as const)
+    : [];
+  return (
+    <Dialog id="video-help" open={open} onClose={dialogs.close}>
+      <h2>Video troubleshooting</h2>
+      <p>Worshiply plays videos with the browser it runs in. This is what it can play on this computer:</p>
+      <table>
+        <tbody>
+          {results.map(([name, answer]) => (
+            <tr key={name}><td>{name}</td><td>{answer ? "Plays" : "Not on this computer"}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <dl>
+        <dt>A video stays black or has no sound</dt>
+        <dd>Convert it to MP4 (H.264 and AAC), which every computer plays. HandBrake, a free program, does this with its Fast 1080p30 setting. Then add the new file in the Media tab.</dd>
+        <dt>A video stutters on the projector</dt>
+        <dd>Use 1080p or smaller. Close other programs, and in Windows turn on the computer&apos;s graphics card for Microsoft Edge under Settings, System, Display, Graphics.</dd>
+        <dt>A video starts with no sound</dt>
+        <dd>The screen asks for one click before it may play sound. Click the live screen once.</dd>
+      </dl>
+      <div className="bar">
+        <button type="button" onClick={() => openSite("/support")}>More help online</button>
+        <span className="spacer" />
+        <button type="button" onClick={dialogs.close}>Close</button>
+      </div>
+    </Dialog>
+  );
+}
+
 /** Short help and the keys. */
 export function HelpDialog() {
   const dialogs = useDialogs();
   return (
     <Dialog id="help" open={dialogs.current === "help"} onClose={dialogs.close}>
       <h2>Help</h2>
-      <p><button id="tour-again" type="button" className="primary" onClick={() => dialogs.open("tour")}>Quick tour</button></p>
+      <p>
+        <button id="tour-again" type="button" className="primary" onClick={() => dialogs.open("tour")}>Quick tour</button>{" "}
+        <button type="button" onClick={() => openSite("/support")}>Get support online</button>
+      </p>
+      <p>Guides and answers: <a href={SITE} target="_blank" rel="noopener noreferrer">{SITE.replace("https://", "")}</a></p>
       <dl>
         <dt>Schedule</dt>
         <dd>Songs, pictures and videos for one service, in order. Double-click to show. The arrow opens a song&apos;s slides.</dd>
