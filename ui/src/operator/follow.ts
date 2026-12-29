@@ -55,7 +55,7 @@ export type FollowView = {
 
 type Timing = { slides: (TimedSlide & { lines: string[] })[]; starts: (number | null)[] | null; source?: string; tempo?: number; delay?: number; per_line?: number };
 type Song = { id: string; slides: Timing["slides"]; synced: (number | null)[] | null | undefined; source?: string; rate: number; delay: number; perLine: number; starts: number[] };
-type Engines = { browser_ok: boolean; whisper_installed: boolean; mic?: string; audd: boolean; recordings: boolean };
+type Engines = { browser_ok: boolean; whisper_installed: boolean; mic?: string; recordings: boolean };
 type Shown = LiveState & { current?: { lines: string[] } | null; next?: { lines: string[] } | null };
 
 const OFF: FollowView = { following: false, paused: false, teaching: false, text: "", level: 0, showLevel: false, label: "", delay: "+0.0s", perLine: "auto", perLineLocked: false, note: "", teachLabel: "Teach it", song: null };

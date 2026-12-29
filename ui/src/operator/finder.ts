@@ -33,8 +33,6 @@ export type FinderView = {
   mics: { value: string; label: string }[];
   micValue: string;
   level: number;
-  auddButton: boolean;
-  auddDisabled: boolean;
   otherButton: boolean;
   otherDisabled: boolean;
 };
@@ -52,8 +50,8 @@ export type FinderHost = {
   blurInput: () => void;
 };
 
-type Engines = { browser_ok: boolean; whisper_installed: boolean; mic?: string; audd: boolean; recordings: boolean };
-type Answer = { results: Result[]; problems: string[]; audd: boolean };
+type Engines = { browser_ok: boolean; whisper_installed: boolean; mic?: string; recordings: boolean };
+type Answer = { results: Result[]; problems: string[] };
 
 export const keyOf = (result: Result | null) => `${result?.song_id ?? ""}|${result?.title}|${result?.artist}`.toLowerCase();
 
@@ -71,8 +69,6 @@ export class Finder {
   private heardAt = 0;
   private heardTimer: number | undefined;
   private problems = new Set<string>();
-  private auddReady = false;
-  private clip: Blob | null = null;
   private message = "";
   private listening = false;
   private micShown = false;
@@ -80,8 +76,6 @@ export class Finder {
   private mics: { value: string; label: string }[] = [];
   private micValue = "";
   private level = 0;
-  private auddButton = false;
-  private auddDisabled = false;
   private otherButton = false;
   private otherDisabled = false;
   private heardText = "";
@@ -112,8 +106,6 @@ export class Finder {
       mics: this.mics,
       micValue: this.micValue,
       level: this.level,
-      auddButton: this.auddButton,
-      auddDisabled: this.auddDisabled,
       otherButton: this.otherButton,
       otherDisabled: this.otherDisabled,
     };
@@ -156,15 +148,7 @@ export class Finder {
     this.chosen = null;
     this.pickedByHand = false;
     this.problems = new Set();
-    this.clip = null;
-    this.auddButton = false;
     this.otherButton = false;
-    this.emit();
-  }
-
-  private offerAudd() {
-    this.auddButton = this.auddReady && Boolean(this.clip || this.searchedText);
-    this.auddDisabled = false;
     this.emit();
   }
 
@@ -174,7 +158,6 @@ export class Finder {
       const answer = await api<Answer>("POST", "/online/search", body);
       if (number !== this.searchNumber) return;
       for (const problem of answer.problems) this.problems.add(problem);
-      this.auddReady = answer.audd;
       this.merge(answer.results);
     } catch (error) {
       if (number === this.searchNumber) this.problems.add((error as Error).message);
@@ -190,28 +173,6 @@ export class Finder {
     const offline = [...this.problems].some((p) => p.startsWith(NO_INTERNET));
     return offline ? "Not in your saved songs. Other songs need the internet." : nothing;
   }
-
-  /** One AudD request: name the recording just heard, or search the typed words. */
-  askAudd = async () => {
-    const number = this.searchNumber;
-    this.auddDisabled = true;
-    this.status("Asking AudD…");
-    if (this.clip) {
-      try {
-        const answer = await api<Answer>("POST", "/listen/recognize", this.clip);
-        if (number !== this.searchNumber) return;
-        for (const problem of answer.problems) this.problems.add(problem);
-        this.merge(answer.results);
-      } catch (error) {
-        if (number === this.searchNumber) this.problems.add((error as Error).message);
-      }
-    } else {
-      await this.search({ text: this.searchedText, source: "online", paid: true }, number);
-    }
-    if (number !== this.searchNumber) return;
-    this.auddButton = false; // asked once; search or listen again to ask again
-    this.status(this.stopListening ? "Listening…" : "");
-  };
 
   searchTyped = async (text: string) => {
     text = text.trim();
@@ -231,7 +192,6 @@ export class Finder {
     if (number !== this.searchNumber) return;
     this.otherButton = true;
     this.otherDisabled = false;
-    this.offerAudd();
     this.status(this.summary("No gospel song found. Try a line from the song, or the title. Lyrics from a website can be brought in with Import (a .lrc or .txt file)."));
   };
 
@@ -319,7 +279,6 @@ export class Finder {
     this.reset();
     this.finishing = false;
     this.heard = this.heardSearched = "";
-    this.auddReady = engines.audd;
     this.heardAt = 0;
     this.searchedText = null;
     const number = ++this.searchNumber;
@@ -345,7 +304,6 @@ export class Finder {
         this.problems.add("Speech service not reachable, so offline listening is used.");
         this.emit();
       },
-      clip: engines.audd,
       // Songs whose recording was given are named from their sound, in seconds.
       onPrint: engines.recordings
         ? async (wav) => {
@@ -359,11 +317,6 @@ export class Finder {
         : undefined,
       transcribe: async (wav) => (await api<{ text: string }>("POST", "/listen/transcribe", wav)).text,
       onWords: (text, final) => this.onWords(text, final, number),
-      onClip: (wav) => {
-        if (number !== this.searchNumber) return;
-        this.clip = wav;
-        this.offerAudd();
-      },
       onUnclear: (faint) => {
         if (number !== this.searchNumber) return;
         this.status(faint ? "Very quiet. Move closer to the microphone, or raise its volume in Windows." : "Listening… sound is arriving, but no clear words yet.");
