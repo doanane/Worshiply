@@ -37,6 +37,7 @@ export const releases: Release[] = [
           "Drag a theme from the Themes tab onto a song, Bible passage or presentation in the schedule and it takes that look.",
           "The library tab you are on is raised and lighter, like a folder tab.",
           "Online lyrics search also looks at NetEase, LyricsMania and Paroles.net when the usual sites do not have the song.",
+          "AudD is removed: no paid service is used any more.",
         ],
       },
     ],
