@@ -267,8 +267,8 @@ Online finding and listening (2026-11-29).
 
 *Proposed during the build; still to be confirmed by the project owner:*
 
-26. **Sources:** LRCLIB (free; searches titles and artists, returns lyrics) and optionally AudD with the church's own token (searches inside lyrics, recognises recordings). Lyrics come from their APIs; web pages are not scraped. AudD's lyrics search is not in its public documentation, so it may stop working or need AudD to enable it.
-27. **Listening** uses the browser's speech recognition (English; needs internet) and, with a token, a 12-second clip for AudD. No new Python dependency.
+26. **Sources:** LRCLIB (free; searches titles and artists, returns lyrics), the gospel lyrics sites, and NetEase, LyricsMania and Paroles.net when the song is not found. AudD was removed (its free trial ended and it is paid).
+27. **Listening** uses the browser's speech recognition (English; needs internet) or Whisper on the laptop. No new Python dependency.
 28. **Nothing goes on screen without the operator choosing it.**
 29. **Shown but unsaved songs** are kept hidden (column `songs.temporary`), so the screen, restart recovery and service log work for them. Saving, editing or adding to a setlist makes them part of the library.
 30. **Copyright** permission for online lyrics is the church's responsibility; the song's credit records that it was found online.
@@ -301,7 +301,7 @@ Presentation-software round (2026-11-29).
 49. **The installer is not code-signed,** so Windows shows a warning the first time. A signing certificate costs money; ask before adding one.
 50. **The microphone is chosen in the Listen panel** and remembered by name. Silence is reported and never sent for recognition.
 51. **Operator screen follows EasyWorship's layout** (user request, with screenshots of EasyWorship and ProPresenter): menu bar, toolbar of large coloured buttons with words, Schedule with small slide pictures, numbered slide lists, Preview and Live Output screens, and a library with a side list. Flat greys and one blue; no rounded cards, glows or section colours. `View > Preview panel` hides Preview. Icons are drawn for Worshiply, not copied.
-52. **AudD is used only on request** (user request: it must not spend their account every day). An `Ask AudD` button sends one request; searching and listening are otherwise free.
+52. **AudD was removed.** Searching and listening are free; nothing is sent to a paid service.
 53. **Saved songs are searched first, in typed and heard searches,** so both give results without internet.
 54. **Fifteen public-domain hymns and spirituals are built in** (user asked for default songs from their song list). Copyrighted lyrics are not collected in bulk or put in the setup file; churches add those themselves.
 55. **Wrong songs from Listen are prevented by evidence rules** (user: a wrong song makes people stop trusting it). A song is named only when at least two three-word phrases of the singing are in its lyrics; a title heard counts only if it has 12 letters or more; one song far ahead of all others is a sure match even when some words were misheard. Doubtful results are shown as "Possible" and never opened.
