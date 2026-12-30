@@ -71,6 +71,10 @@ Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs"; ValueType: string; Value
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Worshiply.exe,0"
 Root: HKCU; Subkey: "Software\Classes\Worshiply.Songs\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Worshiply.exe"" ""%1"""
 
+[Run]
+Filename: "{app}\Worshiply.exe"; Description: "Open Worshiply"; Flags: nowait postinstall skipifsilent
+Filename: "https://worshiply.g0v.workers.dev"; Description: "Visit the Worshiply website for guides and help"; Flags: shellexec postinstall skipifsilent unchecked
+
 [Code]
 { Songs stay in the old Nnwom folder on a laptop that already has one. }
 function DataFolder(Param: String): String;
@@ -81,52 +85,15 @@ begin
     Result := ExpandConstant('{localappdata}\Worshiply');
 end;
 
-{ The last page has two big buttons instead of small tick-boxes, so they can be seen on any screen. }
-var
-  OpenButton, SiteButton: TNewButton;
-
-procedure OpenWorshiply(Sender: TObject);
-var
-  Code: Integer;
-begin
-  Exec(ExpandConstant('{app}\Worshiply.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code);
-end;
-
-procedure OpenWebsite(Sender: TObject);
-var
-  Code: Integer;
-begin
-  ShellExec('open', 'https://worshiply.g0v.workers.dev', '', '', SW_SHOWNORMAL, ewNoWait, Code);
-end;
-
-function BigButton(Caption: String; OnClick: TNotifyEvent): TNewButton;
-begin
-  Result := TNewButton.Create(WizardForm);
-  Result.Parent := WizardForm.FinishedPage;
-  Result.Caption := Caption;
-  Result.Width := ScaleX(260);
-  Result.Height := ScaleY(38);
-  Result.Font.Size := 10;
-  Result.OnClick := OnClick;
-end;
-
-procedure InitializeWizard;
-begin
-  OpenButton := BigButton('Open Worshiply', @OpenWorshiply);
-  OpenButton.Font.Style := [fsBold];
-  SiteButton := BigButton('Visit the Worshiply website', @OpenWebsite);
-end;
-
+{ The tick-boxes on the last page sit under the finished text, with room for both, so none is hidden or overlapped. }
 procedure CurPageChanged(CurPageID: Integer);
 var
   Below: Integer;
 begin
   if CurPageID = wpFinished then
   begin
-    Below := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height;
-    OpenButton.Left := WizardForm.FinishedLabel.Left;
-    OpenButton.Top := Below + ScaleY(20);
-    SiteButton.Left := WizardForm.FinishedLabel.Left;
-    SiteButton.Top := OpenButton.Top + OpenButton.Height + ScaleY(12);
+    Below := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
+    WizardForm.RunList.Top := Below;
+    WizardForm.RunList.Height := WizardForm.FinishedPage.ClientHeight - Below - ScaleY(8);
   end;
 end;
