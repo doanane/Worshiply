@@ -49,24 +49,25 @@ export function useMediaActions() {
       });
     };
 
-    /** Put a picture or video in the Song, Scripture or Presentation theme: the one each list uses. */
+    /**
+     * Save a picture or video as a NEW Song, Scripture or Presentation theme. The themes already
+     * there, and the pictures and videos in them, are never changed.
+     */
     const copyToTheme = (item: MediaItem, kind: "song" | "scripture" | "presentation") =>
       attempt(async () => {
-        const song = op.themes.find((t) => t.is_default);
-        const used = kind === "song" ? song : op.themes.find((t) => (kind === "scripture" ? t.is_scripture : t.is_presentation));
         const word = kind === "song" ? "Song" : kind === "scripture" ? "Scripture" : "Presentation";
-        if (used) {
-          await api("PUT", `/themes/${used.id}`, { name: used.name, data: withBackground(used as unknown as Record<string, unknown>, item) });
-          toast(`Background of the “${used.name}” theme changed.`);
+        const name = `${word}: ${item.name}`.slice(0, 60);
+        const here = (t: ThemeRow) => (t.kind ?? "song") === kind;
+        const have = op.themes.find((t) => here(t) && t.name === name && (t as ThemeRow & { media_id?: string }).media_id === item.id);
+        if (have) {
+          toast(`“${have.name}” is already in your ${word.toLowerCase()} themes.`);
           return;
         }
-        // None yet: make one that looks like the song theme, with this background.
-        const made = await api<ThemeRow>("POST", "/themes", {
-          name: `${word} theme`,
-          data: { ...withBackground((song ?? {}) as unknown as Record<string, unknown>, item), kind },
-        });
-        await api("POST", `/themes/${made.id}/default`);
-        toast(`New ${word.toLowerCase()} theme made with this background.`);
+        // The new theme looks like the one now used for this kind, with this picture or video behind.
+        const used = kind === "song" ? op.themes.find((t) => t.is_default) : op.themes.find((t) => (kind === "scripture" ? t.is_scripture : t.is_presentation));
+        const base = (used ?? op.themes.find((t) => t.is_default) ?? {}) as unknown as Record<string, unknown>;
+        await api<ThemeRow>("POST", "/themes", { name, data: { ...withBackground(base, item), kind } });
+        toast(`Added “${name}” to your ${word.toLowerCase()} themes. The others are unchanged.`);
       });
 
     const useAsLogo = (item: MediaItem) =>
@@ -93,9 +94,9 @@ export function useMediaActions() {
         icon: "swatches",
         action: () => {},
         children: [
-          { label: "Song Theme", icon: "music", action: () => void copyToTheme(item, "song") },
-          { label: "Scripture Theme", icon: "book", action: () => void copyToTheme(item, "scripture") },
-          { label: "Presentation Theme", icon: "screen", action: () => void copyToTheme(item, "presentation") },
+          { label: "New Song Theme", icon: "music", action: () => void copyToTheme(item, "song") },
+          { label: "New Scripture Theme", icon: "book", action: () => void copyToTheme(item, "scripture") },
+          { label: "New Presentation Theme", icon: "screen", action: () => void copyToTheme(item, "presentation") },
         ],
       },
       { label: "Background for this song", icon: "music", disabled: !op.lastSong.current, action: () => void setBackground(item) },
