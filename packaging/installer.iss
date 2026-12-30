@@ -124,8 +124,6 @@ begin
   if CurPageID = wpFinished then
   begin
     Below := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height;
-    if WizardForm.ClickFinishLabel.Top + WizardForm.ClickFinishLabel.Height > Below then
-      Below := WizardForm.ClickFinishLabel.Top + WizardForm.ClickFinishLabel.Height;
     OpenButton.Left := WizardForm.FinishedLabel.Left;
     OpenButton.Top := Below + ScaleY(20);
     SiteButton.Left := WizardForm.FinishedLabel.Left;
