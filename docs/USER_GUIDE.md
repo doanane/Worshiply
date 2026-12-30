@@ -272,8 +272,10 @@ can be sorted (click Reference or Scripture) and its columns pulled wider.
 
 **Themes.** The Themes tab has Song, Scripture and Presentation lists. Right-click a theme
 and choose *Make default* to say which one new songs, passages or presentations use.
-In Media, right-click a picture or video and choose **Copy to Theme** to put it in one of
-those themes.
+In Media, right-click a picture or video and choose **Copy to Theme**, then **New Song
+Theme**, **New Scripture Theme** or **New Presentation Theme**. It is added to your themes
+as a new one. The themes you already have, and the pictures and videos in them, are not
+changed.
 
 **Look.** Right-click a theme in the Themes tab and choose **Use for scripture**. New
 passages use it. To change one passage, drag a picture or video from Media onto it in the
