@@ -38,6 +38,7 @@ export const releases: Release[] = [
           "The library tab you are on is raised and lighter, like a folder tab.",
           "Online lyrics search also looks at NetEase, LyricsMania and Paroles.net when the usual sites do not have the song.",
           "AudD is removed: no paid service is used any more.",
+          "A logo picture now fills the whole live screen with nothing behind it.",
           "Saving a picture or video as a theme adds a new theme and no longer replaces the one you have.",
         ],
       },

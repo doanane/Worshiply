@@ -3,6 +3,7 @@
 - **Drag a theme onto the schedule.** Drop a theme from the Themes tab on a song, a Bible passage or a presentation in the schedule, and it takes that look at once.
 - **Easier-to-read library tabs.** The tab you are on is raised and lighter, like a folder tab, and the others are plain words.
 - **Saving a picture or video as a theme adds a new theme.** Right-click a picture or video in Media, choose Copy to Theme, then New Song, Scripture or Presentation Theme. Your other themes and the pictures and videos in them stay as they are.
+- **The logo fills the screen.** A logo picture now covers the whole live screen, with nothing of the song's background behind it. Fill, Fit or Stretch in Configure Screens decides how it fits.
 - **AudD is gone.** The Ask AudD button, its Settings box and its error messages are removed. Searching and listening no longer use a paid service.
 - **More places to find lyrics online.** When the usual sites do not have the song you typed, Worshiply also looks at NetEase, LyricsMania and Paroles.net, and shows the first one that has the words.
 
