@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.23.0";
+export const VERSION = "1.23.1";
 export const SHA256 = "68463336e8802973ccff412840245e530f3af9a044e6e1b6295f9cc6cfdbca86";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,11 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.23.1",
+    when: "December 2026",
+    groups: [{ title: "Fixed", items: ["The last page of Setup shows its tick-boxes in full on laptops where the edge of the first box was cut off."] }],
+  },
   {
     version: "1.23.0",
     when: "December 2026",
