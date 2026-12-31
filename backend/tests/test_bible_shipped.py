@@ -61,21 +61,3 @@ def test_the_usual_places_include_the_easyworship_program_folder(tmp_path, monke
     monkeypatch.setenv("PROGRAMDATA", str(shared))
     monkeypatch.setenv("PUBLIC", str(tmp_path / "nobody"))
     assert shared / "Softouch" in bible_find.places(tmp_path / "home")
-
-
-def test_a_chosen_folder_is_looked_through(app, client, tmp_path):
-    class Spy(Finder):
-        asked = None
-
-        def start(self, roots=None, wait=False):
-            Spy.asked = roots
-            return True
-
-    app.state.services.bible_finder = Spy(app.state.services.bible)
-    folder = tmp_path / "usb"
-    folder.mkdir()
-    assert client.post("/api/bible/find", json={"folder": str(folder)}).status_code == 202
-    assert Spy.asked == [folder]
-    assert client.post("/api/bible/find", json={"folder": str(tmp_path / "missing")}).status_code == 400
-    client.post("/api/bible/find")
-    assert Spy.asked is None  # no folder: the usual places

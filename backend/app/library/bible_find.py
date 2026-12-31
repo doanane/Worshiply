@@ -1,7 +1,7 @@
 """Find Bible files a church already has on this computer and add them.
 
 EasyWorship keeps Bibles as `.ewb` files. Worshiply looks in the usual places (EasyWorship's own
-folders, then Downloads, Documents and Desktop, or a folder the church chooses) so that nobody has to hunt for them."""
+folders, then Downloads, Documents and Desktop) so that nobody has to hunt for them."""
 
 import logging
 import os

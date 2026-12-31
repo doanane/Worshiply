@@ -2,7 +2,6 @@
 
 import json
 import re
-from pathlib import Path
 
 from fastapi import HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
@@ -33,10 +32,6 @@ class Spoken(BaseModel):
 
 class Install(BaseModel):
     file: str = Field(min_length=1, max_length=80)
-
-
-class Folder(BaseModel):
-    folder: str = Field(default="", max_length=400)  # empty: the usual places
 
 
 def _bible(s: Services):
@@ -156,15 +151,9 @@ def find_status(s: ServicesDep):
 
 
 @router.post("/bible/find", status_code=202)
-def find_start(s: ServicesDep, body: Folder | None = None):
-    """Look through this computer (or one folder, such as a USB drive) for Bible files and add them."""
-    roots = None
-    if body and body.folder.strip():
-        folder = Path(body.folder.strip().strip('"')).expanduser()
-        if not folder.is_dir():
-            raise HTTPException(400, "That folder was not found. Check the path and try again.")
-        roots = [folder]
-    s.bible_finder.start(roots)
+def find_start(s: ServicesDep):
+    """Look through this computer for Bible files and add them, in the background."""
+    s.bible_finder.start()
     return s.bible_finder.status()
 
 
