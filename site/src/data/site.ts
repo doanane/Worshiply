@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.22.3";
+export const VERSION = "1.23.0";
 export const SHA256 = "7dc3f8637264a397718fa5ef35d4094e99a01ef7ab30491e7c1a93dbbf5db39a";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,29 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.23.0",
+    when: "December 2026",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "Control OBS Studio from Worshiply: start and stop streaming and recording, switch scenes, and add Worshiply to OBS in one click.",
+          "Scenes that follow the service: OBS changes scene for songs, scripture and pictures or video.",
+          "Live stream addresses for OBS and vMix: words over your camera, or the whole slide.",
+          "ASV, Darby, Young's Literal, Douay-Rheims and Webster Bibles come with Worshiply, and Import a folder adds many Bibles at once.",
+          "Live is a plain on and off switch with a light blue glow while it is on.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Bibles in the older EasyWorship format show the right verse numbers.",
+          "Sermon notes stay in the order you made them.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.22.3",
     when: "December 2026",
