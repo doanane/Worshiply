@@ -1,7 +1,7 @@
 """Find Bible files a church already has on this computer and add them.
 
 EasyWorship keeps Bibles as `.ewb` files. Worshiply looks in the usual places (EasyWorship's own
-folders, then Downloads, Documents and Desktop) so that nobody has to hunt for them."""
+folders, then Downloads, Documents and Desktop, or a folder the church chooses) so that nobody has to hunt for them."""
 
 import logging
 import os
@@ -26,7 +26,9 @@ def places(home: Path | None = None) -> list[Path]:
     """Where Bibles usually are, most likely first."""
     home = home or Path.home()
     public = Path(os.environ.get("PUBLIC", "C:/Users/Public"))
+    shared = Path(os.environ.get("PROGRAMDATA", "C:/ProgramData"))
     found = [
+        shared / "Softouch",  # EasyWorship keeps the Bibles that came with it here
         public / "Documents" / "Softouch",
         home / "Documents" / "Softouch",
         home / "Documents" / "EasyWorship",
