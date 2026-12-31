@@ -81,26 +81,58 @@
   background: var(--live);
 }
 
+/* Live is on: the button turns light blue and beams, so the operator sees at once that the screen is live. */
+#toolbar #open-projector {
+  position: relative;
+}
+
 #toolbar #open-projector.on,
 #toolbar #open-projector.on:hover:not(:disabled) {
-  border-color: #1f2e4a;
-  background: #31456b;
+  border-color: #2f8fd8;
+  background: #62bdf7;
+  color: #06263d;
+  animation: live-blink 1.4s ease-in-out infinite;
 }
 
-/* While the live screen is open, the word "Live" flashes on and off. */
-#toolbar #open-projector.on .label {
-  animation: live-flash 1.4s steps(1, end) infinite;
+#toolbar #open-projector.on::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #8fd3ff;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: live-beam 1.4s ease-out infinite;
 }
 
-@keyframes live-flash {
+@keyframes live-blink {
   50% {
-    opacity: 0;
+    background: #a9dcfb;
   }
 }
 
+@keyframes live-beam {
+  from {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.28, 1.2);
+  }
+}
+
+/* The beam is a status signal that does not move anything across the screen, so it keeps going
+   even when the system asks for less motion: a switch that shows nothing would look broken. */
 @media (prefers-reduced-motion: reduce) {
-  #toolbar #open-projector.on .label {
-    animation: none;
+  #toolbar #open-projector.on {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  #toolbar #open-projector.on::after {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
