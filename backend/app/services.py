@@ -34,6 +34,7 @@ from app.listening.whisper import Whisper
 from app.presentation.alerts import Alerts
 from app.library.sermons import Sermons
 from app.presentation.hub import Hub
+from app.streaming.obs import Obs
 from app.presentation.live import LiveController
 from app.presentation.media import MediaStore
 from app.presentation.schedule_files import ScheduleFiles
@@ -80,6 +81,11 @@ class Services:
         )
         self.messages = import_seed_files(self.songs, self.settings, seed_dir)
         self.hub = Hub()
+        self.obs = Obs(self.settings)
+        # The words on the main screen decide the OBS scene, when the church asks for it.
+        self.hub.listen(
+            lambda m: m.get("type") == "state" and m.get("screen", 1) == 1 and self.obs.on_live(m)
+        )
         self.alerts = Alerts(self.settings, self.hub)
         self.live = LiveController(
             self.db,
