@@ -3,6 +3,7 @@ import { api } from "./api";
 import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogState";
 import { openSite } from "./site";
+import { ObsPanel } from "./ObsPanel";
 import { useToast } from "./Toast";
 
 /** The two pictures OBS and vMix can take from Worshiply, each one address. */
@@ -48,6 +49,7 @@ export function StreamDialog() {
     <Dialog id="stream" open={open} onClose={dialogs.close}>
       <h2>Live stream</h2>
       <p>OBS and vMix read Worshiply from an address. Whatever goes live here goes out at the same moment.</p>
+      <ObsPanel open={open} />
       {bases.length > 1 && (
         <p className="stream-where">
           <label>
