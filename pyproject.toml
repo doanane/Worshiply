@@ -1,6 +1,6 @@
 [project]
 name = "worshiply"
-version = "1.22.2"
+version = "1.22.3"
 description = "Lyrics and media projection for churches"
 requires-python = ">=3.11"
 license = "MIT"
