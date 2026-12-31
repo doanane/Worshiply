@@ -30,7 +30,10 @@ export const releases: Release[] = [
   {
     version: "1.23.1",
     when: "December 2026",
-    groups: [{ title: "Fixed", items: ["The last page of Setup shows its tick-boxes in full on laptops where the edge of the first box was cut off."] }],
+    groups: [
+      { title: "New", items: ["The word Live blinks on the button while the live screen is on: out for 1.5 seconds, back for 1.5 seconds."] },
+      { title: "Fixed", items: ["The last page of Setup shows its tick-boxes in full on laptops where the edge of the first box was cut off."] },
+    ],
   },
   {
     version: "1.23.0",

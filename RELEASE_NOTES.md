@@ -1,6 +1,7 @@
 ## What's new in 1.23.1
 
 - **The last page of Setup shows its tick-boxes in full** on laptops where the edge of the first box was cut off.
+- **The word Live blinks.** While the live screen is on, the word Live on the button goes out for 1.5 seconds and comes back for 1.5 seconds.
 
 ## What's new in 1.23.0
 
