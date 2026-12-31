@@ -238,3 +238,47 @@ def test_old_easyworship_files_and_junk_are_refused_kindly():
         parse_bible(b"EasyWorship Bible Text\x1a\x02" + b"\0" * 100, "niv.ewb")
     with pytest.raises(BibleFileError):
         parse_bible(b"SQLite format 3\x00" + b"junk" * 50, "x.ewb")
+
+
+def numbered_ewb(chapters: list[dict[int, str]], title="John", copyright_bytes=b"Copyright \xa9 2001") -> bytes:
+    """An EasyWorship file the way the bigger translations are made: every entry holds its own verse
+    number, flag bits sit above each offset, and the text is Windows-1252."""
+    import sqlite3
+    import struct
+    import zlib
+
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE header (rowid INTEGER PRIMARY KEY AUTOINCREMENT, id, key, name, abbrev_name, lang_code, plugin_version, format_version, copyright, license)")
+    db.execute("CREATE TABLE books (rowid INTEGER PRIMARY KEY AUTOINCREMENT, name, abbrev_name, alt_name, book_info, verse_info)")
+    db.execute("CREATE TABLE streams (rowid INTEGER PRIMARY KEY AUTOINCREMENT, stream)")
+    db.execute(f"INSERT INTO header VALUES (1, 1, 0, 'Numbered', 'NUM', 'EN', 1, 1, CAST(x'{copyright_bytes.hex()}' AS TEXT), NULL)")
+    body, entries, per_chapter = b"", b"", []
+    for chapter in chapters:
+        per_chapter.append(max(chapter))  # the list of chapters counts up to the highest verse number
+        for number, words in sorted(chapter.items()):
+            raw = words.encode("cp1252")
+            entries += struct.pack("<II", (len(body) << 10) | len(raw) | 0x20000000, 0x22040400 | (number * 4))
+            body += raw + b" "
+    # A real entry's first number is the offset of the verse, so the offsets above are what the reader needs.
+    info = bytes([len(chapters), *per_chapter])
+    db.execute("INSERT INTO books (name, abbrev_name, book_info, verse_info) VALUES (?, ?, ?, ?)", [title, title[:2], info, entries])
+    db.execute("INSERT INTO streams (stream) VALUES (?)", [zlib.compress(b"\x00\x11" + body)])
+    return db.serialize()
+
+
+def test_a_verse_the_translation_leaves_out_keeps_the_others_in_their_places():
+    # As in the ESV and NIV: verse 3 is not in the text, and verse 4 must still be verse 4.
+    first = {1: "In the beginning was the Word", 2: "He was in the beginning", 4: "In him was life"}
+    second = {n: f"Second chapter verse {n}" for n in range(1, 21)}  # a Bible has more than a handful of verses
+    got = parse_bible(numbered_ewb([first, second]), "NUM.ewb")
+    chapters = got["books"][0]["chapters"]
+    assert chapters[0] == ["In the beginning was the Word", "He was in the beginning", "", "In him was life"]
+    assert chapters[1][0] == "Second chapter verse 1" and chapters[1][19] == "Second chapter verse 20" and len(chapters[1]) == 20
+
+
+def test_windows_1252_quotes_and_signs_are_read_as_they_were_meant():
+    quote = "\u201cFor God so loved the world\u201d"
+    got = parse_bible(numbered_ewb([{n: quote if n == 1 else f"Verse {n}" for n in range(1, 25)}]), "NUM.ewb")
+    assert got["books"][0]["chapters"][0][0] == quote
+    assert got["copyright"] == "Copyright \u00a9 2001"
+    assert "\ufffd" not in got["books"][0]["chapters"][0][0]

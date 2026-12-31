@@ -18,6 +18,8 @@
   --muted: #a3a3a3;
   --select: #3b6fce;
   --select-dark: #2c4b82;
+  --line: #6a6a6a; /* borders of dialogs and raised boxes */
+  --focus: #8db4ff; /* the keyboard focus ring */
   --live: #c62f2f;
   --ok: #6cc070;
   --warn: #e2b24d;
@@ -57,4 +59,15 @@ body.op {
 .icon-play,
 .icon-stop {
   fill: currentColor;
+}
+
+/* People who ask their system for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

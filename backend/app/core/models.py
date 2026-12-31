@@ -221,6 +221,12 @@ class SettingsPatch(BaseModel):
     ai_provider: Literal["openai", "gemini", "anthropic", "groq", "openrouter"] | None = None
     ai_key: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_.-]{0,400}$")
     ai_model: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:/-]{0,80}$")
+    obs_address: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._-]{1,100}(:[0-9]{1,5})?$")
+    obs_password: str | None = Field(default=None, max_length=200)
+    obs_auto: bool | None = None
+    obs_scene_song: str | None = Field(default=None, max_length=200)
+    obs_scene_scripture: str | None = Field(default=None, max_length=200)
+    obs_scene_media: str | None = Field(default=None, max_length=200)
     listen_engine: Literal["auto", "whisper", "browser"] | None = None
     whisper_language: Literal["en", "auto"] | None = None
     listen_mic: str | None = Field(default=None, max_length=200)

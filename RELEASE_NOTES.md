@@ -1,3 +1,18 @@
+## What's new in 1.23.0
+
+- **Control OBS from Worshiply.** In **Screens > Live Stream…**, connect to OBS Studio and start or stop streaming and recording, switch scenes, and add Worshiply to OBS in one click. Starting a stream asks you first. In OBS turn on **Tools, WebSocket Server Settings, Enable WebSocket Server** and type its password in Worshiply.
+- **Scenes that follow the service.** Choose an OBS scene for songs, one for scripture and one for pictures and video, and OBS changes when the kind of thing on screen changes.
+- **Live stream addresses.** Words over your camera on a transparent background, or the whole slide, for OBS, vMix, Facebook and YouTube.
+- **More Bibles.** ASV, Darby, Young's Literal, Douay-Rheims and Webster come with Worshiply, and **Import a folder…** adds many Bibles at once. Bibles in the older EasyWorship format now show the right verse numbers. Bibles added with an earlier version may show wrong numbers: remove them and add them again.
+- **Live is a plain switch.** It opens the screen once, closes it on the next press, and turns off by itself if the screen is closed by hand. While on, it glows light blue.
+- **Sermon notes stay in the order you made them.**
+
+## What's new in 1.22.3
+
+- **The last page of Setup shows its tick-boxes in full.** "Open Worshiply" and "Visit the Worshiply website" sit under the finished text with room of their own, so they are not hidden or overlapped on any screen scale.
+- **A clearer keyboard focus.** When you move through the app with the Tab key, the control you are on has a thicker outline that stays inside it.
+- **Less motion on request.** If Windows is set to reduce motion, Worshiply's own animations stop too.
+
 ## What's new in 1.22.2
 
 - **Drag a theme onto the schedule.** Drop a theme from the Themes tab on a song, a Bible passage or a presentation in the schedule, and it takes that look at once.

@@ -58,7 +58,7 @@
   z-index: 1;
   min-height: 32px;
   margin-bottom: -1px;
-  border-color: #6a6a6a;
+  border-color: var(--line);
   background: linear-gradient(#dcdcdc, #b4b4b4 55%, #a4a4a4);
   box-shadow: inset 0 1px 0 #fff, 0 -1px 3px rgb(0 0 0 / 0.45);
   color: #151515;
@@ -1188,7 +1188,7 @@ button.more {
   bottom: 52px;
   z-index: 25;
   width: min(460px, calc(100vw - 32px));
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   background: var(--header);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
 }
