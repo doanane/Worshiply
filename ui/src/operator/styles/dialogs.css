@@ -1348,3 +1348,53 @@ dialog.sync {
 .sc-picker-name small {
   color: var(--dim, #9a9a9a);
 }
+
+/* ---- live stream: the addresses OBS and vMix read */
+
+#stream {
+  width: min(680px, 94vw);
+}
+
+#stream .stream-ways {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#stream .stream-ways li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: var(--box);
+}
+
+#stream .hint {
+  color: var(--muted);
+}
+
+#stream .stream-where {
+  margin: 0;
+}
+
+#stream dl.stream-steps {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 14px;
+}
+
+#stream dl.stream-steps dt {
+  font-weight: 600;
+}
+
+#stream dl.stream-steps dd {
+  margin: 0 0 6px;
+  color: #c4c4c4;
+}
+
+#stream .copy code {
+  flex: 1;
+  max-width: none;
+}
