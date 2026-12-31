@@ -6,7 +6,7 @@ power cut. Saved songs work without internet.
 
 ## 1. Install
 
-1. Copy **`Worshiply-Setup-1.22.3.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.23.0.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More
    info**, then **Run anyway**. (Windows says this because the file is not signed
    with a paid certificate. Only run a copy you got from someone you trust.)
@@ -570,6 +570,22 @@ In **OBS**, Sources, **+**, Browser: paste the address, set Width `1920` and Hei
 Worshiply appears in the stream at the same moment. If OBS or vMix is on another computer, choose that
 computer's address in the list. To reach Facebook or YouTube, copy the stream key from their live page
 into OBS under Settings, Stream, then Start Streaming.
+
+**Control OBS from Worshiply:** the top of the Live Stream window talks to OBS Studio. In OBS
+choose **Tools, WebSocket Server Settings**, tick **Enable WebSocket Server** and set a password.
+In Worshiply type that password and press **Connect**. It then shows:
+
+- **Scene buttons.** Press one to change the scene OBS is showing.
+- **Start streaming** and **Stop streaming.** Starting asks you first, because everyone watching
+  will see the screen. **Start recording** and **Stop recording** work the same way, without asking.
+- **Add words to OBS** and **Add slide to OBS.** Each adds a 1920 by 1080 Browser source with the
+  right address to the scene that is on now, so you do not paste anything.
+- **Change the OBS scene by what goes live.** Choose a scene for songs, one for scripture and one
+  for pictures and video. OBS follows when the kind of thing on screen changes. Black, Clear, Logo
+  and Countdown leave the scene as it is.
+
+OBS and Worshiply must be on the same computer, or type the other computer's address, for example
+`192.168.0.20:4455`.
 
 **File > Service log** shows which songs went on screen and when; it saves as a CSV
 file.
