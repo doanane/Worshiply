@@ -61,3 +61,16 @@ def test_the_usual_places_include_the_easyworship_program_folder(tmp_path, monke
     monkeypatch.setenv("PROGRAMDATA", str(shared))
     monkeypatch.setenv("PUBLIC", str(tmp_path / "nobody"))
     assert shared / "Softouch" in bible_find.places(tmp_path / "home")
+
+
+MORE = LIBRARY / "bibles-more"
+
+
+@pytest.mark.skipif(not MORE.is_dir(), reason="this computer has no copy of the church's own Bibles")
+def test_the_churchs_own_bibles_open_with_the_right_verses(tmp_path):
+    bible = Bible(FILE, tmp_path / "bibles", [SHIPPED, MORE])
+    ids = {v["id"] for v in bible.versions()}
+    assert {"nkjv", "esv", "nasb", "nlt"} <= ids
+    assert "God so loved the world" in bible.lookup("John 3:16", "nkjv")["verses"][0]["text"]
+    # In the ESV Matthew 18:11 is left out, and the verse after it is still 18:12.
+    assert bible.lookup("Matthew 18:12", "esv")["verses"][0]["text"].startswith("What do you think?")

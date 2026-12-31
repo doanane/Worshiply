@@ -138,10 +138,11 @@ class Bible:
     Each added Bible is one file with a small summary beside it, so listing fifty Bibles reads
     fifty small files; a Bible's text is read only when it is opened."""
 
-    def __init__(self, path: Path | None, folder: Path | None = None, shipped: Path | None = None) -> None:
+    def __init__(self, path: Path | None, folder: Path | None = None, shipped: Path | list[Path] | None = None) -> None:
         self._path = path  # the Bibles that come with the app
         self._folder = folder  # the ones added later, a file each
-        self._shipped = shipped  # more public-domain Bibles that come with the app, read when opened
+        # more Bibles that come with the app (public domain, and the church's own), read when opened
+        self._shipped = [shipped] if isinstance(shipped, Path) else list(shipped or [])
         self._lock = threading.RLock()
         self._index: list[dict] | None = None  # summaries, in order
         self._texts: dict[str, dict] = {}  # opened Bibles, the latest last
@@ -164,7 +165,7 @@ class Bible:
 
     def _read(self, ident: str) -> dict | None:
         """One added Bible's whole text, or None when its file cannot be read."""
-        for place in (self._folder, self._shipped):
+        for place in (self._folder, *self._shipped):
             if place and (place / f"{ident}.json.gz").is_file():
                 return self._open(place, ident)
         return None
@@ -185,11 +186,13 @@ class Bible:
             self._texts[version["id"]] = version  # these two stay in memory
             found.append(_summary(version))
         taken = {v["id"] for v in found}
-        if self._shipped and self._shipped.is_dir():
-            for file in sorted(self._shipped.glob("*.meta.json")):
+        for shipped in self._shipped:
+            if not shipped.is_dir():
+                continue
+            for file in sorted(shipped.glob("*.meta.json")):
                 try:
                     summary = json.loads(file.read_text(encoding="utf-8"))
-                    if summary["id"] not in taken and (self._shipped / f"{summary['id']}.json.gz").is_file():
+                    if summary["id"] not in taken and (shipped / f"{summary['id']}.json.gz").is_file():
                         found.append(summary)
                         taken.add(summary["id"])
                 except (OSError, ValueError, KeyError):

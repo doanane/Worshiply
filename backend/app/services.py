@@ -119,7 +119,7 @@ class Services:
         # The songs that come with the app are added in the background, so the
         # window opens at once even on the first start.
         self._library_file = library_file
-        self.bible = Bible(bible_file, data_dir / "bibles", bible_file.parent / "bibles" if bible_file else None)
+        self.bible = Bible(bible_file, data_dir / "bibles", [bible_file.parent / "bibles", bible_file.parent / "bibles-more"] if bible_file else None)
         self.settings.set("scripture_listen", False)  # the microphone is never left on from last time
         self.bible_catalog = BibleCatalog()
         self.bible_finder = Finder(self.bible, lambda: self.hub.publish({"type": "bibles"}))
