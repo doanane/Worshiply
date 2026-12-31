@@ -1398,3 +1398,65 @@ dialog.sync {
   flex: 1;
   max-width: none;
 }
+
+/* ---- live stream: OBS Studio control */
+
+#stream .obs {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: var(--box);
+}
+
+#stream .obs h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+#stream .obs-state {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#stream .obs-state.on {
+  color: #62bdf7;
+}
+
+#stream .obs-connect,
+#stream .obs-auto {
+  display: grid;
+  gap: 8px;
+}
+
+#stream .obs-connect label,
+#stream .obs-auto label:not(.check) {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+#stream .obs-connect button {
+  justify-self: start;
+}
+
+#stream .obs-scenes,
+#stream .obs-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#stream .obs-scenes button.on,
+#stream .obs-go button.on {
+  background: #0a7cff;
+  color: #fff;
+}
+
+#stream .obs-go button.live.on {
+  background: #c0392b;
+}
