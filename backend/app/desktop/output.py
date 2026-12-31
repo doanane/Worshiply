@@ -7,6 +7,9 @@ screen without a click inside it.)"""
 import ctypes
 import subprocess
 import sys
+import threading
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 from app.desktop.window import close_windows, find_browser
@@ -148,29 +151,68 @@ def projector_command(browser: Path, url: str, profile: Path, monitor: dict | No
     return command
 
 
-class Projector:
-    """The live screen's own browser window."""
+BEAT_SECONDS = 3.0  # a live screen that has not said "I am here" for this long is gone
+START_SECONDS = 20.0  # a window that was just asked for is counted as open while it starts
+SHUT_SECONDS = 2.0  # a last word from a window that was just closed is ignored
 
-    def __init__(self, profile: Path) -> None:
+
+class Projector:
+    """The live screen's own browser window, and the one place that knows whether it is on.
+
+    Live is a switch. Whether it is on is decided here, from three things: the window's page says
+    it is there every second, the browser process is running, or the window was asked for a moment
+    ago. The lock makes two quick clicks start one window, never two."""
+
+    def __init__(self, profile: Path, clock: Callable[[], float] = time.monotonic) -> None:
         self.profile = profile
+        self._clock = clock
+        self._lock = threading.Lock()
         self._process: subprocess.Popen | None = None
+        self._started: float | None = None  # when the window was asked for
+        self._beat: float | None = None  # when its page last said it is there
+        self._shut: float | None = None  # when it was closed
+
+    def _on(self) -> bool:
+        now = self._clock()
+        if self._beat is not None:
+            return now - self._beat < BEAT_SECONDS  # the page has spoken: believe it
+        if self._process is not None and self._process.poll() is None:
+            return True
+        return self._started is not None and now - self._started < START_SECONDS
 
     def is_open(self) -> bool:
-        return self._process is not None and self._process.poll() is None
+        with self._lock:
+            return self._on()
 
-    def open(self, url: str, monitor: dict | None) -> None:
+    def seen(self) -> bool:
+        """The live page says it is there (every second). Returns whether Live is on."""
+        with self._lock:
+            now = self._clock()
+            if self._shut is None or now - self._shut > SHUT_SECONDS:
+                self._beat = now
+            return self._on()
+
+    def open(self, url: str, monitor: dict | None) -> bool:
+        """Open the window unless one is already open. True when a window was started."""
         browser = find_browser()
         if browser is None:
             raise OutputUnavailable
-        if self.is_open():
-            return
-        self.profile.mkdir(parents=True, exist_ok=True)
-        self._process = subprocess.Popen(projector_command(browser, url, self.profile, monitor))
+        with self._lock:
+            if self._on():
+                return False
+            self.profile.mkdir(parents=True, exist_ok=True)
+            self._process = subprocess.Popen(projector_command(browser, url, self.profile, monitor))
+            self._started, self._beat, self._shut = self._clock(), None, None
+            return True
 
     def close(self) -> None:
-        if self._process is None and not self.profile.exists():
-            return  # never opened, so nothing to close
-        if self._process is not None and self._process.poll() is None:
-            self._process.terminate()
-        self._process = None
+        with self._lock:
+            process, self._process = self._process, None
+            self._started = self._beat = None
+            self._shut = self._clock()
+            never_opened = process is None and not self.profile.exists()
+        if never_opened:
+            return  # nothing to close
+        if process is not None and process.poll() is None:
+            process.terminate()
         close_windows(self.profile)

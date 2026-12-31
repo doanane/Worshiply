@@ -55,6 +55,12 @@ def output_status(s: ServicesDep):
     return {"open": s.projector.is_open(), "open2": s.projector2.is_open()}
 
 
+@router.post("/output/alive")
+def output_alive(s: ServicesDep, screen: Screen = 1):
+    """Called every second by an open live screen, so Live knows it is on, and off when it is closed."""
+    return {"open": _projector(s, screen).seen()}
+
+
 @router.post("/output/open")
 def open_output(body: OpenScreen, request: Request, s: ServicesDep, screen: Screen = 1):
     monitors = list_monitors()
@@ -71,6 +77,7 @@ def open_output(body: OpenScreen, request: Request, s: ServicesDep, screen: Scre
 @router.post("/output/close")
 def close_output(s: ServicesDep, screen: Screen = 1):
     _projector(s, screen).close()
+    s.hub.publish({"type": "close_screen", "screen": screen})  # a live screen in a window of the browser closes itself
     if screen == 1 and s.settings.get("screen_test"):
         s.settings.set("screen_test", "")
         s.hub.publish(s.screen_settings())
