@@ -60,6 +60,10 @@ export function Display() {
       }
     } else if (message.type === "alerts") setAlerts(message as unknown as AlertsState);
     else if (message.type === "settings") setSettings(message as Settings);
+    else if (message.type === "close_screen") {
+      // Live was switched off in Worshiply: a live screen in a window of the browser closes itself.
+      if (!PASSIVE && ((message as { screen?: number }).screen ?? 1) === SCREEN) window.close();
+    }
     else if (message.type === "state" && ((message as { screen?: number }).screen ?? 1) === SCREEN) {
       live.current = message as Live;
       setHighlight(null);
@@ -84,6 +88,16 @@ export function Display() {
       else if (event.data === "close") window.close();
     };
     return () => channel.close();
+  }, []);
+
+  // Tell Worshiply every second that this live screen is open. That is how the Live button knows
+  // it is on, and goes off by itself when this window is closed.
+  useEffect(() => {
+    if (PASSIVE) return;
+    const beat = () => void fetch(`/api/output/alive?screen=${SCREEN}`, { method: "POST" }).catch(() => {});
+    beat();
+    const timer = window.setInterval(beat, 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // The pointer is never shown on the live screen.
