@@ -136,7 +136,7 @@ familiar from the first minute.
 ### More screens
 
 - **Stage screen** for singers on a third screen or a tablet.
-- **OBS livestream overlay** with a transparent background.
+- **Live stream window** (Screens > Live Stream…) with addresses for OBS and vMix: words over your camera on a transparent background, or the whole slide.
 - **Service log** of what was shown and when, saved as a CSV file.
 
 ### Built for a real service

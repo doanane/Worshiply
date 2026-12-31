@@ -558,9 +558,18 @@ type the PIN. The phone has four tabs:
 The phone can only do these things; changing songs, settings or the schedule is done
 on the laptop.
 
-**OBS livestream:** add a **Browser** source with address
-`http://localhost:8000/display?mode=overlay&transparent=1`, width `1920`,
-height `1080`. Black, Clear, Logo and Countdown hide the overlay.
+**Live stream (OBS or vMix):** open **Screens > Live Stream…**. It lists two addresses, each with
+**Copy** and **Check**:
+
+- **Words over your camera:** `/display?mode=overlay&transparent=1`. Transparent, with the words in
+  the lower third. Black, Clear, Logo and Countdown hide it.
+- **The whole slide:** `/display?mode=stream`. The slide with its background, picture or video.
+
+In **OBS**, Sources, **+**, Browser: paste the address, set Width `1920` and Height `1080`. In
+**vMix**, Add Input, Web Browser, with the same size. Put your camera under it. What goes live in
+Worshiply appears in the stream at the same moment. If OBS or vMix is on another computer, choose that
+computer's address in the list. To reach Facebook or YouTube, copy the stream key from their live page
+into OBS under Settings, Stream, then Start Streaming.
 
 **File > Service log** shows which songs went on screen and when; it saves as a CSV
 file.
