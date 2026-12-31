@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.22.2";
+export const VERSION = "1.22.3";
 export const SHA256 = "504c3bad5b144081d9c76d5d8fc6048fa83fb233b07869bc1c12832572df16e3";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,20 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.22.3",
+    when: "December 2026",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "The last page of Setup shows its two tick-boxes in full, with room of their own, on any screen scale.",
+          "A thicker keyboard focus outline, so you can see where you are when moving with the Tab key.",
+          "If Windows is set to reduce motion, Worshiply's own animations stop too.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.22.2",
     when: "December 2026",

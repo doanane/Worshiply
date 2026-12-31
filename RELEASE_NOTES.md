@@ -1,3 +1,9 @@
+## What's new in 1.22.3
+
+- **The last page of Setup shows its tick-boxes in full.** "Open Worshiply" and "Visit the Worshiply website" sit under the finished text with room of their own, so they are not hidden or overlapped on any screen scale.
+- **A clearer keyboard focus.** When you move through the app with the Tab key, the control you are on has a thicker outline that stays inside it.
+- **Less motion on request.** If Windows is set to reduce motion, Worshiply's own animations stop too.
+
 ## What's new in 1.22.2
 
 - **Drag a theme onto the schedule.** Drop a theme from the Themes tab on a song, a Bible passage or a presentation in the schedule, and it takes that look at once.
