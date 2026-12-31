@@ -385,7 +385,6 @@
   text-overflow: ellipsis;
 }
 
-#finder-audd,
 #finder-other {
   flex: none;
   align-self: flex-start;

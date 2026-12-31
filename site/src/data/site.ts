@@ -1,6 +1,6 @@
 export const REPO = "https://github.com/doanane/Worshiply";
 export const VERSION = "1.22.2";
-export const SHA256 = "d8eb6fa0f706635f8d4952ce8a47aae324b60f7befc5681812ea2cbc79f86cf0";
+export const SHA256 = "504c3bad5b144081d9c76d5d8fc6048fa83fb233b07869bc1c12832572df16e3";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
 export type Platform = {
@@ -37,6 +37,9 @@ export const releases: Release[] = [
           "Drag a theme from the Themes tab onto a song, Bible passage or presentation in the schedule and it takes that look.",
           "The library tab you are on is raised and lighter, like a folder tab.",
           "Online lyrics search also looks at NetEase, LyricsMania and Paroles.net when the usual sites do not have the song.",
+          "AudD is removed: no paid service is used any more.",
+          "A logo picture now fills the whole live screen with nothing behind it.",
+          "Saving a picture or video as a theme adds a new theme and no longer replaces the one you have.",
         ],
       },
     ],

@@ -52,7 +52,6 @@ DEFAULTS: dict[str, Any] = {
     "ai_key": "",  # the church's key for that service
     "ai_model_found": "",  # the Google model that answered last (not shown)
     "ai_model": "",  # "" is the service's cheap default
-    "audd_token": "",  # the church's own AudD account, for recognition
     "listen_engine": "auto",  # auto, whisper or browser
     "whisper_language": "en",  # en, or auto to let the model guess
     "follow_mode": "time",  # automatic slides: time, words or both

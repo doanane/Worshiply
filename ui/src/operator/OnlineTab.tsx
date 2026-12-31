@@ -106,7 +106,6 @@ export function OnlineTab() {
           </div>
           <p id="finder-status" role="status">{view.status}</p>
           <p id="finder-heard">{view.heard}</p>
-          <button id="finder-audd" type="button" title="Uses one request from your AudD account" hidden={!view.auddButton} disabled={view.auddDisabled} onClick={() => void finder.askAudd()}>Ask AudD (uses 1 request)</button>
           <button id="finder-other" type="button" title="Gospel songs only, unless you ask" hidden={!view.otherButton} disabled={view.otherDisabled} onClick={() => void finder.searchOthers()}>Show other songs</button>
           <ul id="finder-results">
             {view.results.map((result: Result) => (

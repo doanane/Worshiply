@@ -287,7 +287,7 @@ export function SlideView({
       <div className="sv-media">
         <MediaLayer media={media} visible={screen === "media"} play={playMedia} sound={sound} onBlocked={onBlocked} resume={resume} />
       </div>
-      <div className="sv-extra">
+      <div className={`sv-extra${screen === "logo" && settings.logo_url ? " sv-extra-logo" : ""}`}>
         {screen === "logo" &&
           (settings.logo_url ? (
             <img className="sv-logo" src={settings.logo_url} alt="" />

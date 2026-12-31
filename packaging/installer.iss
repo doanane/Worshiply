@@ -84,3 +84,16 @@ begin
   else
     Result := ExpandConstant('{localappdata}\Worshiply');
 end;
+
+{ The tick-boxes on the last page sit under the finished text, with room for both, so none is hidden or overlapped. }
+procedure CurPageChanged(CurPageID: Integer);
+var
+  Below: Integer;
+begin
+  if CurPageID = wpFinished then
+  begin
+    Below := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
+    WizardForm.RunList.Top := Below;
+    WizardForm.RunList.Height := WizardForm.FinishedPage.ClientHeight - Below - ScaleY(8);
+  end;
+end;

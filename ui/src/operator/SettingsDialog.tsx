@@ -24,7 +24,6 @@ type Values = {
   whisper_language: string;
   follow_mode: string;
   follow_seconds: number;
-  audd_token: string;
   ai_provider: string;
   ai_key: string;
   ai_model: string;
@@ -49,7 +48,7 @@ type SpeechModel = { installed: boolean; can_download: boolean; megabytes: numbe
 
 const KEYS: (keyof Values)[] = [
   "lines_per_slide", "font_min", "same_size", "highlight_words", "highlight_color", "auto_save_online", "auto_save_schedule", "remote_pin", "three_as_e",
-  "logo_media", "church_name", "listen_engine", "whisper_language", "follow_mode", "follow_seconds", "audd_token",
+  "logo_media", "church_name", "listen_engine", "whisper_language", "follow_mode", "follow_seconds",
   "ai_provider", "ai_key", "ai_model", "check_updates", "scripture_listen", "scripture_confirm",
 ];
 
@@ -58,7 +57,7 @@ const SECTIONS = [
   { id: "general", group: 0, label: "General", tone: "grey", words: "church name search schedule save automatically", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" },
   { id: "updates", group: 0, label: "Updates", tone: "grey", words: "version new release notify", icon: "M12 17V7M7.5 11.5 12 7l4.5 4.5M5 20h14" },
   { id: "slides", group: 1, label: "Slides", tone: "red", words: "lines text size screen colour word", icon: "M3 5h18v11H3zM8 20h8M12 16v4" },
-  { id: "listening", group: 1, label: "Listening", tone: "orange", words: "microphone whisper speech audio audd scripture bible verse spoken said", icon: "M5 10v4M8.5 7v10M12 4v16M15.5 8v8M19 10.5v3" },
+  { id: "listening", group: 1, label: "Listening", tone: "orange", words: "microphone whisper speech audio scripture bible verse spoken said", icon: "M5 10v4M8.5 7v10M12 4v16M15.5 8v8M19 10.5v3" },
   { id: "auto", group: 1, label: "Automatic slides", tone: "blue", words: "follow time singing", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5 3.5-5 3.5z" },
   { id: "network", group: 1, label: "Network", tone: "indigo", words: "phone remote pin obs address stream", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
   { id: "media", group: 2, label: "Media", tone: "teal", words: "logo picture", icon: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01" },
@@ -158,7 +157,6 @@ export function SettingsDialog() {
         lines_per_slide: Number(values.lines_per_slide),
         font_min: Number(values.font_min),
         follow_seconds: Number(values.follow_seconds),
-        audd_token: values.audd_token.trim(),
         ai_key: values.ai_key.trim(),
         ai_model: values.ai_model.trim(),
         church_name: values.church_name.trim(),
@@ -455,11 +453,6 @@ export function SettingsDialog() {
                   </span>
                 </Row>
               </Group>
-                <Group title="Song recognition (AudD)">
-                  <Row label="AudD token" hint="Paid and optional. Used only when you press Ask AudD." htmlFor="set-audd">
-                    <input id="set-audd" type="text" maxLength={100} autoComplete="off" spellCheck={false} value={values.audd_token ?? ""} onChange={(e) => set("audd_token", e.target.value)} />
-                  </Row>
-                </Group>
               </>
               </div>
             )}

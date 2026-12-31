@@ -2,7 +2,6 @@
 //  - singing is turned into words, either by Whisper on this laptop (sent in
 //    short pieces) or by the browser's speech recognition;
 //  - a level meter shows whether any sound is arriving;
-//  - with an AudD token, a short clip is sent to recognise a recording.
 
 type Recognition = {
   lang: string;

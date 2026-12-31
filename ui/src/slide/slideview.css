@@ -60,9 +60,15 @@
   display: flex;
 }
 
+/* A logo picture fills the screen, with nothing of the song's background behind it. */
+.sv-extra-logo {
+  background: #000;
+}
+
 .sv-logo {
-  max-width: 70%;
-  max-height: 70%;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--media-fit, cover);
 }
 
 .sv-church {

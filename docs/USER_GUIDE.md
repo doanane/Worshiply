@@ -272,8 +272,10 @@ can be sorted (click Reference or Scripture) and its columns pulled wider.
 
 **Themes.** The Themes tab has Song, Scripture and Presentation lists. Right-click a theme
 and choose *Make default* to say which one new songs, passages or presentations use.
-In Media, right-click a picture or video and choose **Copy to Theme** to put it in one of
-those themes.
+In Media, right-click a picture or video and choose **Copy to Theme**, then **New Song
+Theme**, **New Scripture Theme** or **New Presentation Theme**. It is added to your themes
+as a new one. The themes you already have, and the pictures and videos in them, are not
+changed.
 
 **Look.** Right-click a theme in the Themes tab and choose **Use for scripture**. New
 passages use it. To change one passage, drag a picture or video from Media onto it in the
@@ -482,13 +484,6 @@ microphone, a line under the Live screen shows what it heard. A phone playing in
 Up to **5 lines** can be put on a slide (**Settings**, or the Lines buttons under the
 preview).
 
-### AudD (optional, paid)
-
-Everything works without it, and **nothing is sent to AudD on its own**. If a token
-is entered in **Settings**, an **Ask AudD** button appears after a search or after
-listening. Each press uses one request: it searches inside lyrics, or recognises
-the recording just heard. Empty the box to remove the button.
-
 ### Date added, Select all and Send
 
 At the right of the song list: **Added** shows only the songs added today, in the last
@@ -609,7 +604,7 @@ the display and stage screens, and change slides only with the PIN.
 
 Goes to the internet only when you use these:
 
-- **Search online:** the words typed, to lrclib.net (and AudD with a token).
+- **Search online:** the words typed, to lrclib.net and the other lyrics websites.
 - **Auto slides:** the song's title and singer, to lrclib.net, to get the time of
   each line (once per song).
 - **Search by a line:** the line typed, to DuckDuckGo (to learn which song it is
@@ -621,8 +616,7 @@ Goes to the internet only when you use these:
 - **AI Assistant:** what is typed in that tab, and the last few answers, to the AI
   service chosen in Settings (OpenAI, Google, Anthropic, Groq or OpenRouter).
 - **Listen:** words heard, to the same services. With Chrome speech the sound
-  goes to Google (Microsoft in Edge); with Whisper it stays on the laptop. With
-  an AudD token a 12-second clip goes to AudD.
+  goes to Google (Microsoft in Edge); with Whisper it stays on the laptop.
 
 Most songs are protected by copyright. Finding lyrics online does not give
 permission to project or livestream them. Ask your leaders about a licence (for
