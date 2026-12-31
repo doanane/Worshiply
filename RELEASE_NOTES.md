@@ -1,3 +1,7 @@
+## What's new in 1.23.1
+
+- **The last page of Setup shows its tick-boxes in full** on laptops where the edge of the first box was cut off.
+
 ## What's new in 1.23.0
 
 - **Control OBS from Worshiply.** In **Screens > Live Stream…**, connect to OBS Studio and start or stop streaming and recording, switch scenes, and add Worshiply to OBS in one click. Starting a stream asks you first. In OBS turn on **Tools, WebSocket Server Settings, Enable WebSocket Server** and type its password in Worshiply.
