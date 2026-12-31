@@ -96,6 +96,7 @@ def prepare(number: str) -> None:
         PREPARED / "library" / "songs.jsonl.gz",
     )
     shutil.copy2(ROOT / "data" / "library" / "bible.json.gz", PREPARED / "library" / "bible.json.gz")
+    shutil.copytree(ROOT / "data" / "library" / "bibles", PREPARED / "library" / "bibles")  # more public-domain Bibles
     if WITH_MODEL:
         target = PREPARED / "models" / MODEL.name
         target.mkdir(parents=True)

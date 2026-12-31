@@ -138,9 +138,10 @@ class Bible:
     Each added Bible is one file with a small summary beside it, so listing fifty Bibles reads
     fifty small files; a Bible's text is read only when it is opened."""
 
-    def __init__(self, path: Path | None, folder: Path | None = None) -> None:
+    def __init__(self, path: Path | None, folder: Path | None = None, shipped: Path | None = None) -> None:
         self._path = path  # the Bibles that come with the app
         self._folder = folder  # the ones added later, a file each
+        self._shipped = shipped  # more public-domain Bibles that come with the app, read when opened
         self._lock = threading.RLock()
         self._index: list[dict] | None = None  # summaries, in order
         self._texts: dict[str, dict] = {}  # opened Bibles, the latest last
@@ -163,10 +164,14 @@ class Bible:
 
     def _read(self, ident: str) -> dict | None:
         """One added Bible's whole text, or None when its file cannot be read."""
-        if not self._folder:
-            return None
+        for place in (self._folder, self._shipped):
+            if place and (place / f"{ident}.json.gz").is_file():
+                return self._open(place, ident)
+        return None
+
+    def _open(self, place: Path, ident: str) -> dict | None:
         try:
-            with gzip.open(self._folder / f"{ident}.json.gz", "rt", encoding="utf-8") as f:
+            with gzip.open(place / f"{ident}.json.gz", "rt", encoding="utf-8") as f:
                 data = json.load(f)
             close_up(data["books"])
             tidy(data["books"])  # openings printed in capitals are made ordinary sentences
@@ -179,8 +184,17 @@ class Bible:
         for version in self._builtin():
             self._texts[version["id"]] = version  # these two stay in memory
             found.append(_summary(version))
+        taken = {v["id"] for v in found}
+        if self._shipped and self._shipped.is_dir():
+            for file in sorted(self._shipped.glob("*.meta.json")):
+                try:
+                    summary = json.loads(file.read_text(encoding="utf-8"))
+                    if summary["id"] not in taken and (self._shipped / f"{summary['id']}.json.gz").is_file():
+                        found.append(summary)
+                        taken.add(summary["id"])
+                except (OSError, ValueError, KeyError):
+                    continue  # one damaged summary must not hide the others
         if self._folder and self._folder.is_dir():
-            taken = {v["id"] for v in found}
             for file in sorted(self._folder.glob("*.json.gz")):
                 ident = file.name[: -len(".json.gz")]
                 if ident in taken:
@@ -281,7 +295,7 @@ class Bible:
         """Delete a Bible that was added. The two that come with the app stay."""
         with self._lock:
             found = next((v for v in self._summaries() if v["id"] == ident), None)
-            if found is None or found.get("builtin") or self._folder is None:
+            if found is None or found.get("builtin") or self._folder is None or not (self._folder / f"{ident}.json.gz").is_file():
                 raise LookupError("That Bible cannot be removed.")
             (self._folder / f"{ident}.json.gz").unlink(missing_ok=True)
             (self._folder / f"{ident}.meta.json").unlink(missing_ok=True)
