@@ -5,7 +5,7 @@ dialog {
   width: min(760px, 94vw);
   max-height: 92vh;
   padding: 16px;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--header);
   color: inherit;
@@ -177,7 +177,7 @@ dialog h3 {
   z-index: 20;
   min-width: 230px;
   padding: 3px;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   background: var(--header);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
 }
@@ -920,7 +920,7 @@ dialog.sync {
   margin: 0;
   padding: 3px;
   list-style: none;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   background: var(--header);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
 }
@@ -1237,11 +1237,11 @@ dialog.sync {
 .al-style { min-width: 26px; }
 .al-style.on { background: #31456b; color: #fff; }
 .al-menu { position: relative; }
-.al-pop { position: absolute; z-index: 5; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 190px; border: 1px solid #6a6a6a; background: var(--header); }
+.al-pop { position: absolute; z-index: 5; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 190px; border: 1px solid var(--line); background: var(--header); }
 .al-pop button { padding: 5px 10px; border: 0; text-align: left; }
 #alert-edit .grid, #alert-simple .grid { grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
 .al-anchor { position: relative; display: inline-flex; }
-.al-dropdown { position: absolute; z-index: 30; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 240px; max-height: 70vh; overflow-y: auto; border: 1px solid #6a6a6a; background: var(--header); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
+.al-dropdown { position: absolute; z-index: 30; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 240px; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); background: var(--header); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
 .al-dropdown button { padding: 6px 12px; border: 0; border-radius: 0; background: transparent; text-align: left; font-size: 13px; }
 .al-dropdown button:hover:not(:disabled) { background: #31456b; }
 .al-dropdown hr { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--seam); }
