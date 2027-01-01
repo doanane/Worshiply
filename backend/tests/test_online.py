@@ -253,3 +253,36 @@ def test_one_shared_phrase_does_not_name_a_song():
     assert score_match("oh oh yeah yeah oh oh", "Any", other) == 0
     real = "Way maker, miracle worker, promise keeper\nLight in the darkness, my God"
     assert score_match(heard, "Way Maker", real) >= 75
+
+
+def test_a_failed_request_is_tried_once_more(monkeypatch):
+    calls = []
+
+    class Answer:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def read(self, *_):
+            return b"[]"
+
+    def flaky(request, timeout=None):
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("the connection had just woken up")
+        return Answer()
+
+    monkeypatch.setattr(online.urllib.request, "urlopen", flaky)
+    assert online._open(online.urllib.request.Request("http://x"), pause=0) == []
+    assert len(calls) == 2
+
+
+def test_two_failures_say_the_internet_could_not_be_reached(monkeypatch):
+    def down(request, timeout=None):
+        raise OSError("down")
+
+    monkeypatch.setattr(online.urllib.request, "urlopen", down)
+    with pytest.raises(online.OnlineError, match="Could not reach the internet"):
+        online._open(online.urllib.request.Request("http://x"), pause=0)
