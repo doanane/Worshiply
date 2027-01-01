@@ -257,7 +257,7 @@ dialog .stack {
 
 #template-grid {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  max-height: 55vh;
+  max-height: 210px;
   margin-top: 8px;
 }
 
@@ -800,7 +800,7 @@ dialog .stack {
 }
 .ed-inspector {
   overflow-y: auto;
-  max-height: 55vh;
+  max-height: 210px;
   border-left: 1px solid var(--seam);
   padding-left: 10px;
 }
@@ -1303,6 +1303,8 @@ dialog.sync {
   border: 1px solid var(--edge);
   background: var(--panel);
   box-shadow: 0 6px 18px #0009;
+  max-height: 210px;
+  overflow-y: auto;
 }
 
 .sc-picker-list h5 {
@@ -1459,4 +1461,57 @@ dialog.sync {
 
 #stream .obs-go button.live.on {
   background: #c0392b;
+}
+
+/* ---- screen configuration: NDI and placeholder outputs in the Output list */
+
+.sc-picker-list h5:not(:first-child) {
+  margin-top: 10px;
+}
+
+.sc-out {
+  display: flex;
+  align-items: center;
+}
+
+.sc-out.on {
+  background: #31456b;
+}
+
+.sc-out > button:first-child {
+  flex: 1;
+}
+
+.sc-picker-list .sc-out-remove {
+  flex: none;
+  width: 28px;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.sc-picker-list .sc-out-remove:hover {
+  color: #fff;
+  background: #8a2a2a;
+}
+
+.sc-new > button {
+  justify-content: space-between;
+  padding-left: 28px;
+}
+
+.sc-new > button:hover,
+.sc-sizes button:hover {
+  background: #31456b;
+}
+
+.sc-sizes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 2px 0 2px 28px;
+}
+
+.sc-picker-empty {
+  margin: 0 0 6px;
+  color: var(--muted);
 }
