@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.23.1";
+export const VERSION = "1.24.0";
 export const SHA256 = "7b0e00db27569f294512ab40cfee04da38987fb4cf501faaa2962a4a2dc640df";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -28,10 +28,17 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
   {
-    version: "1.23.1",
-    when: "December 2026",
+    version: "1.24.0",
+    when: "January 2027",
     groups: [
-      { title: "New", items: ["The word Live blinks on the button while the live screen is on: out for 1.5 seconds, back for 1.5 seconds."] },
+      {
+        title: "New",
+        items: [
+          "NDI output: the live slide as an NDI source for OBS, vMix and other computers on your network, from 720p to 4K.",
+          "Placeholder screens, for setting things up with no projector.",
+          "The word Live blinks on the button while the live screen is on: out for 1.5 seconds, back for 1.5 seconds.",
+        ],
+      },
       { title: "Fixed", items: ["The last page of Setup shows its tick-boxes in full on laptops where the edge of the first box was cut off."] },
     ],
   },
