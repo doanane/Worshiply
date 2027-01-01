@@ -1,3 +1,9 @@
+## What's new in 1.24.1
+
+- **Find a song tries again.** When the internet blinks for a moment, the lyrics search tries once more before giving up, so a song that exists is not reported as missing.
+- **Find a song says what went wrong.** If the search could not reach the internet, it says so and asks you to try again, instead of saying no lyrics were found.
+- **One more free lyrics source** (Lyrics.ovh) is asked when the other sites do not have the song.
+
 ## What's new in 1.24.0
 
 - **NDI output.** In **Screens > Configure Screens…**, open the **Output** list and choose **New NDI** with a size from 720p to 4K. Switch Audience on and the live slide goes out as an NDI source that OBS, vMix and other computers on your network can take, live as you change slides.
