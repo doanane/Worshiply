@@ -1,7 +1,9 @@
-## What's new in 1.23.1
+## What's new in 1.24.0
 
+- **NDI output.** In **Screens > Configure Screens…**, open the **Output** list and choose **New NDI** with a size from 720p to 4K. Switch Audience on and the live slide goes out as an NDI source that OBS, vMix and other computers on your network can take, live as you change slides.
+- **Placeholder screens** for setting things up with no projector.
+- **The word Live blinks** while the live screen is on, out for 1.5 seconds and back for 1.5 seconds.
 - **The last page of Setup shows its tick-boxes in full** on laptops where the edge of the first box was cut off.
-- **The word Live blinks.** While the live screen is on, the word Live on the button goes out for 1.5 seconds and comes back for 1.5 seconds.
 
 ## What's new in 1.23.0
 
