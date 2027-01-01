@@ -1,5 +1,5 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.24.0";
+export const VERSION = "1.24.1";
 export const SHA256 = "007e1519bc1b0cbc4f949e15e12069779a3e9e8dfa00573f0c508e8d1e1ef525";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
@@ -27,6 +27,20 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.24.1",
+    when: "January 2027",
+    groups: [
+      {
+        title: "Fixed",
+        items: [
+          "Find a song tries again when the internet blinks, so a song that exists is not reported as missing.",
+          "Find a song says when it could not reach the internet, instead of saying no lyrics were found.",
+          "One more free lyrics source is asked when the other sites do not have the song.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.24.0",
     when: "January 2027",
