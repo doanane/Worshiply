@@ -1,6 +1,6 @@
 """The live screens: which monitors there are, and opening each full screen on one."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import HTTPException, Query, Request
 from pydantic import BaseModel, Field
@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 from app.api import operator_router
 from app.desktop.output import OutputUnavailable, choose_monitor, list_monitors
 from app.desktop.window import find_browser
+from app.streaming import ndi
+from app.streaming.virtual import NDI, kind_of_output
 from app.services import Services, ServicesDep
 
 router = operator_router()
@@ -27,9 +29,12 @@ def _projector(s: Services, screen: int):
 def _state(s: Services) -> dict:
     return {
         "monitors": list_monitors(),
-        "open": s.projector.is_open(),
+        "open": s.projector.is_open() or s.virtual.is_on(),
         "open2": s.projector2.is_open(),
         "supported": find_browser() is not None,
+        "virtual": s.virtual.all(),
+        "ndi": ndi.available() and find_browser() is not None,
+        "virtual_error": s.virtual.error,
     }
 
 
@@ -52,7 +57,7 @@ def output(s: ServicesDep):
 
 @router.get("/output/status")
 def output_status(s: ServicesDep):
-    return {"open": s.projector.is_open(), "open2": s.projector2.is_open()}
+    return {"open": s.projector.is_open() or s.virtual.is_on(), "open2": s.projector2.is_open()}
 
 
 @router.post("/output/alive")
@@ -61,8 +66,37 @@ def output_alive(s: ServicesDep, screen: Screen = 1):
     return {"open": _projector(s, screen).seen()}
 
 
+class NewOutput(BaseModel):
+    kind: Literal["ndi", "placeholder"]
+    size: Literal["720p", "1080p", "4K"] = "1080p"
+    fps: Literal[25, 30, 50, 60] = 30
+
+
+@router.post("/output/virtual")
+def add_virtual(body: NewOutput, s: ServicesDep):
+    """Make an NDI source or a placeholder, to choose as the output."""
+    if body.kind == NDI and not ndi.available():
+        raise HTTPException(501, "NDI is not available on this computer.")
+    return s.virtual.add(body.kind, body.size, body.fps)
+
+
+@router.delete("/output/virtual")
+def remove_virtual(id: str, s: ServicesDep):
+    if not s.virtual.remove(id):
+        raise HTTPException(404, "There is no such output.")
+    return {"ok": True}
+
+
 @router.post("/output/open")
 def open_output(body: OpenScreen, request: Request, s: ServicesDep, screen: Screen = 1):
+    wanted = body.monitor or s.settings.get("screen_output")
+    if screen == 1 and kind_of_output(wanted):
+        port = request.url.port or 80
+        try:
+            s.virtual.start(wanted, f"http://localhost:{port}/display?mode=stream")
+        except RuntimeError as error:
+            raise HTTPException(501, str(error)) from error
+        return {**_state(s), "open": True}
     monitors = list_monitors()
     monitor = _monitor_for(s, monitors, screen, body.monitor)
     port = request.url.port or 80
@@ -77,6 +111,8 @@ def open_output(body: OpenScreen, request: Request, s: ServicesDep, screen: Scre
 @router.post("/output/close")
 def close_output(s: ServicesDep, screen: Screen = 1):
     _projector(s, screen).close()
+    if screen == 1:
+        s.virtual.stop()
     s.hub.publish({"type": "close_screen", "screen": screen})  # a live screen in a window of the browser closes itself
     if screen == 1 and s.settings.get("screen_test"):
         s.settings.set("screen_test", "")
