@@ -116,3 +116,9 @@ def test_the_online_search_tries_the_other_websites_only_when_the_title_is_missi
     result = online.search("oceans hillsong united", everything=True)
     assert asked == ["oceans hillsong united"]
     assert result["results"][0]["title"] == "Oceans"
+
+
+def test_lyrics_ovh_answers_when_the_others_do_not_have_the_song():
+    ovh = json.dumps({"lyrics": "Line one\r\n\r\nLine two\nLine three\nLine four\nLine five"})
+    found = sources({"https://api.lyrics.ovh/v1/Hillsong%20United/Oceans": ovh}).find("oceans hillsong united")
+    assert found[0]["source"] == "Lyrics.ovh" and found[0]["lyrics"].startswith("Line one\nLine two")

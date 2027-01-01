@@ -89,6 +89,7 @@ class LyricSources:
             ("netease", self._netease),
             ("lyricsmania", self._lyricsmania),
             ("parolesnet", self._paroles),
+            ("lyricsovh", self._ovh),
         ]
 
     def find(self, text: str) -> list[dict]:
@@ -189,6 +190,12 @@ class LyricSources:
         match = _LYRICS_MANIA.search(page)
         return page_text(match.group(1)) if match else ""
 
+    def _ovh(self, title: str, artist: str) -> str:
+        quote = urllib.parse.quote
+        answer = json.loads(self._fetch(f"https://api.lyrics.ovh/v1/{quote(artist, safe='')}/{quote(title, safe='')}"))
+        text = answer.get("lyrics", "") if isinstance(answer, dict) else ""
+        return "\n".join(line.rstrip() for line in text.replace("\r", "").split("\n") if line.strip()) if text else ""
+
     def _paroles(self, title: str, artist: str) -> str:
         page = self._fetch(f"https://www.paroles.net/{_slug(artist, '-')}/paroles-{_slug(title, '-')}")
         match = _PAROLES.search(page)
@@ -204,4 +211,4 @@ def has_title(text: str, songs: list[dict]) -> bool:
 
 
 def name_of(key: str) -> str:
-    return {"netease": "NetEase", "lyricsmania": "LyricsMania", "parolesnet": "Paroles.net"}.get(key, key)
+    return {"netease": "NetEase", "lyricsmania": "LyricsMania", "parolesnet": "Paroles.net", "lyricsovh": "Lyrics.ovh"}.get(key, key)
