@@ -29,6 +29,7 @@ which comes with the package.
 | RapidFuzz | MIT |
 | Pillow | HPND (MIT-style) |
 | NumPy | BSD-3-Clause |
+| NDI runtime (ndi-python) | NDI SDK licence. NDI® is a registered trademark of Vizrt Group. |
 | ONNX Runtime | MIT |
 | faster-whisper, CTranslate2 | MIT |
 | OpenAI Whisper model (`data/models/whisper-base`) | MIT |
