@@ -10,6 +10,10 @@ import type { Live, Settings } from "../slide/types";
 const options = new URLSearchParams(location.search);
 const OVERLAY = options.get("mode") === "overlay";
 const TRANSPARENT = options.get("transparent") === "1";
+// /display?mode=stream is the whole slide, background and video included, for OBS or vMix.
+const STREAM = options.get("mode") === "stream";
+// A source in OBS or vMix: nobody clicks it, and it never closes itself.
+const PASSIVE = OVERLAY || STREAM;
 const CLOSE_AFTER = 12000;
 // /display is the main screen; /display?screen=2 is the second one, with its own content.
 const SCREEN = options.get("screen") === "2" ? 2 : 1;
@@ -29,7 +33,7 @@ export function Display() {
 
   // Click or tap the live screen to go to the next slide, as in EasyWorship.
   useEffect(() => {
-    if (OVERLAY) return;
+    if (PASSIVE) return;
     const onClick = () => void fetch(`/api/live?screen=${SCREEN}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "next" }) }).catch(() => {});
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -37,7 +41,7 @@ export function Display() {
 
   // Esc closes the live screen when it covers the whole monitor and has no buttons of its own.
   useEffect(() => {
-    if (OVERLAY) return;
+    if (PASSIVE) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       void fetch(`/api/output/close?screen=${SCREEN}`, { method: "POST" }).catch(() => {}).finally(() => window.close());
@@ -56,6 +60,10 @@ export function Display() {
       }
     } else if (message.type === "alerts") setAlerts(message as unknown as AlertsState);
     else if (message.type === "settings") setSettings(message as Settings);
+    else if (message.type === "close_screen") {
+      // Live was switched off in Worshiply: a live screen in a window of the browser closes itself.
+      if (!PASSIVE && ((message as { screen?: number }).screen ?? 1) === SCREEN) window.close();
+    }
     else if (message.type === "state" && ((message as { screen?: number }).screen ?? 1) === SCREEN) {
       live.current = message as Live;
       setHighlight(null);
@@ -66,20 +74,30 @@ export function Display() {
   // Worshiply was closed: close this window too, after a pause in case it is only
   // restarting. The last slide stays up until then.
   useEffect(() => {
-    if (online) return;
+    if (online || PASSIVE) return;
     const timer = window.setTimeout(() => window.close(), CLOSE_AFTER);
     return () => window.clearTimeout(timer);
   }, [online]);
 
   // The Live button of the main window asks whether this screen is open, and can close it.
   useEffect(() => {
-    if (OVERLAY || !("BroadcastChannel" in window)) return;
+    if (PASSIVE || !("BroadcastChannel" in window)) return;
     const channel = new BroadcastChannel(SCREEN === 2 ? "nnwom-projector-2" : "nnwom-projector");
     channel.onmessage = (event) => {
       if (event.data === "ping") channel.postMessage("here");
       else if (event.data === "close") window.close();
     };
     return () => channel.close();
+  }, []);
+
+  // Tell Worshiply every second that this live screen is open. That is how the Live button knows
+  // it is on, and goes off by itself when this window is closed.
+  useEffect(() => {
+    if (PASSIVE) return;
+    const beat = () => void fetch(`/api/output/alive?screen=${SCREEN}`, { method: "POST" }).catch(() => {});
+    beat();
+    const timer = window.setInterval(beat, 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // The pointer is never shown on the live screen.
@@ -90,7 +108,7 @@ export function Display() {
   // A fixed shape (16:9, 4:3) is drawn as large as fits, with the screen colour around it.
   const [shapeW, shapeH] = (settings.screen_ratio ?? "auto").split(":").map(Number);
   const size =
-    OVERLAY || !shapeH
+    PASSIVE || !shapeH
       ? { width: "100%", height: "100%" }
       : { width: `min(100vw, calc(100vh * ${shapeW} / ${shapeH}))`, height: `min(100vh, calc(100vw * ${shapeH} / ${shapeW}))` };
 
@@ -100,9 +118,9 @@ export function Display() {
 
   return (
     <>
-      <div className="fixed inset-0 flex items-center justify-center" style={{ background: OVERLAY ? undefined : (settings.screen_color ?? "#000000") }}>
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: OVERLAY || (STREAM && TRANSPARENT) ? undefined : (settings.screen_color ?? "#000000") }}>
         <div className="relative" style={size}>
-        {settings.screen_test && !OVERLAY && <TestPattern kind={settings.screen_test} />}
+        {settings.screen_test && !PASSIVE && <TestPattern kind={settings.screen_test} />}
         <SlideView
           content={withAlerts}
           onAlertDone={alertDone}

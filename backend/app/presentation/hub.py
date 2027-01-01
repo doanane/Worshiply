@@ -1,6 +1,7 @@
 """Passes live updates to every connected screen."""
 
 import asyncio
+import logging
 
 
 class Hub:
@@ -13,6 +14,11 @@ class Hub:
         self._queues: set[asyncio.Queue] = set()
         self._local: set[asyncio.Queue] = set()
         self._operators: set[asyncio.Queue] = set()
+        self._listeners: list = []
+
+    def listen(self, listener) -> None:
+        """`listener(message)` is called for every message published, on the thread that publishes it."""
+        self._listeners.append(listener)
 
     def bind(self, loop: asyncio.AbstractEventLoop) -> None:
         self._loop = loop
@@ -42,6 +48,11 @@ class Hub:
         self._local.discard(queue)
 
     def publish(self, message: dict) -> None:
+        for listener in self._listeners:
+            try:
+                listener(message)
+            except Exception:  # a listener must never stop a screen from updating
+                logging.getLogger(__name__).exception("A hub listener failed")
         if self._loop and not self._loop.is_closed():
             self._loop.call_soon_threadsafe(self._deliver, message)
 

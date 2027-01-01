@@ -5,7 +5,7 @@ dialog {
   width: min(760px, 94vw);
   max-height: 92vh;
   padding: 16px;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--header);
   color: inherit;
@@ -177,7 +177,7 @@ dialog h3 {
   z-index: 20;
   min-width: 230px;
   padding: 3px;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   background: var(--header);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
 }
@@ -920,7 +920,7 @@ dialog.sync {
   margin: 0;
   padding: 3px;
   list-style: none;
-  border: 1px solid #6a6a6a;
+  border: 1px solid var(--line);
   background: var(--header);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
 }
@@ -1237,11 +1237,11 @@ dialog.sync {
 .al-style { min-width: 26px; }
 .al-style.on { background: #31456b; color: #fff; }
 .al-menu { position: relative; }
-.al-pop { position: absolute; z-index: 5; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 190px; border: 1px solid #6a6a6a; background: var(--header); }
+.al-pop { position: absolute; z-index: 5; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 190px; border: 1px solid var(--line); background: var(--header); }
 .al-pop button { padding: 5px 10px; border: 0; text-align: left; }
 #alert-edit .grid, #alert-simple .grid { grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
 .al-anchor { position: relative; display: inline-flex; }
-.al-dropdown { position: absolute; z-index: 30; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 240px; max-height: 70vh; overflow-y: auto; border: 1px solid #6a6a6a; background: var(--header); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
+.al-dropdown { position: absolute; z-index: 30; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 240px; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); background: var(--header); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
 .al-dropdown button { padding: 6px 12px; border: 0; border-radius: 0; background: transparent; text-align: left; font-size: 13px; }
 .al-dropdown button:hover:not(:disabled) { background: #31456b; }
 .al-dropdown hr { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--seam); }
@@ -1347,4 +1347,116 @@ dialog.sync {
 
 .sc-picker-name small {
   color: var(--dim, #9a9a9a);
+}
+
+/* ---- live stream: the addresses OBS and vMix read */
+
+#stream {
+  width: min(680px, 94vw);
+}
+
+#stream .stream-ways {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#stream .stream-ways li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: var(--box);
+}
+
+#stream .hint {
+  color: var(--muted);
+}
+
+#stream .stream-where {
+  margin: 0;
+}
+
+#stream dl.stream-steps {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 14px;
+}
+
+#stream dl.stream-steps dt {
+  font-weight: 600;
+}
+
+#stream dl.stream-steps dd {
+  margin: 0 0 6px;
+  color: #c4c4c4;
+}
+
+#stream .copy code {
+  flex: 1;
+  max-width: none;
+}
+
+/* ---- live stream: OBS Studio control */
+
+#stream .obs {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: var(--box);
+}
+
+#stream .obs h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+#stream .obs-state {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#stream .obs-state.on {
+  color: #62bdf7;
+}
+
+#stream .obs-connect,
+#stream .obs-auto {
+  display: grid;
+  gap: 8px;
+}
+
+#stream .obs-connect label,
+#stream .obs-auto label:not(.check) {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+#stream .obs-connect button {
+  justify-self: start;
+}
+
+#stream .obs-scenes,
+#stream .obs-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#stream .obs-scenes button.on,
+#stream .obs-go button.on {
+  background: #0a7cff;
+  color: #fff;
+}
+
+#stream .obs-go button.live.on {
+  background: #c0392b;
 }

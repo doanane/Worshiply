@@ -30,6 +30,7 @@ BOOKS = (
     "Revelation",
 )
 
+_OFFSET = 0x7FFFF  # an EasyWorship verse offset is 19 bits wide
 _BOOK_TAGS = {"book", "biblebook"}
 _VERSE_TAGS = {"verse", "vers"}
 _LINE = re.compile(r"^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z .]*?)\s*(\d{1,3})\s*[:.]\s*(\d{1,3})\s*[-\s\t.:)]*\s*(\S.*)$")
@@ -175,14 +176,25 @@ def _unmangle(text: str) -> str:
     return fixed if len(fixed) < len(text) else text
 
 
+def _text(raw: bytes) -> str:
+    """Text from an EasyWorship file: UTF-8, or Windows-1252 (curly quotes, ©) in many files."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
 def _from_ewb(raw: bytes) -> tuple[str, dict, dict]:
     """An EasyWorship Bible file: a small database with a zipped text for each book.
 
-    Each verse has an 8-byte entry whose second number holds, shifted by 10 bits, where
-    the next verse starts in the book's text."""
+    Each verse has an 8-byte entry. The first number holds, shifted by 10 bits, where the verse
+    starts in the book's text (three flag bits above that are ignored). The second number holds
+    the verse's own number, times four, in its low bits. A paraphrase that joins verses has fewer
+    entries than the chapters say, and those numbers keep every verse in its place."""
     try:
         db = sqlite3.connect(":memory:")
         db.deserialize(raw)
+        db.text_factory = _text
         head = db.execute("SELECT name, abbrev_name, lang_code, copyright, license FROM header").fetchone()
         books = db.execute("SELECT b.name, b.book_info, b.verse_info, s.stream FROM books b JOIN streams s ON s.rowid = b.rowid ORDER BY b.rowid").fetchall()
     except (sqlite3.Error, ValueError) as error:
@@ -196,20 +208,36 @@ def _from_ewb(raw: bytes) -> tuple[str, dict, dict]:
         if not 1 <= number <= len(BOOKS):
             continue
         try:
-            text = _unmangle(zlib.decompress(stream)[2:].decode("utf-8", errors="replace"))
+            text = _unmangle(_text(zlib.decompress(stream)[2:]))
             count_all = len(entries) // 8
-            starts = [0] + [struct.unpack_from("<I", entries, 8 + 8 * i)[0] >> 10 for i in range(count_all - 1)]
+            starts = [0] + [(struct.unpack_from("<I", entries, 8 + 8 * i)[0] >> 10) & _OFFSET for i in range(count_all - 1)]
+            numbers = [(struct.unpack_from("<I", entries, 8 * i + 4)[0] & 0x3FF) >> 2 for i in range(count_all)]
         except (zlib.error, struct.error) as error:
             raise BibleFileError("This Bible file is damaged.") from error
         starts.append(len(text))
+
+        def words_of(entry: int) -> str:
+            return _clean(re.sub(r"[\[\]]", "", text[starts[entry]:starts[entry + 1]]))
+
+        # The chapters by the verse numbers the file gives: a chapter starts where they begin again.
+        chapters: list[list[tuple[int, int]]] = []
+        for entry, verse_number in enumerate(numbers):
+            if not chapters or verse_number <= chapters[-1][-1][0]:
+                chapters.append([])
+            chapters[-1].append((verse_number, entry))
+        if all(numbers) and len(chapters) == (info[0] if info else 1) or (all(numbers) and len(chapters) == 1 and not info[1:]):
+            for chapter, verses in enumerate(chapters, 1):
+                for verse_number, entry in verses:
+                    _put(store, number, chapter, verse_number, words_of(entry))
+            continue
         verse = 0
-        # A book of one chapter has no list of chapters: all its verses are in chapter 1.
+        # Otherwise the list of verses in each chapter says where they fall. A book of one chapter
+        # has no such list: all its verses are in chapter 1.
         for chapter, count in enumerate(list(info[1:]) or [count_all], 1):
             for v in range(1, count + 1):
                 if verse + 1 >= len(starts):
                     break
-                words = _clean(re.sub(r"[\[\]]", "", text[starts[verse]:starts[verse + 1]]))
-                _put(store, number, chapter, v, words)
+                _put(store, number, chapter, v, words_of(verse))
                 verse += 1
     name, short, language, copyright, license_ = head
     meta = {

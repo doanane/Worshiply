@@ -23,6 +23,7 @@ export function BiblesDialog() {
   const op = useOp();
   const open = dialogs.current === "bibles";
   const picker = useRef<HTMLInputElement>(null);
+  const folderPicker = useRef<HTMLInputElement>(null);
   const [mine, setMine] = useState<Version[]>([]);
   const [online, setOnline] = useState<Listed[] | null>(null);
   const [language, setLanguage] = useState("");
@@ -130,6 +131,8 @@ export function BiblesDialog() {
     const skipped: string[] = [];
     let added = 0;
     for (const file of files) {
+      // A Bible already added from the same file is not added twice.
+      if (mine.some((v) => v.file.toLowerCase() === file.name.toLowerCase())) continue;
       try {
         await api("PUT", `/bible/import?name=${encodeURIComponent(file.name)}`, file);
         added += 1;
@@ -219,6 +222,9 @@ export function BiblesDialog() {
             <button type="button" disabled={busy !== null} onClick={() => picker.current?.click()}>
               <Icon name="import" />Import files…
             </button>
+            <button type="button" disabled={busy !== null} onClick={() => folderPicker.current?.click()}>
+              <Icon name="folder" />Import a folder…
+            </button>
           </div>
           {finding && (finding.running || finding.message) && (
             <p className="note" role="status">
@@ -229,6 +235,19 @@ export function BiblesDialog() {
                 : `${finding.message}${finding.old ? ` ${finding.old} could not be read.` : ""}`}
             </p>
           )}
+          <input
+            ref={folderPicker}
+            type="file"
+            // Edge and Chrome both read a whole folder with this.
+            webkitdirectory=""
+            hidden
+            onChange={(event) => {
+              const files = [...(event.target.files ?? [])].filter((f) => /\.ewb$/i.test(f.name) && !f.name.startsWith("._"));
+              event.target.value = "";
+              if (files.length) void importAll(files);
+              else setNote("No Bible files (.ewb) were found in that folder.");
+            }}
+          />
           <input
             ref={picker}
             type="file"

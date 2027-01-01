@@ -9,6 +9,7 @@ import io
 import json
 import re
 import threading
+import time
 import uuid
 import zipfile
 from datetime import UTC, datetime
@@ -70,10 +71,14 @@ class Sermons:
         for path in self._folder.glob("*.json") if self._folder.exists() else []:
             try:
                 sermon = json.loads(path.read_text(encoding="utf-8"))
+                written = (sermon.get("touched", 0), path.stat().st_mtime_ns)
             except (OSError, ValueError):
                 continue
-            found.append(self.summary(sermon))
-        return sorted(found, key=lambda s: s["updated"], reverse=True)
+            found.append((self.summary(sermon), written))
+        # The times are kept to the second. Two sermons touched in the same second are told apart by
+        # the finer time kept with each, so "New sermon" is always the one that goes on.
+        found.sort(key=lambda item: (item[0]["updated"], item[1]), reverse=True)
+        return [summary for summary, _ in found]
 
     @staticmethod
     def summary(sermon: dict) -> dict:
@@ -95,6 +100,7 @@ class Sermons:
                 "title": title.strip() or "Sermon of " + moment.astimezone().strftime("%d %B %Y"),
                 "started": _stamp(moment),
                 "updated": _stamp(moment),
+                "touched": time.time_ns(),
                 "lines": [],
                 "mentioned": [],
                 "quoted": [],
@@ -136,6 +142,7 @@ class Sermons:
                 moment = _now()
                 sermon["lines"].append({"at": _stamp(moment), "text": text})
                 sermon["updated"] = _stamp(moment)
+                sermon["touched"] = time.time_ns()
                 mentioned, quoted = find(text)
                 known = {p["reference"] for p in sermon["mentioned"]}
                 sermon["mentioned"] += [p for p in mentioned if p["reference"] not in known]

@@ -70,6 +70,7 @@ export function MenuBar({ onTab, onProjector, projectorOpen, onScreen2, screen2O
           { label: "Live screen", checked: projectorOpen, action: onProjector },
           { label: "Screen 2", checked: screen2Open, action: onScreen2 },
           { label: "Stage screen", action: () => document.getElementById("open-stage")?.click() },
+          { label: "Live Stream…", action: () => dialogs.open("stream") },
           LINE,
           { label: "Configure Screens…", hint: "Ctrl+Alt+1", action: () => dialogs.open("screens") },
           { label: "Test Patterns…", action: () => dialogs.open("screens", "test") },

@@ -26,7 +26,9 @@ def places(home: Path | None = None) -> list[Path]:
     """Where Bibles usually are, most likely first."""
     home = home or Path.home()
     public = Path(os.environ.get("PUBLIC", "C:/Users/Public"))
+    shared = Path(os.environ.get("PROGRAMDATA", "C:/ProgramData"))
     found = [
+        shared / "Softouch",  # EasyWorship keeps the Bibles that came with it here
         public / "Documents" / "Softouch",
         home / "Documents" / "Softouch",
         home / "Documents" / "EasyWorship",

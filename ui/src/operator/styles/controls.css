@@ -86,8 +86,8 @@ input[type="checkbox"] {
 }
 
 :focus-visible {
-  outline: 1px solid #8db4ff;
-  outline-offset: 0;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px; /* inside the control, so a panel edge never hides it */
 }
 
 kbd {

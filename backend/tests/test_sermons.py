@@ -73,3 +73,14 @@ def test_renaming_and_deleting(client):
     assert client.delete(f"/api/sermons/{sermon_id}").status_code == 204
     assert client.get(f"/api/sermons/{sermon_id}").status_code == 404
     assert client.get("/api/sermons/not-an-id").status_code == 404
+
+
+def test_a_new_sermon_made_in_the_same_second_is_the_one_that_goes_on(client, monkeypatch):
+    from app.library import sermons
+
+    moment = sermons._now()
+    monkeypatch.setattr(sermons, "_now", lambda: moment)  # every time stamp in the same second
+    for _ in range(5):
+        first = client.post("/api/sermon/new").json()
+        second = client.post("/api/sermon/new").json()
+        assert client.get("/api/sermon").json()["id"] == second["id"] != first["id"]

@@ -52,6 +52,12 @@ DEFAULTS: dict[str, Any] = {
     "ai_key": "",  # the church's key for that service
     "ai_model_found": "",  # the Google model that answered last (not shown)
     "ai_model": "",  # "" is the service's cheap default
+    "obs_address": "localhost:4455",  # where OBS's WebSocket server is
+    "obs_password": "",  # the password set in OBS for it
+    "obs_auto": False,  # OBS goes to the scene chosen below when what is on the live screen changes
+    "obs_scene_song": "",  # the scene for words (songs and presentations)
+    "obs_scene_scripture": "",  # the scene for Bible passages
+    "obs_scene_media": "",  # the scene for pictures and videos
     "listen_engine": "auto",  # auto, whisper or browser
     "whisper_language": "en",  # en, or auto to let the model guess
     "follow_mode": "time",  # automatic slides: time, words or both

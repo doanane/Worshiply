@@ -46,6 +46,7 @@ const PATHS: Record<string, string> = {
   undo: "M8 7l-4 4 4 4M4 11h10a5 5 0 0 1 0 10h-2",
   queue: "M4 6h12M4 12h8M4 18h8M18 13v8M14 17h8",
   import: "M12 3v12M7 10l5 5 5-5M4 20h16",
+  folder: "M3 6h6l2 2h10v11H3z",
   upload: "M12 16V4M7 9l5-5 5 5M4 20h16",
   save: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6",
   star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z",
