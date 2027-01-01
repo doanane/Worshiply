@@ -137,6 +137,7 @@ familiar from the first minute.
 
 - **Stage screen** for singers on a third screen or a tablet.
 - **Live stream window** (Screens > Live Stream…) with addresses for OBS and vMix: words over your camera on a transparent background, or the whole slide.
+- **NDI output** (Screens > Configure Screens… > Output > New NDI): the live slide as an NDI source for OBS, vMix and other computers, and Placeholder screens. NDI® is a registered trademark of Vizrt Group.
 - **OBS control.** From the same window, start and stop streaming and recording, switch OBS scenes, add Worshiply to OBS in one click, and let the scene follow songs, scripture and media.
 - **Service log** of what was shown and when, saved as a CSV file.
 
@@ -153,7 +154,7 @@ familiar from the first minute.
 
 ## Install in five minutes
 
-1. Copy **`Worshiply-Setup-1.23.1.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.24.0.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More info**,
    then **Run anyway**. (Windows says this because the file is not signed with a paid
    certificate. Only run a copy you got from someone you trust.)

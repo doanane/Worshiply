@@ -6,7 +6,7 @@ power cut. Saved songs work without internet.
 
 ## 1. Install
 
-1. Copy **`Worshiply-Setup-1.23.1.exe`** to the computer, for example on a USB drive.
+1. Copy **`Worshiply-Setup-1.24.0.exe`** to the computer, for example on a USB drive.
 2. Double-click it. If Windows says **Windows protected your PC**, press **More
    info**, then **Run anyway**. (Windows says this because the file is not signed
    with a paid certificate. Only run a copy you got from someone you trust.)
@@ -586,6 +586,14 @@ In Worshiply type that password and press **Connect**. It then shows:
 
 OBS and Worshiply must be on the same computer, or type the other computer's address, for example
 `192.168.0.20:4455`.
+
+**NDI (video over your network):** open **Screens > Configure Screens…**, press the **Output** list and
+choose **New NDI**, then a size and frame rate (for example `1080p30`). Switch **Audience** on, or press
+**Live**. Worshiply now sends the slide as an NDI source called `Worshiply NDI 1`, and OBS (with the
+DistroAV plugin), vMix, Resolume and other computers on the same network can pick it up. It sends at
+the size you chose, 30 times a second, and follows every song, verse and black or clear at once.
+**New Placeholder** makes a screen with no picture, to set things up without a projector. The ×
+beside an output removes it. NDI® is a registered trademark of Vizrt Group.
 
 **Going live on YouTube, Facebook or any site, step by step:**
 
