@@ -193,7 +193,8 @@ export function ScreensDialog() {
     try {
       const v = await api<Virtual>("POST", "/output/virtual", made);
       setOutput((o) => ({ ...o, virtual: [...o.virtual, v] }));
-      await pickVirtual(v);
+      // Making an output does not switch to it: Live keeps opening where it did until you choose the new one.
+      toast(`${v.name} is ready. Choose it in the Output list to send the screen there.`);
     } catch {
       toast("That output could not be made.", true);
     }
