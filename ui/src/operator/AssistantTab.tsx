@@ -100,9 +100,17 @@ export function AssistantTab() {
   async function findSong(question: string, id: number) {
     const started = performance.now();
     try {
-      const answer = await api<{ results: Found[] }>("POST", "/online/search", { text: songQuery(question), source: "all" });
+      const answer = await api<{ results: Found[]; problems?: string[] }>("POST", "/online/search", { text: songQuery(question), source: "all", everything: true });
       const found = answer.results.filter((r) => r.lyrics || r.song_id).slice(0, 5);
-      update(id, (c) => (found.length ? { id, question: c.question, state: "songs", found, seconds: (performance.now() - started) / 1000 } : { id, question: c.question, state: "none" }));
+      // Nothing found because the internet failed is not the same as the song not existing: say which.
+      const problem = answer.problems?.[0];
+      update(id, (c) =>
+        found.length
+          ? { id, question: c.question, state: "songs", found, seconds: (performance.now() - started) / 1000 }
+          : problem
+            ? { id, question: c.question, state: "bad", message: `${problem} Ask again to retry.` }
+            : { id, question: c.question, state: "none" },
+      );
     } catch (error) {
       update(id, (c) => ({ id, question: c.question, state: "bad", message: error instanceof Error ? error.message : "Could not search." }));
     }

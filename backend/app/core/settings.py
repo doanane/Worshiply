@@ -31,6 +31,7 @@ DEFAULTS: dict[str, Any] = {
     "alert_message_location": "bottom",
     "alert_message_speed": 50,
     "alert_message_size": 5,  # percent of the screen's height
+    "screen_virtual": "[]",  # NDI and placeholder outputs made in Screen Configuration, as JSON
     "screen_output": "",  # the monitor the live screen opens on; "" is the first that is not the main one
     "screen2_output": "",  # the monitor the second screen opens on; "" is another one than the main screen uses
     "screen_fullscreen": True,  # Live opens the screen full size by itself
@@ -80,7 +81,7 @@ DEFAULTS: dict[str, Any] = {
 }
 
 _HIDDEN = frozenset(
-    {"alert_templates", "ai_model_found", "library_version", "update_skipped", "update_remind", "seeded_files", "seeded_media", "bibles_looked", "font_max", "background_color", "text_color", "background_image"}
+    {"screen_virtual", "alert_templates", "ai_model_found", "library_version", "update_skipped", "update_remind", "seeded_files", "seeded_media", "bibles_looked", "font_max", "background_color", "text_color", "background_image"}
 )
 
 # Settings every screen may see. Anything else (the PIN) stays on the laptop.

@@ -1,3 +1,17 @@
+## What's new in 1.24.1
+
+- **Find a song finds songs the gospel list does not know.** A song asked for by name, such as a new release, is no longer thrown away because it is missing from the built-in gospel list, and the best match is shown first.
+- **Find a song tries again.** When the internet blinks for a moment, the lyrics search tries once more before giving up, so a song that exists is not reported as missing.
+- **Find a song says what went wrong.** If the search could not reach the internet, it says so and asks you to try again, instead of saying no lyrics were found.
+- **One more free lyrics source** (Lyrics.ovh) is asked when the other sites do not have the song.
+
+## What's new in 1.24.0
+
+- **NDI output.** In **Screens > Configure Screens…**, open the **Output** list and choose **New NDI** with a size from 720p to 4K. Switch Audience on and the live slide goes out as an NDI source that OBS, vMix and other computers on your network can take, live as you change slides.
+- **Placeholder screens** for setting things up with no projector.
+- **The word Live blinks** while the live screen is on, out for 1.5 seconds and back for 1.5 seconds.
+- **The last page of Setup shows its tick-boxes in full** on laptops where the edge of the first box was cut off.
+
 ## What's new in 1.23.0
 
 - **Control OBS from Worshiply.** In **Screens > Live Stream…**, connect to OBS Studio and start or stop streaming and recording, switch scenes, and add Worshiply to OBS in one click. Starting a stream asks you first. In OBS turn on **Tools, WebSocket Server Settings, Enable WebSocket Server** and type its password in Worshiply.

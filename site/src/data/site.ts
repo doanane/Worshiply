@@ -1,6 +1,6 @@
 export const REPO = "https://github.com/doanane/Worshiply";
-export const VERSION = "1.23.0";
-export const SHA256 = "68463336e8802973ccff412840245e530f3af9a044e6e1b6295f9cc6cfdbca86";
+export const VERSION = "1.24.1";
+export const SHA256 = "8f971a7ed894400315b0f61e0ef14f7d07d80de15129d44470c53911da19fd06";
 export const EXE_URL = `${REPO}/releases/download/v${VERSION}/Worshiply-Setup-${VERSION}.exe`;
 
 export type Platform = {
@@ -27,6 +27,36 @@ export type Release = { version: string; when: string; groups: ReleaseGroup[] };
 
 /** Newest first. To publish a version, add an entry on top and update VERSION and SHA256 above. */
 export const releases: Release[] = [
+  {
+    version: "1.24.1",
+    when: "January 2027",
+    groups: [
+      {
+        title: "Fixed",
+        items: [
+          "Find a song finds songs the gospel list does not know, such as new releases, and shows the best match first.",
+          "Find a song tries again when the internet blinks, so a song that exists is not reported as missing.",
+          "Find a song says when it could not reach the internet, instead of saying no lyrics were found.",
+          "One more free lyrics source is asked when the other sites do not have the song.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "1.24.0",
+    when: "January 2027",
+    groups: [
+      {
+        title: "New",
+        items: [
+          "NDI output: the live slide as an NDI source for OBS, vMix and other computers on your network, from 720p to 4K.",
+          "Placeholder screens, for setting things up with no projector.",
+          "The word Live blinks on the button while the live screen is on: out for 1.5 seconds, back for 1.5 seconds.",
+        ],
+      },
+      { title: "Fixed", items: ["The last page of Setup shows its tick-boxes in full on laptops where the edge of the first box was cut off."] },
+    ],
+  },
   {
     version: "1.23.0",
     when: "December 2026",

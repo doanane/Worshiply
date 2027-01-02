@@ -3,7 +3,7 @@
 ; Songs live in %LOCALAPPDATA%\Worshiply and are kept when Worshiply is updated or removed.
 
 #ifndef Version
-  #define Version "1.23.0"
+  #define Version "1.24.1"
 #endif
 
 [Setup]
@@ -93,6 +93,9 @@ begin
   if CurPageID = wpFinished then
   begin
     Below := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
+    // Inset on every side so the tick-boxes are never clipped by the page edge, at any screen scale.
+    WizardForm.RunList.Left := WizardForm.FinishedLabel.Left + ScaleX(6);
+    WizardForm.RunList.Width := WizardForm.FinishedPage.ClientWidth - WizardForm.RunList.Left - ScaleX(12);
     WizardForm.RunList.Top := Below;
     WizardForm.RunList.Height := WizardForm.FinishedPage.ClientHeight - Below - ScaleY(8);
   end;

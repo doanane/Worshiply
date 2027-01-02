@@ -35,6 +35,7 @@ from app.presentation.alerts import Alerts
 from app.library.sermons import Sermons
 from app.presentation.hub import Hub
 from app.streaming.obs import Obs
+from app.streaming.virtual import Virtual
 from app.presentation.live import LiveController
 from app.presentation.media import MediaStore
 from app.presentation.schedule_files import ScheduleFiles
@@ -61,6 +62,7 @@ class Services:
         self.sermons = Sermons(data_dir / "sermons")
         self.sermon_writing: set[str] = set()  # sermons whose notes are being written now
         self.projector = Projector(paths.HOME / "projector")
+        self.virtual = Virtual(self.settings)  # NDI sources and placeholders
         self.projector2 = Projector(paths.HOME / "projector2")  # the second screen's own window
         self.search = SearchEngine(self.db)
         self.songs = SongStore(self.db, self.search)

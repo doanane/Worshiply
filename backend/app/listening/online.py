@@ -23,6 +23,7 @@ from app.listening.lyric_sources import has_title
 USER_AGENT = "Worshiply/0.2 (church lyrics projection app)"
 LRCLIB = "https://lrclib.net/api/search"
 TIMEOUT = 12
+RETRY_PAUSE = 0.7  # seconds before the one retry of a failed request
 MAX_QUERIES = 6
 MAX_RESULTS = 12
 MAX_LISTED = 3  # catalog songs looked up for one search
@@ -51,20 +52,29 @@ class OnlineError(Exception):
     """A service could not be used. The message is shown to the operator."""
 
 
-def _open(request: urllib.request.Request) -> Any:
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as error:
-        if error.code == 429:
+def _open(request: urllib.request.Request, pause: float = RETRY_PAUSE) -> Any:
+    # A first try can fail on a connection that has just woken up: try once more before giving up.
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                raise OnlineError(
+                    "The lyrics service is busy. Wait a minute and try again."
+                ) from error
+            if error.code >= 500 and attempt == 1:
+                time.sleep(pause)
+                continue
+            raise OnlineError(f"The online service answered {error.code}.") from error
+        except (OSError, ValueError) as error:
+            if attempt == 1:
+                time.sleep(pause)
+                continue
             raise OnlineError(
-                "The lyrics service is busy. Wait a minute and try again."
+                "Could not reach the internet. Your saved songs still work."
             ) from error
-        raise OnlineError(f"The online service answered {error.code}.") from error
-    except (OSError, ValueError) as error:
-        raise OnlineError(
-            "Could not reach the internet. Your saved songs still work."
-        ) from error
+    raise OnlineError("Could not reach the internet. Your saved songs still work.")  # not reached
 
 
 def get_json(url: str, params: dict[str, str]) -> Any:

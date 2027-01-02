@@ -91,7 +91,11 @@
   border-color: #2f8fd8;
   background: #62bdf7;
   color: #06263d;
-  animation: live-blink 1.4s ease-in-out infinite;
+}
+
+/* The word Live goes out for 1.5 seconds and comes back for 1.5 seconds. */
+#toolbar #open-projector.on .label {
+  animation: live-word 3s step-end infinite;
 }
 
 #toolbar #open-projector.on::after {
@@ -101,12 +105,16 @@
   border-radius: inherit;
   content: "";
   pointer-events: none;
-  animation: live-beam 1.4s ease-out infinite;
+  animation: live-beam 3s ease-out infinite;
 }
 
-@keyframes live-blink {
+@keyframes live-word {
+  0% {
+    opacity: 1;
+  }
+
   50% {
-    background: #a9dcfb;
+    opacity: 0;
   }
 }
 
@@ -125,13 +133,13 @@
 /* The beam is a status signal that does not move anything across the screen, so it keeps going
    even when the system asks for less motion: a switch that shows nothing would look broken. */
 @media (prefers-reduced-motion: reduce) {
-  #toolbar #open-projector.on {
-    animation-duration: 2.4s !important;
+  #toolbar #open-projector.on .label {
+    animation-duration: 3s !important;
     animation-iteration-count: infinite !important;
   }
 
   #toolbar #open-projector.on::after {
-    animation-duration: 2.4s !important;
+    animation-duration: 3s !important;
     animation-iteration-count: infinite !important;
   }
 }

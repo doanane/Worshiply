@@ -21,7 +21,7 @@ if (PREPARED / "models").is_dir():  # only in the offline installer
     datas.append((str(PREPARED / "models"), "models"))
 binaries = []
 hidden = collect_submodules("uvicorn") + collect_submodules("websockets")
-for package in ("faster_whisper", "ctranslate2"):
+for package in ("faster_whisper", "ctranslate2", "NDIlib"):
     more_datas, more_binaries, more_hidden = collect_all(package)
     datas += more_datas
     binaries += more_binaries

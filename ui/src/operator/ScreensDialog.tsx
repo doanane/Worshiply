@@ -5,7 +5,11 @@ import { useDialogs } from "./dialogState";
 import { useToast } from "./Toast";
 
 type Monitor = { id: string; name: string; x: number; y: number; width: number; height: number; primary: boolean; number: number };
-type Output = { monitors: Monitor[]; open: boolean; supported: boolean };
+type Virtual = { id: string; kind: "ndi" | "placeholder"; name: string; size: string; width: number; height: number; fps: number };
+type Output = { monitors: Monitor[]; open: boolean; supported: boolean; virtual: Virtual[]; ndi: boolean; virtual_error?: string };
+type Made = { kind: "ndi" | "placeholder"; size: string; fps: number };
+/** What "New NDI" offers, as in ProPresenter: a size and a frame rate. */
+const NDI_SIZES: [string, number][] = [["720p", 30], ["720p", 60], ["1080p", 25], ["1080p", 30], ["1080p", 50], ["1080p", 60], ["4K", 30]];
 type Look = {
   screen_output: string;
   screen_fullscreen: boolean;
@@ -19,9 +23,13 @@ type Tab = "hardware" | "colour" | "test";
 const TABS: [Tab, string][] = [["hardware", "Hardware"], ["colour", "Colour"], ["test", "Test Patterns"]];
 const PATTERNS: [string, string][] = [["", "Off"], ["bars", "Colour bars"], ["grid", "Grid"], ["white", "White"]];
 
-/** The monitors as a list with a picture of each, grouped under System, as in ProPresenter. */
-function MonitorPicker({ monitors, chosen, onPick }: { monitors: Monitor[]; chosen: Monitor | null; onPick: (m: Monitor) => void }) {
+/** The outputs as a list, grouped as in ProPresenter: System (monitors), NDI and Placeholder. */
+function MonitorPicker({ monitors, virtual, ndi, chosen, chosenVirtual, onPick, onPickVirtual, onAdd, onRemove }: {
+  monitors: Monitor[]; virtual: Virtual[]; ndi: boolean; chosen: Monitor | null; chosenVirtual: Virtual | null;
+  onPick: (m: Monitor) => void; onPickVirtual: (v: Virtual) => void; onAdd: (made: Made) => void; onRemove: (v: Virtual) => void;
+}) {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -31,10 +39,22 @@ function MonitorPicker({ monitors, chosen, onPick }: { monitors: Monitor[]; chos
     document.addEventListener("keydown", esc, true);
     return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc, true); };
   }, [open]);
+  const made = (kind: "ndi" | "placeholder") => virtual.filter((v) => v.kind === kind);
+  const row = (v: Virtual) => (
+    <div key={v.id} className={`sc-out${v.id === chosenVirtual?.id ? " on" : ""}`}>
+      <button type="button" role="option" aria-selected={v.id === chosenVirtual?.id} onClick={() => { onPickVirtual(v); setOpen(false); }}>
+        <i className="sc-check-mark">{v.id === chosenVirtual?.id ? "\u2713" : ""}</i>
+        <span className="sc-picker-name">{v.name}<small>{v.kind === "ndi" ? `${v.size}${v.fps}` : "No picture is sent"}</small></span>
+      </button>
+      <button type="button" className="sc-out-remove" aria-label={`Remove ${v.name}`} title="Remove" onClick={() => onRemove(v)}>&times;</button>
+    </div>
+  );
   return (
     <div className="sc-picker" ref={holder}>
-      <button type="button" className="sc-picker-button" aria-haspopup="listbox" aria-expanded={open} disabled={!monitors.length} onClick={() => setOpen((o) => !o)}>
-        <span>{chosen ? `${chosen.number}. ${chosen.name} (${chosen.width} x ${chosen.height})` : "Main screen"}</span>
+      <button type="button" className="sc-picker-button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span>
+          {chosenVirtual ? chosenVirtual.name : chosen ? `${chosen.number}. ${chosen.name} (${chosen.width} x ${chosen.height})` : "Main screen"}
+        </span>
       </button>
       {open && (
         <div className="sc-picker-list" role="listbox">
@@ -46,6 +66,28 @@ function MonitorPicker({ monitors, chosen, onPick }: { monitors: Monitor[]; chos
               <span className="sc-picker-name">{m.number}. {m.name}<small>{m.width} x {m.height}{m.primary ? " \u00b7 main" : ""}</small></span>
             </button>
           ))}
+          {monitors.length === 0 && <p className="sc-picker-empty">This computer does not list its monitors.</p>}
+          {ndi && (
+            <>
+              <h5>NDI</h5>
+              {made("ndi").map(row)}
+              <div className="sc-new">
+                <button type="button" aria-expanded={sub} onClick={() => setSub((o) => !o)}>New NDI <span aria-hidden>&rsaquo;</span></button>
+                {sub && (
+                  <div className="sc-sizes">
+                    {NDI_SIZES.map(([size, fps]) => (
+                      <button key={`${size}${fps}`} type="button" onClick={() => { onAdd({ kind: "ndi", size, fps }); setSub(false); }}>{size}{fps}</button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+          <h5>Placeholder</h5>
+          {made("placeholder").map(row)}
+          <div className="sc-new">
+            <button type="button" onClick={() => onAdd({ kind: "placeholder", size: "1080p", fps: 30 })}>New Placeholder</button>
+          </div>
         </div>
       )}
     </div>
@@ -65,7 +107,7 @@ export function ScreensDialog() {
   const dialogs = useDialogs();
   const open = dialogs.current === "screens";
   const { toast } = useToast();
-  const [output, setOutput] = useState<Output>({ monitors: [], open: false, supported: true });
+  const [output, setOutput] = useState<Output>({ monitors: [], open: false, supported: true, virtual: [], ndi: false });
   const [look, setLook] = useState<Look | null>(null);
   const [tab, setTab] = useState<Tab>("hardware");
 
@@ -111,8 +153,10 @@ export function ScreensDialog() {
   };
 
   const monitors = output.monitors;
-  const chosen =
-    monitors.find((m) => m.id === look?.screen_output) ?? monitors.find((m) => !m.primary) ?? monitors[0] ?? null;
+  const chosenVirtual = output.virtual.find((v) => v.id === look?.screen_output) ?? null;
+  const chosen = chosenVirtual
+    ? null
+    : monitors.find((m) => m.id === look?.screen_output) ?? monitors.find((m) => !m.primary) ?? monitors[0] ?? null;
 
   const toggleLive = async () => {
     try {
@@ -120,7 +164,7 @@ export function ScreensDialog() {
         await api("POST", "/output/close");
         setOutput((o) => ({ ...o, open: false }));
       } else {
-        await api("POST", "/output/open", { monitor: chosen?.id ?? "" });
+        await api("POST", "/output/open", { monitor: chosenVirtual?.id ?? chosen?.id ?? "" });
         setOutput((o) => ({ ...o, open: true }));
       }
     } catch {
@@ -135,6 +179,31 @@ export function ScreensDialog() {
       await api("POST", "/output/close").catch(() => {});
       await api("POST", "/output/open", { monitor: monitor.id }).catch(() => {});
     }
+  };
+
+  const pickVirtual = async (v: Virtual) => {
+    await change({ screen_output: v.id });
+    if (output.open) {
+      await api("POST", "/output/close").catch(() => {});
+      await api("POST", "/output/open", { monitor: v.id }).catch(() => {});
+    }
+  };
+
+  const addVirtual = async (made: Made) => {
+    try {
+      const v = await api<Virtual>("POST", "/output/virtual", made);
+      setOutput((o) => ({ ...o, virtual: [...o.virtual, v] }));
+      // Making an output does not switch to it: Live keeps opening where it did until you choose the new one.
+      toast(`${v.name} is ready. Choose it in the Output list to send the screen there.`);
+    } catch {
+      toast("That output could not be made.", true);
+    }
+  };
+
+  const removeVirtual = async (v: Virtual) => {
+    await api("DELETE", `/output/virtual?id=${encodeURIComponent(v.id)}`).catch(() => {});
+    setOutput((o) => ({ ...o, virtual: o.virtual.filter((x) => x.id !== v.id), open: v.id === look?.screen_output ? false : o.open }));
+    if (v.id === look?.screen_output) await change({ screen_output: "" });
   };
 
   const identify = async () => {
@@ -189,13 +258,20 @@ export function ScreensDialog() {
             <header>
               <div>
                 <h3>Screen</h3>
-                <small>{chosen ? `${chosen.width} x ${chosen.height}` : "Size follows the monitor"}</small>
+                <small>{chosenVirtual ? (chosenVirtual.kind === "ndi" ? `${chosenVirtual.width} x ${chosenVirtual.height}` : "No picture is sent") : chosen ? `${chosen.width} x ${chosen.height}` : "Size follows the monitor"}</small>
               </div>
             </header>
 
             <div className="sc-map" aria-label="Monitors">
-              {monitors.length === 0 && <p>This computer does not list its monitors. The live screen opens on the main one.</p>}
-              {monitors.map((m) => (
+              {chosenVirtual && (
+                <button type="button" className="on" style={{ left: 0, top: 0, width: "100%", height: "100%" }}>
+                  <b>{chosenVirtual.kind === "ndi" ? "NDI" : "-"}</b>
+                  <span>{chosenVirtual.name}</span>
+                  <small>{chosenVirtual.kind === "ndi" ? `${chosenVirtual.width} x ${chosenVirtual.height} \u00b7 ${chosenVirtual.fps} frames a second` : "Placeholder"}</small>
+                </button>
+              )}
+              {!chosenVirtual && monitors.length === 0 && <p>This computer does not list its monitors. The live screen opens on the main one.</p>}
+              {!chosenVirtual && monitors.map((m) => (
                 <button
                   key={m.id}
                   type="button"
@@ -210,7 +286,7 @@ export function ScreensDialog() {
               ))}
             </div>
 
-            <h4>{chosen?.name ?? "Screen"}</h4>
+            <h4>{chosenVirtual?.name ?? chosen?.name ?? "Screen"}</h4>
             <div className="sc-tabs" role="tablist">
               {TABS.map(([id, label]) => (
                 <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>{label}</button>
@@ -223,7 +299,10 @@ export function ScreensDialog() {
                   <div className="sc-grid">
                     <div className="sc-field">
                       <span>Output</span>
-                      <MonitorPicker monitors={monitors} chosen={chosen} onPick={(m) => void pick(m)} />
+                      <MonitorPicker
+                        monitors={monitors} virtual={output.virtual} ndi={output.ndi} chosen={chosen} chosenVirtual={chosenVirtual}
+                        onPick={(m) => void pick(m)} onPickVirtual={(v) => void pickVirtual(v)} onAdd={(m) => void addVirtual(m)} onRemove={(v) => void removeVirtual(v)}
+                      />
                     </div>
                     <label>
                       <span>Output Target</span>
@@ -247,6 +326,13 @@ export function ScreensDialog() {
                     <input type="checkbox" checked={look.screen_fullscreen} onChange={(e) => void change({ screen_fullscreen: e.target.checked })} />
                     Live opens the screen full size by itself
                   </label>
+                  {chosenVirtual?.kind === "ndi" && (
+                    <p className="sc-note">
+                      Turn the Audience switch on and this shows as the NDI source {chosenVirtual.name} to OBS, vMix and other computers on this network.
+                    </p>
+                  )}
+                  {chosenVirtual?.kind === "placeholder" && <p className="sc-note">A placeholder is a screen with no picture. Use it to set things up without a projector.</p>}
+                  {output.virtual_error && <p className="sc-note">{output.virtual_error}</p>}
                   <p className="sc-note">
                     Slides are laid out for a 1920 x 1080 screen and scaled to any monitor. Press Esc on the live screen, or Live again, to close it.
                   </p>
