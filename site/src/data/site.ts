@@ -34,6 +34,7 @@ export const releases: Release[] = [
       {
         title: "Fixed",
         items: [
+          "Find a song finds songs the gospel list does not know, such as new releases, and shows the best match first.",
           "Find a song tries again when the internet blinks, so a song that exists is not reported as missing.",
           "Find a song says when it could not reach the internet, instead of saying no lyrics were found.",
           "One more free lyrics source is asked when the other sites do not have the song.",
