@@ -100,7 +100,7 @@ export function AssistantTab() {
   async function findSong(question: string, id: number) {
     const started = performance.now();
     try {
-      const answer = await api<{ results: Found[]; problems?: string[] }>("POST", "/online/search", { text: songQuery(question), source: "all" });
+      const answer = await api<{ results: Found[]; problems?: string[] }>("POST", "/online/search", { text: songQuery(question), source: "all", everything: true });
       const found = answer.results.filter((r) => r.lyrics || r.song_id).slice(0, 5);
       // Nothing found because the internet failed is not the same as the song not existing: say which.
       const problem = answer.problems?.[0];
