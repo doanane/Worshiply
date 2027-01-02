@@ -1,5 +1,6 @@
 ## What's new in 1.24.1
 
+- **Find a song finds songs the gospel list does not know.** A song asked for by name, such as a new release, is no longer thrown away because it is missing from the built-in gospel list, and the best match is shown first.
 - **Find a song tries again.** When the internet blinks for a moment, the lyrics search tries once more before giving up, so a song that exists is not reported as missing.
 - **Find a song says what went wrong.** If the search could not reach the internet, it says so and asks you to try again, instead of saying no lyrics were found.
 - **One more free lyrics source** (Lyrics.ovh) is asked when the other sites do not have the song.
