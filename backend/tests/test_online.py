@@ -286,3 +286,15 @@ def test_two_failures_say_the_internet_could_not_be_reached(monkeypatch):
     monkeypatch.setattr(online.urllib.request, "urlopen", down)
     with pytest.raises(online.OnlineError, match="Could not reach the internet"):
         online._open(online.urllib.request.Request("http://x"), pause=0)
+
+
+def test_asked_for_by_name_a_song_the_gospel_list_lacks_is_still_found(tmp_path):
+    from app.library.catalog import Catalog
+
+    file = tmp_path / "gospel.csv"
+    file.write_text("title,artist\nOceans,Hillsong United\n", encoding="utf-8")
+    item = {"trackName": "Enimnyan Nka Nedin", "artistName": "No Tribe", "plainLyrics": "a line\nb line\nc line\nd line"}
+    finder = OnlineFinder(get=lambda url, params: [item], pause=lambda _s: None, catalog=Catalog(file), web=lambda q: [])
+    assert finder.search("enimnyan nka nedin no tribe")["results"] == []  # the list decides
+    found = finder.search("enimnyan nka nedin no tribe", everything=True)["results"]
+    assert [(r["title"], r["artist"]) for r in found] == [("Enimnyan Nka Nedin", "No Tribe")]

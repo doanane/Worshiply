@@ -136,7 +136,8 @@ def online_search(body: OnlineSearch, s: ServicesDep):
         answer = s.online.search(
             body.text, body.heard, _known_singers(s), body.everything
         )
-    answer["results"] = saved + answer["results"]
+    # The best match first, whether saved or found online; equal scores keep saved songs first.
+    answer["results"] = sorted(saved + answer["results"], key=lambda r: -r.get("score", 0))
     if body.heard:
         _clear_winner(answer["results"])
     return answer
